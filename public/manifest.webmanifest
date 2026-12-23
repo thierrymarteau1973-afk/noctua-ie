@@ -1,0 +1,39 @@
+{
+  "name": "Noctua IE — Veille Économique Prédictive",
+  "short_name": "Noctua IE",
+  "description": "Application de veille économique prédictive, OSINT, cartographie tactique et criblage de protection des entreprises stratégiques.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#04070F",
+  "theme_color": "#070C18",
+  "lang": "fr",
+  "categories": ["security", "productivity", "business"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/owl-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

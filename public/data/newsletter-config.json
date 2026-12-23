@@ -1,0 +1,20 @@
+{
+  "format": "noctua-ie-newsletter-config",
+  "updatedAt": "2026-12-23T08:00:00+01:00",
+  "analystId": "ANALYSTE-IE-01",
+  "lists": [
+    {
+      "id": "list-cecop-64",
+      "name": "Cellule Sûreté & Correspondants CECOP (64 / NAQ)",
+      "recipients": [],
+      "dossierId": "dos-aero-64-naq",
+      "frequency": "weekly",
+      "sendTime": "07:30",
+      "sendDayOfWeek": "Lundi",
+      "subjectPrefix": "[Noctua IE — Diffusion Restreinte]",
+      "introMessage": "Bulletin automatisé de veille économique prédictive établi à partir de sources ouvertes (OSINT).",
+      "includePdfNotice": true,
+      "enabled": true
+    }
+  ]
+}

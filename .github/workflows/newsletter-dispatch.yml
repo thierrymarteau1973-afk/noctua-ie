@@ -1,0 +1,35 @@
+name: Diffusion Automatisée Newsletter Noctua IE
+
+on:
+  schedule:
+    # Vérification quotidienne à 06h30 UTC (07h30/08h30 Paris) : envoie les listes quotidiennes, hebdomadaires (lundi) et mensuelles (1er du mois)
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dispatch_mode:
+        description: 'Mode de déclenchement (manual = toutes les listes actives)'
+        required: false
+        default: 'manual'
+
+permissions:
+  contents: read
+
+jobs:
+  send-newsletter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Exécuter la diffusion Newsletter Noctua IE
+        env:
+          DISPATCH_MODE: ${{ github.event.inputs.dispatch_mode || 'auto' }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          NEWSLETTER_SENDER_EMAIL: ${{ secrets.NEWSLETTER_SENDER_EMAIL }}
+          NEWSLETTER_APP_URL: ${{ secrets.NEWSLETTER_APP_URL }}
+        run: node scripts/send-newsletter.mjs

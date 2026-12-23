@@ -1,0 +1,37 @@
+name: Passe Hebdomadaire OSINT (GDELT UE + Sirene INSEE + Tendances)
+
+on:
+  schedule:
+    # Exécution automatique chaque lundi matin à 04h00 UTC
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  weekly-consolidation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Exécuter la consolidation hebdomadaire (GDELT + Sirene + Tendances)
+        run: node scripts/weekly-consolidation.mjs
+
+      - name: Enregistrer les fichiers JSON consolidés
+        run: |
+          git config user.name "Noctua IE Bot"
+          git config user.email "noctua-ie-bot@users.noreply.github.com"
+          git add public/data/incidents.json public/data/trends.json
+          if git diff --staged --quiet; then
+            echo "Aucune modification lors de la consolidation hebdomadaire."
+          else
+            git commit -m "chore(veille): consolidation hebdomadaire GDELT & Sirene"
+            git push
+          fi

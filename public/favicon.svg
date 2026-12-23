@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Favicon Noctua IE">
+  <defs>
+    <radialGradient id="favBg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#0F2347" />
+      <stop offset="100%" stop-color="#04070F" />
+    </radialGradient>
+    <linearGradient id="favStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#1D6BFF" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#favBg)" stroke="#1E3A5F" stroke-width="2" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 12 L23 19 L32 16 L41 19 L52 12 L48 27 L52 36 L43 48 L32 54 L21 48 L12 36 L16 27 Z" stroke="url(#favStroke)" stroke-width="2.4" />
+    <path d="M15 16 L28 25 L32 30 L36 25 L49 16" stroke="#00E5FF" stroke-width="1.8" />
+    <circle cx="24" cy="30" r="5" stroke="#A5F3FC" stroke-width="1.8" />
+    <circle cx="40" cy="30" r="5" stroke="#A5F3FC" stroke-width="1.8" />
+    <circle cx="24" cy="30" r="2" fill="#00E5FF" />
+    <circle cx="40" cy="30" r="2" fill="#00E5FF" />
+    <path d="M32 31 L29.5 36.5 L32 40 L34.5 36.5 Z" fill="#00E5FF" />
+  </g>
+</svg>

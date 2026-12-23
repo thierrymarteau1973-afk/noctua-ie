@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-23T06:05:00+01:00",
+  "lastDailyPass": "2026-12-23T06:04:12+01:00",
+  "lastWeeklyPass": "2026-12-21T05:18:44+01:00",
+  "totalAnalyzedSources": 647,
+  "deduplicatedRatio": 68,
+  "weeklySeries": [
+    { "week": "S46 (Nov)", "cyber": 4, "droneIntrusion": 1, "espionnageIngerence": 2, "sabotageSupplyChain": 1 },
+    { "week": "S47 (Nov)", "cyber": 5, "droneIntrusion": 2, "espionnageIngerence": 1, "sabotageSupplyChain": 2 },
+    { "week": "S48 (Nov)", "cyber": 6, "droneIntrusion": 1, "espionnageIngerence": 3, "sabotageSupplyChain": 1 },
+    { "week": "S49 (Déc)", "cyber": 7, "droneIntrusion": 3, "espionnageIngerence": 2, "sabotageSupplyChain": 2 },
+    { "week": "S50 (Déc)", "cyber": 8, "droneIntrusion": 3, "espionnageIngerence": 4, "sabotageSupplyChain": 3 },
+    { "week": "S51 (Déc)", "cyber": 11, "droneIntrusion": 4, "espionnageIngerence": 4, "sabotageSupplyChain": 4 }
+  ],
+  "topNafSectors": [
+    { "naf": "30.30Z", "label": "Construction aéronautique et spatiale", "count": 6, "avgSensitivity": 89 },
+    { "naf": "35.12Z / 20.14Z", "label": "Énergie, transport électrique & chimie OIV", "count": 3, "avgSensitivity": 91 },
+    { "naf": "33.15Z / 71.12B", "label": "Naval, ingénierie & systèmes défense", "count": 2, "avgSensitivity": 89 },
+    { "naf": "21.20Z / 62.01Z", "label": "Santé, biotech & éditeurs médicaux", "count": 2, "avgSensitivity": 82 },
+    { "naf": "10.51A / 26.51B", "label": "Agroalimentaire & optronique", "count": 2, "avgSensitivity": 79 }
+  ],
+  "serialCampaigns": [
+    {
+      "id": "CAMP-AERO-VPN-2026",
+      "name": "Campagne CVE-2026-1142 sur sous-traitants aéronautiques & navals",
+      "period": "08 déc. — 23 déc. 2026",
+      "affectedScope": "Nouvelle-Aquitaine (64, 33), Bretagne (29), Guyane (973), Espagne (Guipuscoa)",
+      "incidentCount": 5,
+      "modusSummary": "Exploitation coordonnée d'équipements VPN périmétriques suivie d'exfiltration CAO ou de chiffrement rançongiciel sur des sous-traitants rang 2/3.",
+      "confidence": "CONFIRMÉ / OFFICIEL"
+    },
+    {
+      "id": "CAMP-UAV-OIV-2026",
+      "name": "Série de survols nocturnes par drones sans transpondeur (OIV / Énergie)",
+      "period": "15 déc. — 23 déc. 2026",
+      "affectedScope": "Pyrénées-Atlantiques (64), Nord (59), Allemagne (Bavière)",
+      "incidentCount": 3,
+      "modusSummary": "Passages nocturnes répétés d'aéronefs télépilotés au-dessus de plateformes énergétiques, chimiques Seveso et pôles propulsion.",
+      "confidence": "CONFIRMÉ / OFFICIEL"
+    },
+    {
+      "id": "CAMP-INFRA-SABOTAGE-UE",
+      "name": "Dégradations ciblées de liaisons fibre optique sur zones industrielles",
+      "period": "10 déc. — 20 déc. 2026",
+      "affectedScope": "Var (83), Belgique (Anvers)",
+      "incidentCount": 2,
+      "modusSummary": "Sectionnements nocturnes précis sans vol de métaux sur des artères desservant des sites navals et terminaux énergétiques.",
+      "confidence": "À RECOUPER"
+    }
+  ]
+}

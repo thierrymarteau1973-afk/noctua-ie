@@ -1,0 +1,943 @@
+[
+  {
+    "id": "INC-2026-001",
+    "date": "2026-12-23",
+    "detectedAt": "2026-12-23T06:42:00+01:00",
+    "title": "Rançongiciel ciblant un usineur aéronautique de rang 2 sur le bassin de Pau-Bordes",
+    "summary": "Un sous-traitant de précision spécialisé dans les pièces de turbines aéronautiques a signalé un chiffrement partiel de ses serveurs de GPAO après l'exploitation présumée d'une passerelle VPN non corrigée. La production est maintenue en mode dégradé sans fuite de plans classifiés confirmée à ce stade.",
+    "excerptProof": "« L'entreprise béarnaise de mécanique de haute précision confirme une intrusion informatique détectée dans la nuit ; le CERT-FR rappelle l'exploitation active de la vulnérabilité CVE-2026-1142 sur les équipements périmétriques. »",
+    "targetCompany": "AéroPrécision Béarn SAS",
+    "sirene": {
+      "siret": "48291045200038",
+      "siren": "482910452",
+      "denomination": "AEROPRECISION BEARN SAS",
+      "nafCode": "30.30Z",
+      "nafLabel": "Construction aéronautique et spatiale",
+      "filiereStrategique": "Aéronautique & Défense (BITD)",
+      "rangSousTraitance": "Sous-traitant Rang 2 (Safran / Dassault / Airbus)",
+      "adressePostale": "14 Avenue des Pyrénées, Zone Industrielle de Bordes, 64510 Bordes",
+      "commune": "Bordes",
+      "codePostal": "64510",
+      "contactPublic": "+33 (0)5 59 53 42 10 — accueil@aeroprecision-bearn.fr",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 43.2374,
+      "lng": -0.2815,
+      "departmentCode": "64",
+      "departmentName": "Pyrénées-Atlantiques",
+      "regionCode": "NAQ",
+      "regionName": "Nouvelle-Aquitaine",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 92,
+    "sensitivityJustification": "Sous-traitant critique rang 2 de motoristes aéronautiques civils et militaires (bassin Pau-Bordes), détenteur de gammes d'usinage sensibles.",
+    "modusOperandi": [
+      "Exploitation vulnérabilité VPN (CVE-2026-1142)",
+      "Chiffrement rançongiciel",
+      "Exfiltration préalable suspectée"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit",
+      "supply_chain",
+      "aerospace_defense"
+    ],
+    "suspectedActor": "Collectif cybercriminel présumé « Qilin-Affilié » (à recouper)",
+    "suspectedOrigin": "Indéterminé — infrastructure hébergée hors UE (hypothèse OSINT)",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CERT-FR / Bulletin d'alerte",
+      "url": "https://www.cert.ssi.gouv.fr/alerte/",
+      "publishedAt": "2026-12-23T06:15:00+01:00",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": [
+      "Sud Ouest",
+      "LeMagIT",
+      "Zataz"
+    ],
+    "campaignTag": "CAMP-AERO-VPN-2026",
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-002",
+    "date": "2026-12-23",
+    "detectedAt": "2026-12-23T07:10:00+01:00",
+    "title": "Survols nocturnes répétés de drones non identifiés aux abords du bassin industriel de Lacq",
+    "summary": "Trois passages nocturnes d'aéronefs télépilotés sans balise de signalement électronique ont été observés en périphérie immédiate d'une plateforme chimique et énergétique classée Seveso seuil haut. Aucune dégradation constatée ; une enquête de voisinage est mentionnée par la presse locale.",
+    "excerptProof": "« Des agents de sûreté du pôle industriel de Lacq ont signalé trois survols coordonnés entre 22h30 et 00h15 à proximité des unités de stockage d'hydrogène et de chimie fine. »",
+    "targetCompany": "Plateforme IndusLacq Énergie & Chimie",
+    "sirene": {
+      "siret": "51934021800014",
+      "siren": "519340218",
+      "denomination": "INDUSLACQ ENERGIE ET CHIMIE SAS",
+      "nafCode": "20.14Z",
+      "nafLabel": "Fabrication d'autres produits chimiques organiques de base",
+      "filiereStrategique": "Énergie & Chimie (OIV / Seveso)",
+      "rangSousTraitance": "Opérateur plateforme industrielle stratégique",
+      "adressePostale": "RD 817, Pôle Industriel de Lacq, 64170 Lacq",
+      "commune": "Lacq",
+      "codePostal": "64170",
+      "contactPublic": "+33 (0)5 59 60 88 00",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 43.4126,
+      "lng": -0.6184,
+      "departmentCode": "64",
+      "departmentName": "Pyrénées-Atlantiques",
+      "regionCode": "NAQ",
+      "regionName": "Nouvelle-Aquitaine",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 88,
+    "sensitivityJustification": "Plateforme Seveso seuil haut hébergeant des unités de transition énergétique, chimie fine et fourniture matériaux composites.",
+    "modusOperandi": [
+      "Survol nocturne par drone sans transpondeur",
+      "Repérage périmétrique répété",
+      "Observation zones de stockage sensibles"
+    ],
+    "normalizedConcepts": [
+      "uav_drone",
+      "energy_oiv"
+    ],
+    "suspectedActor": "Opérateurs non identifiés (aucune attribution établie)",
+    "suspectedOrigin": "Inconnu — fait à recouper avec d'autres survols OIV",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "France Bleu Béarn Bigorre",
+      "url": "https://www.francebleu.fr/bearn-bigorre",
+      "publishedAt": "2026-12-23T06:50:00+01:00",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Sud Ouest",
+      "France 3 Nouvelle-Aquitaine"
+    ],
+    "campaignTag": "CAMP-UAV-OIV-2026",
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-003",
+    "date": "2026-12-22",
+    "detectedAt": "2026-12-22T18:35:00+01:00",
+    "title": "Tentative de captation de propriété intellectuelle via hameçonnage ciblé chez un équipementier de Mérignac",
+    "summary": "Une campagne d'emails usurpant l'identité d'un donneur d'ordre aéronautique a visé les bureaux d'études d'un fabricant de faisceaux et calculateurs embarqués à Mérignac, afin d'obtenir des identifiants d'accès à une plateforme d'échange CAO.",
+    "excerptProof": "« Plusieurs ingénieurs ont reçu de fausses convocations à un appel d'offres technique renvoyant vers un portail d'authentification contrefait. »",
+    "targetCompany": "Aquitaine Systèmes Embarqués (ASE)",
+    "sirene": {
+      "siret": "41288930400049",
+      "siren": "412889304",
+      "denomination": "AQUITAINE SYSTEMES EMBARQUES",
+      "nafCode": "30.30Z",
+      "nafLabel": "Construction aéronautique et spatiale",
+      "filiereStrategique": "Aéronautique & Défense (BITD)",
+      "rangSousTraitance": "Sous-traitant Rang 2 (Dassault Aviation / Thales)",
+      "adressePostale": "27 Rue Marcel Issartier, Parc Aéroparc, 33700 Mérignac",
+      "commune": "Mérignac",
+      "codePostal": "33700",
+      "contactPublic": "+33 (0)5 56 34 71 20",
+      "homonymyWarning": true,
+      "homonymyNote": "Deux établissements homonymes détectés en Gironde (Mérignac et Pessac) ; vérifier le SIRET exact avant action."
+    },
+    "location": {
+      "lat": 44.8352,
+      "lng": -0.6912,
+      "departmentCode": "33",
+      "departmentName": "Gironde",
+      "regionCode": "NAQ",
+      "regionName": "Nouvelle-Aquitaine",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Espionnage industriel / Captation PI",
+    "severity": "critique",
+    "sensitivityScore": 90,
+    "sensitivityJustification": "Conception de cartes électroniques et faisceaux critiques pour l'aviation militaire et d'affaires (pôle Aéroparc Mérignac).",
+    "modusOperandi": [
+      "Hameçonnage ciblé (spear-phishing) bureaux d'études",
+      "Usurpation identité donneur d'ordre",
+      "Vol d'identifiants portail CAO"
+    ],
+    "normalizedConcepts": [
+      "industrial_espionage",
+      "phishing_bec",
+      "supply_chain",
+      "aerospace_defense"
+    ],
+    "suspectedActor": "Mode opératoire proche de campagnes d'espionnage cyber documentées (à recouper)",
+    "suspectedOrigin": "Indéterminé — noms de domaine enregistrés via prête-nom hors UE",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Tribune (édition abonnés)",
+      "url": "https://www.latribune.fr/",
+      "publishedAt": "2026-12-22T17:40:00+01:00",
+      "isPaywalled": true,
+      "tier": 3
+    },
+    "secondaryMedia": [
+      "L'Usine Nouvelle"
+    ],
+    "campaignTag": "CAMP-AERO-VPN-2026",
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-004",
+    "date": "2026-12-22",
+    "detectedAt": "2026-12-22T21:15:00+01:00",
+    "title": "Compromission d'un prestataire de maintenance navale travaillant sur la zone portuaire de Brest",
+    "summary": "Un prestataire informatique et mécanique intervenant en sous-traitance sur des systèmes auxiliaires navals a subi une intrusion suivie d'une tentative d'exfiltration de plannings d'intervention et schémas techniques non classifiés.",
+    "excerptProof": "« Selon Ouest-France, la société brestoise a isolé son réseau dès la détection de transferts nocturnes anormaux vers un serveur relais étranger. »",
+    "targetCompany": "Armorique Mécanique Navale",
+    "sirene": {
+      "siret": "38945102900022",
+      "siren": "389451029",
+      "denomination": "ARMORIQUE MECANIQUE NAVALE SAS",
+      "nafCode": "33.15Z",
+      "nafLabel": "Réparation et maintenance navale",
+      "filiereStrategique": "Naval & Défense (BITD)",
+      "rangSousTraitance": "Sous-traitant Rang 2/3 (Naval Group)",
+      "adressePostale": "Quai du Commandant Malbert, Port de Commerce, 29200 Brest",
+      "commune": "Brest",
+      "codePostal": "29200",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 48.3829,
+      "lng": -4.4875,
+      "departmentCode": "29",
+      "departmentName": "Finistère",
+      "regionCode": "BRE",
+      "regionName": "Bretagne",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Compromission chaîne logistique",
+    "severity": "critique",
+    "sensitivityScore": 94,
+    "sensitivityJustification": "Maintenance de systèmes auxiliaires à proximité directe de la base navale de Brest et de la filière sous-marine.",
+    "modusOperandi": [
+      "Exploitation vulnérabilité VPN (CVE-2026-1142)",
+      "Exfiltration nocturne de plannings techniques",
+      "Rebond chaîne logistique"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "supply_chain",
+      "industrial_espionage",
+      "aerospace_defense"
+    ],
+    "suspectedActor": "Collectif cybercriminel présumé « Qilin-Affilié » (à recouper)",
+    "suspectedOrigin": "Indéterminé — serveur relais identifié hors espace Schengen",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "Ouest-France",
+      "url": "https://www.ouest-france.fr/bretagne/brest-29200/",
+      "publishedAt": "2026-12-22T20:20:00+01:00",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "France 3 Bretagne",
+      "BleepingComputer"
+    ],
+    "campaignTag": "CAMP-AERO-VPN-2026",
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-005",
+    "date": "2026-12-21",
+    "detectedAt": "2026-12-21T14:20:00+01:00",
+    "title": "Prise de participation minoritaire opaque dans un spécialiste toulousain des composites aéronautiques",
+    "summary": "Un fonds d'investissement immatriculé hors UE a tenté d'acquérir 18 % d'une PME innovante en composites thermoplastiques pour structures aéronautiques via une société écran européenne, déclenchant une alerte sur les seuils de contrôle des investissements étrangers en France (IEF).",
+    "excerptProof": "« La structure actionnariale de l'acquéreur, domicilié dans un État membre intermédiaire, masquerait des capitaux extra-européens intéressés par les brevets matériaux. »",
+    "targetCompany": "OcciComp Matériaux Avancés",
+    "sirene": {
+      "siret": "81277490300019",
+      "siren": "812774903",
+      "denomination": "OCCICOMP MATERIAUX AVANCES SAS",
+      "nafCode": "30.30Z",
+      "nafLabel": "Construction aéronautique et spatiale",
+      "filiereStrategique": "Aéronautique & Matériaux souverains",
+      "rangSousTraitance": "Sous-traitant Rang 2 (Airbus / Safran)",
+      "adressePostale": "8 Impasse Didier Daurat, Zone Aerospace, 31400 Toulouse",
+      "commune": "Toulouse",
+      "codePostal": "31400",
+      "contactPublic": "+33 (0)5 61 80 14 55",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 43.5732,
+      "lng": 1.4841,
+      "departmentCode": "31",
+      "departmentName": "Haute-Garonne",
+      "regionCode": "OCC",
+      "regionName": "Occitanie",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Prise de contrôle / Ingérence capitalistique",
+    "severity": "vigilance",
+    "sensitivityScore": 86,
+    "sensitivityJustification": "Détention de brevets dual-use sur les composites légers à haute tenue thermique utilisés en aéronautique civile et militaire.",
+    "modusOperandi": [
+      "Montage sociétaire écran intra-UE",
+      "Entrée au capital sous le seuil déclaratif",
+      "Ciblage portefeuille de brevets dual-use"
+    ],
+    "normalizedConcepts": [
+      "foreign_interference",
+      "industrial_espionage",
+      "aerospace_defense"
+    ],
+    "suspectedActor": "Consortium financier extra-européen (structuration à vérifier)",
+    "suspectedOrigin": "Capitaux présumés d'Asie de l'Est via véhicule européen (hypothèse presse)",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "La Dépêche du Midi",
+      "url": "https://www.ladepeche.fr/economie/",
+      "publishedAt": "2026-12-21T11:30:00+01:00",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Les Échos",
+      "Challenges"
+    ],
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-006",
+    "date": "2026-12-20",
+    "detectedAt": "2026-12-20T09:15:00+01:00",
+    "title": "Dégradation volontaire d'artères fibres optiques desservant une zone industrielle de défense dans le Var",
+    "summary": "Deux chambres de tirage télécoms ont été vandalisées de nuit à proximité du pôle naval et robotique sous-marine de Toulon-La Seyne, provoquant une coupure de six heures pour plusieurs PME de haute technologie.",
+    "excerptProof": "« Les câbles sectionnés avec précision desservaient exclusivement la zone d'activités technopolitaine, sans vol de cuivre constaté. »",
+    "targetCompany": "Technopôle Mer & Systèmes Toulon-Var",
+    "sirene": {
+      "siret": "44021988400031",
+      "siren": "440219884",
+      "denomination": "GIE TECHNOPOLE MER SYSTEMES",
+      "nafCode": "71.12B",
+      "nafLabel": "Ingénierie, études techniques",
+      "filiereStrategique": "Télécoms & Naval Défense",
+      "rangSousTraitance": "Écosystème sous-traitants Naval Group / OIV",
+      "adressePostale": "Avenue de la Mer, Parc Technologique de Brégaillon, 83500 La Seyne-sur-Mer",
+      "commune": "La Seyne-sur-Mer",
+      "codePostal": "83500",
+      "contactPublic": "+33 (0)4 94 11 29 40",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 43.1082,
+      "lng": 5.8861,
+      "departmentCode": "83",
+      "departmentName": "Var",
+      "regionCode": "PAC",
+      "regionName": "Provence-Alpes-Côte d'Azur",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Sabotage / Dégradation infrastructure",
+    "severity": "critique",
+    "sensitivityScore": 84,
+    "sensitivityJustification": "Desserte numérique d'un cluster de robotique sous-marine et de sous-traitants de la base navale de Toulon.",
+    "modusOperandi": [
+      "Sectionnement ciblé de câbles fibre optique",
+      "Absence de vol de matériaux (intention perturbatrice)",
+      "Action nocturne coordonnée sur 2 points"
+    ],
+    "normalizedConcepts": [
+      "sabotage",
+      "aerospace_defense"
+    ],
+    "suspectedActor": "Auteurs non identifiés (enquête judiciaire ouverte)",
+    "suspectedOrigin": "Inconnu — parallèle méthodologique à vérifier avec d'autres coupures UE",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "France 3 Provence-Alpes-Côte d'Azur",
+      "url": "https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur/",
+      "publishedAt": "2026-12-20T08:40:00+01:00",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Le Figaro",
+      "France 24"
+    ],
+    "campaignTag": "CAMP-INFRA-SABOTAGE-UE",
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-007",
+    "date": "2026-12-19",
+    "detectedAt": "2026-12-19T16:50:00+01:00",
+    "title": "Cyberattaque par rançongiciel contre un fournisseur basque espagnol de pièces moteurs (Guipuscoa)",
+    "summary": "Une entreprise d'usinage aéronautique implantée près de Saint-Sébastien (à 45 km des Pyrénées-Atlantiques) et travaillant pour les mêmes donneurs d'ordre franco-européens a subi un arrêt complet suite à l'exploitation de la même faille VPN périmétrique.",
+    "excerptProof": "« El País rapporte l'interruption de la chaîne de production d'un fournisseur aéronautique basque après une attaque par ransomware exploitant un équipement d'accès distant. »",
+    "targetCompany": "Euskadi AeroMecanica S.L.",
+    "sirene": {
+      "siret": "N/A (Entité UE - ES)",
+      "siren": "ES-B20948112",
+      "denomination": "EUSKADI AEROMECANICA SL",
+      "nafCode": "30.30Z",
+      "nafLabel": "Construction aéronautique et spatiale (équivalent NACE 30.30)",
+      "filiereStrategique": "Aéronautique & Défense (Chaîne transfrontalière UE)",
+      "rangSousTraitance": "Sous-traitant Rang 2 (Airbus / Safran / ITP)",
+      "adressePostale": "Parque Tecnológico de Gipuzkoa, Paseo Mikeletegi 52, 20009 Donostia-San Sebastián, Espagne",
+      "commune": "Donostia-San Sebastián",
+      "codePostal": "20009",
+      "contactPublic": "+34 943 01 18 40",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 43.2918,
+      "lng": -1.9845,
+      "departmentCode": "EU-ES",
+      "departmentName": "Guipuscoa (Espagne - Frontalier 64)",
+      "regionCode": "EU",
+      "regionName": "Union européenne",
+      "countryCode": "ES",
+      "countryName": "Espagne"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 87,
+    "sensitivityJustification": "Chaîne d'approvisionnement aéronautique transfrontalière directement couplée au bassin Bayonne-Pau-Toulouse.",
+    "modusOperandi": [
+      "Exploitation vulnérabilité VPN (CVE-2026-1142)",
+      "Chiffrement rançongiciel (ransomware)",
+      "Revendication sur site de fuite"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit",
+      "supply_chain",
+      "aerospace_defense"
+    ],
+    "suspectedActor": "Collectif cybercriminel présumé « Qilin-Affilié » (à recouper)",
+    "suspectedOrigin": "Indéterminé — corrélation technique directe avec INC-2026-001",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "El País (Tecnología)",
+      "url": "https://elpais.com/tecnologia/",
+      "publishedAt": "2026-12-19T15:10:00+01:00",
+      "isPaywalled": false,
+      "tier": 4
+    },
+    "secondaryMedia": [
+      "Reuters",
+      "The Hacker News"
+    ],
+    "campaignTag": "CAMP-AERO-VPN-2026",
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-008",
+    "date": "2026-12-18",
+    "detectedAt": "2026-12-18T11:30:00+01:00",
+    "title": "Perturbation informatique majeure chez un groupe coopératif agroalimentaire des Pays de la Loire",
+    "summary": "Un acteur majeur de la transformation laitière et logistique du froid en Loire-Atlantique a dû suspendre ses expéditions automatisées pendant 36 heures suite à une infection par rançongiciel.",
+    "excerptProof": "« Les lignes de conditionnement ont basculé en pilotage manuel afin d'éviter la perte de denrées périssables sur trois sites de l'Ouest. »",
+    "targetCompany": "Ouest-Lait & Logistique Froid",
+    "sirene": {
+      "siret": "31890244500067",
+      "siren": "318902445",
+      "denomination": "COOPERATIVE OUEST LAIT LOGISTIQUE",
+      "nafCode": "10.51A",
+      "nafLabel": "Fabrication de lait liquide et de produits frais",
+      "filiereStrategique": "Agroalimentaire & Souveraineté alimentaire",
+      "rangSousTraitance": "Producteur régional critique (chaîne du froid)",
+      "adressePostale": "Rue de l'Atlantique, Parc Industriel de la Loire, 44600 Saint-Nazaire",
+      "commune": "Saint-Nazaire",
+      "codePostal": "44600",
+      "contactPublic": "+33 (0)2 40 22 65 90",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 47.2806,
+      "lng": -2.2137,
+      "departmentCode": "44",
+      "departmentName": "Loire-Atlantique",
+      "regionCode": "PDL",
+      "regionName": "Pays de la Loire",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 76,
+    "sensitivityJustification": "Chaîne d'approvisionnement agroalimentaire et entreposage frigorifique régional à forte criticité logistique.",
+    "modusOperandi": [
+      "Hameçonnage initial compte prestataire",
+      "Chiffrement systèmes ERP et logistique froid",
+      "Demande de rançon"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "phishing_bec",
+      "agro_food"
+    ],
+    "suspectedActor": "Groupe cybercriminel opportuniste non attribué",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "Ouest-France",
+      "url": "https://www.ouest-france.fr/pays-de-la-loire/saint-nazaire-44600/",
+      "publishedAt": "2026-12-18T10:05:00+01:00",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "France Bleu Loire Océan",
+      "Zataz"
+    ],
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-009",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T15:05:00+01:00",
+    "title": "Tentative de débauchage massif et de captation de procédés dans une biotech santé lyonnaise",
+    "summary": "Un laboratoire de bioproduction vaccinale de la métropole de Lyon signale des approches coordonnées sur réseaux professionnels visant simultanément six chercheurs clés et la sollicitation d'études techniques sous faux prétexte académique.",
+    "excerptProof": "« Les propositions de missions de conseil très rémunérées visaient précisément les paramètres d'industrialisation des bioréacteurs. »",
+    "targetCompany": "RhôneBio Therapeutics SA",
+    "sirene": {
+      "siret": "79451230800025",
+      "siren": "794512308",
+      "denomination": "RHONEBIO THERAPEUTICS SA",
+      "nafCode": "21.20Z",
+      "nafLabel": "Fabrication de préparations pharmaceutiques",
+      "filiereStrategique": "Santé & Biotechnologies souveraines",
+      "rangSousTraitance": "Laboratoire bioproduction critique",
+      "adressePostale": "62 Avenue Tony Garnier, Biodistrict Gerland, 69007 Lyon",
+      "commune": "Lyon",
+      "codePostal": "69007",
+      "contactPublic": "+33 (0)4 72 76 31 00",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 45.7294,
+      "lng": 4.8286,
+      "departmentCode": "69",
+      "departmentName": "Rhône",
+      "regionCode": "ARA",
+      "regionName": "Auvergne-Rhône-Alpes",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Espionnage industriel / Captation PI",
+    "severity": "vigilance",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Savoir-faire stratégique de bioproduction pharmaceutique au sein du Biodistrict de Lyon-Gerland.",
+    "modusOperandi": [
+      "Ingénierie sociale sur réseaux professionnels",
+      "Approche de chercheurs clés sous couverture conseil",
+      "Demande de paramètres de procédés brevetés"
+    ],
+    "normalizedConcepts": [
+      "industrial_espionage",
+      "foreign_interference",
+      "health_biotech"
+    ],
+    "suspectedActor": "Cabinets de recrutement écrans (attribution non confirmée)",
+    "suspectedOrigin": "Entités enregistrées hors UE (à recouper)",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Progrès (article abonné)",
+      "url": "https://www.leprogres.fr/economie",
+      "publishedAt": "2026-12-17T13:20:00+01:00",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Challenges"
+    ],
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-010",
+    "date": "2026-12-16",
+    "detectedAt": "2026-12-16T08:30:00+01:00",
+    "title": "Survols de drones signalés près d'un poste d'interconnexion électrique haute tension dans le Nord",
+    "summary": "Deux vols stationnaires de drones ont été relevés à la tombée de la nuit au-dessus d'un poste électrique stratégique alimentant le bassin industriel de Dunkerque.",
+    "excerptProof": "« Les caméras thermiques du périmètre ont détecté deux aéronefs opérant de façon synchrone durant douze minutes avant de s'éloigner vers le littoral. »",
+    "targetCompany": "Poste Interconnexion Nord-Littoral",
+    "sirene": {
+      "siret": "44461925801420",
+      "siren": "444619258",
+      "denomination": "RESEAU TRANSPORT ELECTRICITE — SITE LITTORAL",
+      "nafCode": "35.12Z",
+      "nafLabel": "Transport d'électricité",
+      "filiereStrategique": "Énergie & OIV critique",
+      "rangSousTraitance": "Opérateur d'Importance Vitale (OIV)",
+      "adressePostale": "Route des Dunes, Zone Énergétique, 59820 Gravelines",
+      "commune": "Gravelines",
+      "codePostal": "59820",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 51.0052,
+      "lng": 2.1318,
+      "departmentCode": "59",
+      "departmentName": "Nord",
+      "regionCode": "HDF",
+      "regionName": "Hauts-de-France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "critique",
+    "sensitivityScore": 95,
+    "sensitivityJustification": "Infrastructure critique de transport d'électricité haute tension et corridor énergétique industriel de Dunkerque.",
+    "modusOperandi": [
+      "Survol nocturne par drone sans transpondeur",
+      "Vol synchrone de deux appareils",
+      "Observation d'ouvrages haute tension"
+    ],
+    "normalizedConcepts": [
+      "uav_drone",
+      "energy_oiv"
+    ],
+    "suspectedActor": "Opérateurs non identifiés (à recouper avec survols UE)",
+    "suspectedOrigin": "Inconnu",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "France 3 Hauts-de-France",
+      "url": "https://france3-regions.francetvinfo.fr/hauts-de-france/",
+      "publishedAt": "2026-12-16T07:55:00+01:00",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Le Monde",
+      "Reuters"
+    ],
+    "campaignTag": "CAMP-UAV-OIV-2026",
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-011",
+    "date": "2026-12-15",
+    "detectedAt": "2026-12-15T14:40:00+01:00",
+    "title": "Alerte allemande sur des survols de drones au-dessus d'un parc industriel défense-énergie près de Munich",
+    "summary": "Der Spiegel et Politico Europe rapportent plusieurs survols nocturnes de drones de grande autonomie au-dessus d'un site de propulsion et d'un nœud énergétique bavarois, présentant des caractéristiques opérationnelles similaires aux observations françaises.",
+    "excerptProof": "« German security authorities investigate repeated nocturnal UAV overflights above aerospace and energy facilities in Bavaria. »",
+    "targetCompany": "Bayern Antrieb & Energie Park",
+    "sirene": {
+      "siret": "N/A (Entité UE - DE)",
+      "siren": "DE-HRB-219408",
+      "denomination": "BAYERN ANTRIEB & ENERGIE GMBH",
+      "nafCode": "30.30Z",
+      "nafLabel": "Construction aéronautique et spatiale (équivalent NACE 30.30)",
+      "filiereStrategique": "Aéronautique & Énergie (UE)",
+      "rangSousTraitance": "Écosystème propulsion aéronautique européenne",
+      "adressePostale": "Dachauer Str. 665, 80995 München, Allemagne",
+      "commune": "München",
+      "codePostal": "80995",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 48.2185,
+      "lng": 11.4642,
+      "departmentCode": "EU-DE",
+      "departmentName": "Bavière (Allemagne)",
+      "regionCode": "EU",
+      "regionName": "Union européenne",
+      "countryCode": "DE",
+      "countryName": "Allemagne"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "critique",
+    "sensitivityScore": 91,
+    "sensitivityJustification": "Site industriel dual aéronautique/défense en Allemagne présentant une concordance méthodologique avec les survols français.",
+    "modusOperandi": [
+      "Survol nocturne par drone sans transpondeur",
+      "Appareils longue autonomie",
+      "Repérage périmétrique répété"
+    ],
+    "normalizedConcepts": [
+      "uav_drone",
+      "aerospace_defense",
+      "energy_oiv"
+    ],
+    "suspectedActor": "Opérateurs non identifiés — piste d'action hybride évoquée par la presse allemande (à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "Politico Europe",
+      "url": "https://www.politico.eu/section/defense/",
+      "publishedAt": "2026-12-15T12:10:00+01:00",
+      "isPaywalled": false,
+      "tier": 4
+    },
+    "secondaryMedia": [
+      "Der Spiegel",
+      "Euractiv"
+    ],
+    "campaignTag": "CAMP-UAV-OIV-2026",
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-012",
+    "date": "2026-12-14",
+    "detectedAt": "2026-12-14T10:15:00+01:00",
+    "title": "Fraude au président sophistiquée par clonage vocal visant une ETI de l'électronique de défense (Hauts-de-Seine)",
+    "summary": "Une tentative de virement frauduleux de 1,8 M€ accompagnée d'une demande de transmission de documents contractuels a été déjouée chez un sous-traitant électronique de Meudon grâce au contre-appel interne.",
+    "excerptProof": "« L'appel téléphonique imitait la voix du directeur général en utilisant des extraits d'interviews publiques pour réclamer une opération confidentielle urgente. »",
+    "targetCompany": "Seine Optronique & Capteurs SAS",
+    "sirene": {
+      "siret": "40129384700051",
+      "siren": "401293847",
+      "denomination": "SEINE OPTRONIQUE ET CAPTEURS",
+      "nafCode": "26.51B",
+      "nafLabel": "Fabrication d'instrumentation scientifique et technique",
+      "filiereStrategique": "Électronique & Défense (BITD)",
+      "rangSousTraitance": "Sous-traitant Rang 2 (Thales / MBDA)",
+      "adressePostale": "19 Avenue de l'Europe, 92360 Meudon",
+      "commune": "Meudon",
+      "codePostal": "92360",
+      "contactPublic": "+33 (0)1 46 29 51 80",
+      "homonymyWarning": true,
+      "homonymyNote": "Raison sociale proche de 'Seine Optique SARL' (75008 Paris) ; confirmation SIRET recommandée."
+    },
+    "location": {
+      "lat": 48.7869,
+      "lng": 2.2185,
+      "departmentCode": "92",
+      "departmentName": "Hauts-de-Seine",
+      "regionCode": "IDF",
+      "regionName": "Île-de-France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Hameçonnage ciblé / Fraude dirigeant",
+    "severity": "vigilance",
+    "sensitivityScore": 82,
+    "sensitivityJustification": "Fournisseur d'optronique et capteurs de précision pour grands groupes de défense franciliens.",
+    "modusOperandi": [
+      "Clonage vocal IA (deepfake audio)",
+      "Fraude au président (FOVI / BEC)",
+      "Demande conjointe de pièces contractuelles"
+    ],
+    "normalizedConcepts": [
+      "phishing_bec",
+      "industrial_espionage",
+      "aerospace_defense"
+    ],
+    "suspectedActor": "Réseau de fraude internationale (à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "LeMagIT",
+      "url": "https://www.lemagit.fr/",
+      "publishedAt": "2026-12-14T09:10:00+01:00",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": [
+      "Les Échos",
+      "RFI"
+    ],
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-013",
+    "date": "2026-12-12",
+    "detectedAt": "2026-12-12T17:20:00+01:00",
+    "title": "Compromission d'un éditeur logiciel de gestion de maintenance utilisé par des hôpitaux du Grand Est",
+    "summary": "Un prestataire informatique médical basé à Strasbourg a publié un avis de sécurité suite à une intrusion dans son portail de télémaintenance, conduisant plusieurs cliniques et fournisseurs biomédicaux à couper leurs accès distants par précaution.",
+    "excerptProof": "« Le CERT-FR recommande l'audit immédiat des journaux d'authentification des comptes de support technique sur les 30 derniers jours. »",
+    "targetCompany": "Alsace MedSoft Solutions",
+    "sirene": {
+      "siret": "53288190400018",
+      "siren": "532881904",
+      "denomination": "ALSACE MEDSOFT SOLUTIONS SAS",
+      "nafCode": "62.01Z",
+      "nafLabel": "Programmation informatique",
+      "filiereStrategique": "Santé & Numérique critique",
+      "rangSousTraitance": "Prestataire SI pour établissements de santé",
+      "adressePostale": "11 Rue de la Haye, Espace Européen de l'Entreprise, 67300 Schiltigheim",
+      "commune": "Schiltigheim",
+      "codePostal": "67300",
+      "contactPublic": "+33 (0)3 88 18 44 20",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 48.6134,
+      "lng": 7.7128,
+      "departmentCode": "67",
+      "departmentName": "Bas-Rhin",
+      "regionCode": "GES",
+      "regionName": "Grand Est",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Compromission chaîne logistique",
+    "severity": "confirme",
+    "sensitivityScore": 79,
+    "sensitivityJustification": "Effet rebond potentiel sur une vingtaine d'établissements de santé et prestataires biomédicaux du Grand Est.",
+    "modusOperandi": [
+      "Compromission portail de télémaintenance",
+      "Vol de jetons de session support",
+      "Rebond chaîne logistique logicielle"
+    ],
+    "normalizedConcepts": [
+      "supply_chain",
+      "vulnerability_exploit",
+      "health_biotech"
+    ],
+    "suspectedActor": "Acteur cybercriminel non identifié",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/",
+      "publishedAt": "2026-12-12T15:30:00+01:00",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": [
+      "France Bleu Alsace",
+      "Zataz"
+    ],
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-014",
+    "date": "2026-12-10",
+    "detectedAt": "2026-12-10T13:00:00+01:00",
+    "title": "Perturbation coordonnée des systèmes de gestion portuaire et logistique énergétique à Anvers (Belgique)",
+    "summary": "Le Soir et Euractiv font état d'une tentative d'intrusion combinée à des dégradations sur des armoires de transmission desservant un terminal de transit de gaz et matériaux critiques en Belgique.",
+    "excerptProof": "« Les autorités belges examinent les liens entre la tentative d'accès au réseau SCADA logistique et le sectionnement d'un câble de secours. »",
+    "targetCompany": "Antwerp Energy & Bulk Terminal NV",
+    "sirene": {
+      "siret": "N/A (Entité UE - BE)",
+      "siren": "BE-0458.912.330",
+      "denomination": "ANTWERP ENERGY BULK TERMINAL NV",
+      "nafCode": "52.22Z",
+      "nafLabel": "Services auxiliaires des transports par eau (NACE 52.22)",
+      "filiereStrategique": "Énergie & Logistique maritime UE",
+      "rangSousTraitance": "Terminal énergétique critique UE",
+      "adressePostale": "Scheldelaan 420, 2040 Antwerpen, Belgique",
+      "commune": "Antwerpen",
+      "codePostal": "2040",
+      "contactPublic": "+32 3 560 44 10",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 51.2895,
+      "lng": 4.3012,
+      "departmentCode": "EU-BE",
+      "departmentName": "Anvers (Belgique)",
+      "regionCode": "EU",
+      "regionName": "Union européenne",
+      "countryCode": "BE",
+      "countryName": "Belgique"
+    },
+    "threatType": "Sabotage / Dégradation infrastructure",
+    "severity": "critique",
+    "sensitivityScore": 89,
+    "sensitivityJustification": "Nœud énergétique et logistique majeur d'Europe occidentale interconnecté avec les flux industriels du Nord de la France.",
+    "modusOperandi": [
+      "Sectionnement ciblé de câbles fibre optique",
+      "Tentative d'intrusion réseau logistique",
+      "Action hybride physique/cyber"
+    ],
+    "normalizedConcepts": [
+      "sabotage",
+      "energy_oiv",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Auteurs non identifiés — schéma hybride sous surveillance européenne",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "Euractiv",
+      "url": "https://www.euractiv.com/sections/cybersecurity/",
+      "publishedAt": "2026-12-10T11:20:00+01:00",
+      "isPaywalled": false,
+      "tier": 4
+    },
+    "secondaryMedia": [
+      "Le Soir",
+      "Reuters"
+    ],
+    "campaignTag": "CAMP-INFRA-SABOTAGE-UE",
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  },
+  {
+    "id": "INC-2026-015",
+    "date": "2026-12-08",
+    "detectedAt": "2026-12-08T19:45:00+01:00",
+    "title": "Tentative d'intrusion sur les accès externes d'un sous-traitant de télémesure spatiale en Guyane",
+    "summary": "Un prestataire d'ingénierie télécoms opérant autour de Kourou a détecté des tentatives répétées de pulvérisation de mots de passe et d'exploitation VPN ciblant ses ingénieurs en mission.",
+    "excerptProof": "« Les tentatives provenaient d'un réseau de routeurs résidentiels compromis et ont été bloquées par la double authentification matérielle. »",
+    "targetCompany": "Guyane Télémétrie & Spatial SARL",
+    "sirene": {
+      "siret": "49812033400016",
+      "siren": "498120334",
+      "denomination": "GUYANE TELEMETRIE ET SPATIAL",
+      "nafCode": "30.30Z",
+      "nafLabel": "Construction aéronautique et spatiale",
+      "filiereStrategique": "Spatial & Souveraineté (CSG Kourou)",
+      "rangSousTraitance": "Sous-traitant Rang 3 écosystème spatial",
+      "adressePostale": "Zone Artisanale Pariacabo, 97310 Kourou",
+      "commune": "Kourou",
+      "codePostal": "97310",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 5.1611,
+      "lng": -52.6498,
+      "departmentCode": "973",
+      "departmentName": "Guyane",
+      "regionCode": "GUF",
+      "regionName": "Guyane (Outre-mer)",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Espionnage industriel / Captation PI",
+    "severity": "confirme",
+    "sensitivityScore": 88,
+    "sensitivityJustification": "Activité de télémesure en périphérie du Centre Spatial Guyanais (intérêt stratégique spatial européen).",
+    "modusOperandi": [
+      "Exploitation vulnérabilité VPN (CVE-2026-1142)",
+      "Pulvérisation de mots de passe (password spraying)",
+      "Relais par routeurs compromis"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "industrial_espionage",
+      "aerospace_defense"
+    ],
+    "suspectedActor": "Acteur persistant non attribué (à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "RFI",
+      "url": "https://www.rfi.fr/fr/",
+      "publishedAt": "2026-12-08T18:10:00+01:00",
+      "isPaywalled": false,
+      "tier": 2
+    },
+    "secondaryMedia": [
+      "France 24"
+    ],
+    "campaignTag": "CAMP-AERO-VPN-2026",
+    "dataOrigin": "DEMO_ILLUSTRATION"
+  }
+]

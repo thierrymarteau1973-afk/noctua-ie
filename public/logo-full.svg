@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Noctua IE">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#0E1E3C" />
+      <stop offset="65%" stop-color="#070C18" />
+      <stop offset="100%" stop-color="#04070F" />
+    </radialGradient>
+    <linearGradient id="electricStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="cyanBright" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC" />
+      <stop offset="100%" stop-color="#00E5FF" />
+    </linearGradient>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="240" height="240" rx="28" fill="url(#bgGrad)" stroke="#1E3A5F" stroke-width="2" />
+
+  <!-- Subtle tactical reticle arc -->
+  <circle cx="120" cy="96" r="66" fill="none" stroke="#00E5FF" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="6 6" />
+
+  <!-- Electric Owl Geometry -->
+  <g filter="url(#neonGlow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer silhouette & ear tufts -->
+    <path
+      d="M66 46 L94 64 L120 56 L146 64 L174 46 L166 86 L176 112 L152 146 L120 164 L88 146 L64 112 L74 86 Z"
+      stroke="url(#electricStroke)"
+      stroke-width="3.2"
+    />
+    <!-- Inner brow V -->
+    <path
+      d="M72 56 L108 82 L120 98 L132 82 L168 56"
+      stroke="#00E5FF"
+      stroke-width="2.6"
+    />
+    <!-- Cheek & wing circuit facets -->
+    <path
+      d="M74 86 L86 116 L120 144 L154 116 L166 86"
+      stroke="#1D6BFF"
+      stroke-width="2.2"
+    />
+    <path
+      d="M92 126 L120 154 L148 126"
+      stroke="#00E5FF"
+      stroke-opacity="0.7"
+      stroke-width="1.8"
+    />
+    <!-- Eyes outer rings -->
+    <circle cx="96" cy="96" r="14" stroke="url(#cyanBright)" stroke-width="2.6" />
+    <circle cx="144" cy="96" r="14" stroke="url(#cyanBright)" stroke-width="2.6" />
+    <!-- Glowing pupils -->
+    <circle cx="96" cy="96" r="5" fill="#00E5FF" stroke="#E0F2FE" stroke-width="1.2" />
+    <circle cx="144" cy="96" r="5" fill="#00E5FF" stroke="#E0F2FE" stroke-width="1.2" />
+    <!-- Geometric diamond beak -->
+    <path
+      d="M120 98 L113 114 L120 124 L127 114 Z"
+      fill="#00E5FF"
+      fill-opacity="0.25"
+      stroke="#00E5FF"
+      stroke-width="2.2"
+    />
+    <!-- Circuit node ticks -->
+    <line x1="56" y1="96" x2="68" y2="96" stroke="#00E5FF" stroke-width="2" />
+    <line x1="172" y1="96" x2="184" y2="96" stroke="#00E5FF" stroke-width="2" />
+    <circle cx="54" cy="96" r="2.2" fill="#00E5FF" />
+    <circle cx="186" cy="96" r="2.2" fill="#00E5FF" />
+  </g>
+
+  <!-- Brand Wordmark -->
+  <text
+    x="120"
+    y="204"
+    text-anchor="middle"
+    fill="#F8FAFC"
+    font-family="Inter, Segoe UI, Arial, sans-serif"
+    font-size="23"
+    font-weight="700"
+    letter-spacing="5"
+  >NOCTUA <tspan fill="#00E5FF">IE</tspan></text>
+</svg>
