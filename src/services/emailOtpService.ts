@@ -23,9 +23,21 @@ export interface AuthProviderConfig {
 export interface UserSession {
   email: string;
   userKey: string; // Clé unique dérivée de l'email pour isoler les données de session
+  displayName?: string;
+  serviceUnit?: string;
   authenticatedAt: string;
   providerUsed: AuthProviderMode;
 }
+
+export interface RegisteredUserProfile {
+  email: string;
+  userKey: string;
+  displayName: string;
+  serviceUnit: string;
+  registeredAt: string;
+}
+
+export type AuthIntent = 'login' | 'signup';
 
 export const DEFAULT_AUTH_CONFIG: AuthProviderConfig = {
   provider: 'local_fallback',
@@ -39,6 +51,31 @@ export const DEFAULT_AUTH_CONFIG: AuthProviderConfig = {
 
 const STORAGE_SESSION = 'noctua_ie_active_session_v1';
 const STORAGE_AUTH_CONFIG = 'noctua_ie_auth_config_v1';
+const STORAGE_REGISTERED_USERS = 'noctua_ie_registered_users_v1';
+
+export function loadRegisteredUsers(): RegisteredUserProfile[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_REGISTERED_USERS);
+    return raw ? (JSON.parse(raw) as RegisteredUserProfile[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function findRegisteredUser(email: string): RegisteredUserProfile | undefined {
+  const clean = normalizeEmail(email);
+  return loadRegisteredUsers().find((u) => u.email === clean);
+}
+
+export function upsertRegisteredUser(profile: RegisteredUserProfile): void {
+  try {
+    const list = loadRegisteredUsers().filter((u) => u.email !== profile.email);
+    list.unshift(profile);
+    localStorage.setItem(STORAGE_REGISTERED_USERS, JSON.stringify(list));
+  } catch {
+    // ignore
+  }
+}
 
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
@@ -156,6 +193,9 @@ export function isDomainAllowed(email: string, cfg: AuthProviderConfig): boolean
 // Stockage éphémère en mémoire (jamais persisté en clair) pour EmailJS / Local Fallback
 interface PendingOtpRecord {
   email: string;
+  intent: AuthIntent;
+  displayName?: string;
+  serviceUnit?: string;
   codeHash: string;
   expiresAt: number;
   attemptsLeft: number;
@@ -186,8 +226,14 @@ export interface SendOtpResult {
 
 export async function requestEmailOtpCode(
   rawEmail: string,
-  config: AuthProviderConfig
+  config: AuthProviderConfig,
+  options?: {
+    intent?: AuthIntent;
+    displayName?: string;
+    serviceUnit?: string;
+  }
 ): Promise<SendOtpResult> {
+  const intent: AuthIntent = options?.intent ?? 'login';
   const email = normalizeEmail(rawEmail);
   if (!isValidEmail(email)) {
     return {
@@ -209,6 +255,25 @@ export async function requestEmailOtpCode(
 
   const provider = resolveActiveProvider(config);
 
+  // Contrôle S'inscrire vs Se connecter (en mode EmailJS / local autonome)
+  if (provider !== 'supabase') {
+    const existing = findRegisteredUser(email);
+    if (intent === 'login' && !existing) {
+      return {
+        ok: false,
+        providerUsed: provider,
+        message: `Aucun compte trouvé pour ${email} sur ce poste. Cliquez sur l’onglet « S’inscrire » pour créer votre session.`
+      };
+    }
+    if (intent === 'signup' && existing) {
+      return {
+        ok: false,
+        providerUsed: provider,
+        message: `Un compte existe déjà pour ${email}. Utilisez l’onglet « Se connecter » pour recevoir votre code d’accès.`
+      };
+    }
+  }
+
   // 1. SUPABASE AUTH EMAIL OTP (envoi réel sécurisé côté serveur)
   if (provider === 'supabase') {
     try {
@@ -222,15 +287,31 @@ export async function requestEmailOtpCode(
         },
         body: JSON.stringify({
           email,
-          create_user: true
+          create_user: intent === 'signup',
+          data:
+            intent === 'signup'
+              ? {
+                  display_name: options?.displayName?.trim() || '',
+                  service_unit: options?.serviceUnit?.trim() || ''
+                }
+              : undefined
         })
       });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        throw new Error(errData?.msg || errData?.error_description || `HTTP ${res.status}`);
+        const rawErr = errData?.msg || errData?.error_description || `HTTP ${res.status}`;
+        if (intent === 'login' && /signups not allowed|not found/i.test(rawErr)) {
+          throw new Error(
+            `Compte non inscrit pour ${email}. Cliquez sur « S’inscrire » pour créer votre session.`
+          );
+        }
+        throw new Error(rawErr);
       }
       pendingOtp = {
         email,
+        intent,
+        displayName: options?.displayName?.trim(),
+        serviceUnit: options?.serviceUnit?.trim(),
         codeHash: '',
         expiresAt: Date.now() + 10 * 60 * 1000,
         attemptsLeft: 5,
@@ -239,7 +320,7 @@ export async function requestEmailOtpCode(
       return {
         ok: true,
         providerUsed: 'supabase',
-        message: `Un code de vérification à 6 chiffres vient d'être envoyé par email à ${email}. Vérifiez votre boîte de réception (et vos courriers indésirables).`
+        message: `Un code de vérification à 6 chiffres vient d'être envoyé par email à ${email}. Vérifiez votre boîte de réception.`
       };
     } catch (err) {
       return {
@@ -268,6 +349,7 @@ export async function requestEmailOtpCode(
             user_email: email,
             otp_code: code,
             code,
+            action_label: intent === 'signup' ? 'Inscription Noctua IE' : 'Connexion Noctua IE',
             app_name: 'Noctua IE',
             expires_minutes: '10'
           }
@@ -279,6 +361,9 @@ export async function requestEmailOtpCode(
       }
       pendingOtp = {
         email,
+        intent,
+        displayName: options?.displayName?.trim(),
+        serviceUnit: options?.serviceUnit?.trim(),
         codeHash,
         expiresAt: Date.now() + 10 * 60 * 1000,
         attemptsLeft: 5,
@@ -287,7 +372,7 @@ export async function requestEmailOtpCode(
       return {
         ok: true,
         providerUsed: 'emailjs',
-        message: `Un code de connexion à 6 chiffres a été envoyé par email à ${email} (valable 10 minutes).`
+        message: `Un code à 6 chiffres a été envoyé par email à ${email} (valable 10 minutes).`
       };
     } catch (err) {
       return {
@@ -301,6 +386,9 @@ export async function requestEmailOtpCode(
   // 3. MODE AUTONOME LOCAL (aucun relais email externe encore configuré)
   pendingOtp = {
     email,
+    intent,
+    displayName: options?.displayName?.trim(),
+    serviceUnit: options?.serviceUnit?.trim(),
     codeHash,
     expiresAt: Date.now() + 10 * 60 * 1000,
     attemptsLeft: 5,
@@ -311,7 +399,10 @@ export async function requestEmailOtpCode(
     ok: true,
     providerUsed: 'local_fallback',
     localPreviewCode: code,
-    message: `Relais d'envoi email (Supabase ou EmailJS) non encore relié : code temporaire de session généré localement pour ${email}.`
+    message:
+      intent === 'signup'
+        ? `Code d’inscription à 6 chiffres généré localement pour ${email} (relais email externe non encore configuré).`
+        : `Code de connexion à 6 chiffres généré localement pour ${email} (relais email externe non encore configuré).`
   };
 }
 
@@ -365,9 +456,26 @@ export async function verifyEmailOtpCode(
           message: `Code invalide (${pendingOtp.attemptsLeft} essai(s) restant(s)).`
         };
       }
+      const existingProfile = findRegisteredUser(email);
+      const userKey = deriveUserKey(email);
+      const displayName = pendingOtp.displayName || existingProfile?.displayName || '';
+      const serviceUnit = pendingOtp.serviceUnit || existingProfile?.serviceUnit || '';
+
+      if (pendingOtp.intent === 'signup' || !existingProfile) {
+        upsertRegisteredUser({
+          email,
+          userKey,
+          displayName,
+          serviceUnit,
+          registeredAt: new Date().toISOString()
+        });
+      }
+
       const session: UserSession = {
         email,
-        userKey: deriveUserKey(email),
+        userKey,
+        displayName,
+        serviceUnit,
         authenticatedAt: new Date().toISOString(),
         providerUsed: 'supabase'
       };
@@ -389,9 +497,26 @@ export async function verifyEmailOtpCode(
     };
   }
 
+  const existingProfile = findRegisteredUser(email);
+  const userKey = deriveUserKey(email);
+  const displayName = pendingOtp.displayName || existingProfile?.displayName || '';
+  const serviceUnit = pendingOtp.serviceUnit || existingProfile?.serviceUnit || '';
+
+  if (pendingOtp.intent === 'signup' || !existingProfile) {
+    upsertRegisteredUser({
+      email,
+      userKey,
+      displayName,
+      serviceUnit,
+      registeredAt: new Date().toISOString()
+    });
+  }
+
   const session: UserSession = {
     email,
-    userKey: deriveUserKey(email),
+    userKey,
+    displayName,
+    serviceUnit,
     authenticatedAt: new Date().toISOString(),
     providerUsed: pendingOtp.provider
   };

@@ -1,7 +1,21 @@
 import React, { useState } from 'react';
-import { Mail, KeyRound, ShieldCheck, ArrowRight, RotateCcw, AlertTriangle, Lock } from 'lucide-react';
 import {
+  Mail,
+  KeyRound,
+  ShieldCheck,
+  ArrowRight,
+  RotateCcw,
+  AlertTriangle,
+  Lock,
+  UserPlus,
+  LogIn,
+  Building2,
+  User
+} from 'lucide-react';
+import {
+  AuthIntent,
   AuthProviderConfig,
+  loadRegisteredUsers,
   requestEmailOtpCode,
   resolveActiveProvider,
   UserSession,
@@ -15,8 +29,14 @@ interface AuthGateModalProps {
 }
 
 export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuthenticated }) => {
-  const [step, setStep] = useState<'email' | 'code'>('email');
+  const registeredUsers = loadRegisteredUsers();
+  // Si aucun compte n'existe encore sur ce poste, ouvrir directement sur "S'inscrire"
+  const [intent, setIntent] = useState<AuthIntent>(registeredUsers.length > 0 ? 'login' : 'signup');
+  const [step, setStep] = useState<'form' | 'code'>('form');
   const [email, setEmail] = useState('');
+  const [displayName, setDisplayName] = useState('');
+  const [serviceUnit, setServiceUnit] = useState('');
+  const [charterOk, setCharterOk] = useState(false);
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -25,14 +45,32 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
 
   const activeProvider = resolveActiveProvider(authConfig);
 
+  const switchIntent = (next: AuthIntent) => {
+    setIntent(next);
+    setStep('form');
+    setCode('');
+    setErrorMsg(null);
+    setInfoMsg(null);
+    setLocalPreviewCode(null);
+  };
+
   const handleRequestCode = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (intent === 'signup' && !charterOk) {
+      setErrorMsg('Veuillez accepter la charte OSINT / RGPD pour finaliser votre inscription.');
+      return;
+    }
+
     setErrorMsg(null);
     setInfoMsg(null);
     setLocalPreviewCode(null);
     setLoading(true);
 
-    const res = await requestEmailOtpCode(email, authConfig);
+    const res = await requestEmailOtpCode(email, authConfig, {
+      intent,
+      displayName,
+      serviceUnit
+    });
     setLoading(false);
 
     if (!res.ok) {
@@ -68,28 +106,60 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
     <div className="fixed inset-0 z-[1600] flex items-center justify-center overflow-y-auto bg-[#040812] p-4">
       <div className="w-full max-w-lg overflow-hidden rounded-2xl border-2 border-cyan-electric bg-[#0D1628] shadow-2xl">
         {/* En-tête Noctua IE */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-700 bg-[#071020] px-6 py-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-700 bg-[#071020] px-6 py-4">
           <NoctuaLogo compact />
           <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-cyan-electric/70 bg-cyan-950/60 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-cyan-200">
             <Lock className="w-3.5 h-3.5" />
-            Session Individuelle
+            Accès par Session
           </span>
         </div>
 
-        <div className="space-y-5 p-6">
+        {/* Deux gros boutons encadrés : Se connecter / S'inscrire */}
+        <div className="grid grid-cols-2 gap-2.5 border-b-2 border-slate-700 bg-[#0A1324] px-6 py-3.5">
+          <button
+            type="button"
+            onClick={() => switchIntent('login')}
+            className={`inline-flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-2.5 text-sm font-extrabold transition-all cursor-pointer ${
+              intent === 'login'
+                ? 'border-cyan-electric bg-cyan-500/25 text-white shadow-cyan-glow'
+                : 'border-slate-500 bg-[#13213A] text-slate-200 hover:border-cyan-400 hover:text-white'
+            }`}
+          >
+            <LogIn className="w-4 h-4 text-cyan-electric" />
+            Se connecter
+          </button>
+
+          <button
+            type="button"
+            onClick={() => switchIntent('signup')}
+            className={`inline-flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-2.5 text-sm font-extrabold transition-all cursor-pointer ${
+              intent === 'signup'
+                ? 'border-emerald-400 bg-emerald-600/30 text-white shadow-lg'
+                : 'border-slate-500 bg-[#13213A] text-slate-200 hover:border-emerald-400 hover:text-white'
+            }`}
+          >
+            <UserPlus className="w-4 h-4 text-emerald-300" />
+            S&apos;inscrire
+          </button>
+        </div>
+
+        <div className="space-y-4 p-6">
           <div>
-            <h1 className="text-xl font-extrabold text-white">
-              Connexion par adresse email &amp; code à usage unique
+            <h1 className="text-lg font-extrabold text-white">
+              {intent === 'signup'
+                ? 'Créer votre session personnelle Noctua IE'
+                : 'Se connecter à votre session personnelle'}
             </h1>
-            <p className="mt-1 text-sm text-slate-200">
-              Chaque utilisateur dispose de sa propre session cloisonnée (dossiers de suivi,
-              Watchlist SIRET, listes de diffusion, flux RSS personnels et identifiant PDF).
+            <p className="mt-1 text-xs sm:text-sm text-slate-200">
+              {intent === 'signup'
+                ? 'Renseignez votre adresse email professionnelle pour recevoir un code à 6 chiffres et ouvrir votre espace personnel cloisonné.'
+                : 'Saisissez votre adresse email déjà inscrite pour recevoir un nouveau code à usage unique à 6 chiffres.'}
             </p>
           </div>
 
           {/* Statut du relais d'envoi email */}
           <div
-            className={`rounded-xl border px-3.5 py-2.5 text-xs font-bold ${
+            className={`rounded-xl border px-3.5 py-2 text-xs font-bold ${
               activeProvider === 'local_fallback'
                 ? 'border-amber-400/80 bg-amber-950/45 text-amber-100'
                 : 'border-emerald-400/80 bg-emerald-950/45 text-emerald-100'
@@ -98,30 +168,22 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
             {activeProvider === 'supabase' && (
               <span>
                 Relais Email actif : <strong>Supabase Auth OTP</strong> — code à 6 chiffres envoyé
-                directement sur votre boîte mail.
+                par email.
               </span>
             )}
             {activeProvider === 'emailjs' && (
               <span>
-                Relais Email actif : <strong>EmailJS</strong> — code à 6 chiffres envoyé directement
-                sur votre boîte mail.
+                Relais Email actif : <strong>EmailJS</strong> — code à 6 chiffres envoyé par email.
               </span>
             )}
             {activeProvider === 'local_fallback' && (
               <span>
-                Relais email externe (Supabase ou EmailJS) non encore connecté : un code temporaire
-                à 6 chiffres sera généré pour ouvrir votre session. Vous pourrez connecter l&apos;envoi
-                email réel en 2 minutes dans <strong>Configuration IA → Authentification Email</strong>.
+                Mode autonome : code à 6 chiffres généré localement (connectez{' '}
+                <strong>Supabase</strong> ou <strong>EmailJS</strong> dans{' '}
+                <em>Configuration IA</em> pour l&apos;envoi réel par email).
               </span>
             )}
           </div>
-
-          {authConfig.allowedDomains.length > 0 && (
-            <div className="text-xs font-semibold text-cyan-200">
-              Domaines autorisés :{' '}
-              <span className="font-mono text-white">{authConfig.allowedDomains.join(', ')}</span>
-            </div>
-          )}
 
           {errorMsg && (
             <div className="flex items-start gap-2 rounded-xl border-2 border-red-400 bg-red-950/70 p-3 text-xs font-bold text-red-100">
@@ -137,9 +199,9 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
           )}
 
           {localPreviewCode && step === 'code' && (
-            <div className="rounded-xl border-2 border-amber-400 bg-amber-950/60 p-3.5 text-center">
+            <div className="rounded-xl border-2 border-amber-400 bg-amber-950/60 p-3 text-center">
               <div className="text-[11px] font-bold uppercase tracking-wider text-amber-200">
-                Code de session temporaire (en attente du relais Email Supabase / EmailJS)
+                Code à 6 chiffres (mode autonome en attente du relais Email)
               </div>
               <div className="mt-1 font-mono text-2xl font-extrabold tracking-[0.35em] text-white">
                 {localPreviewCode}
@@ -147,15 +209,15 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
             </div>
           )}
 
-          {step === 'email' ? (
-            <form onSubmit={handleRequestCode} className="space-y-4">
+          {step === 'form' ? (
+            <form onSubmit={handleRequestCode} className="space-y-3.5">
               <div>
                 <label
                   htmlFor="auth-email-input"
-                  className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-200"
+                  className="mb-1 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-200"
                 >
                   <Mail className="w-4 h-4 text-cyan-electric" />
-                  Votre adresse email professionnelle
+                  Adresse email professionnelle *
                 </label>
                 <input
                   id="auth-email-input"
@@ -165,17 +227,88 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ex. prenom.nom@service.fr"
-                  className="stitch-input text-base"
+                  className="stitch-input"
                 />
               </div>
+
+              {intent === 'signup' && (
+                <>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="auth-name-input"
+                        className="mb-1 flex items-center gap-1 text-xs font-bold text-slate-200"
+                      >
+                        <User className="w-3.5 h-3.5 text-cyan-electric" />
+                        Nom / Identifiant PDF
+                      </label>
+                      <input
+                        id="auth-name-input"
+                        type="text"
+                        value={displayName}
+                        onChange={(e) => setDisplayName(e.target.value)}
+                        placeholder="Ex. Référent Sûreté 64"
+                        className="stitch-input py-2 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="auth-unit-input"
+                        className="mb-1 flex items-center gap-1 text-xs font-bold text-slate-200"
+                      >
+                        <Building2 className="w-3.5 h-3.5 text-cyan-electric" />
+                        Service / Unité
+                      </label>
+                      <input
+                        id="auth-unit-input"
+                        type="text"
+                        value={serviceUnit}
+                        onChange={(e) => setServiceUnit(e.target.value)}
+                        placeholder="Ex. CECOP / Gendarmerie / Police"
+                        className="stitch-input py-2 text-xs"
+                      />
+                    </div>
+                  </div>
+
+                  <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border-2 border-slate-500 bg-[#101C33] p-3 text-xs text-slate-100 hover:border-cyan-electric">
+                    <input
+                      type="checkbox"
+                      checked={charterOk}
+                      onChange={(e) => setCharterOk(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-cyan-400"
+                    />
+                    <span>
+                      J&apos;accepte la charte Noctua IE (sources ouvertes OSINT uniquement,
+                      personnes morales exclusivement conformément au RGPD).
+                    </span>
+                  </label>
+                </>
+              )}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="stitch-btn-primary w-full py-3 text-sm"
+                className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-extrabold transition-all cursor-pointer ${
+                  intent === 'signup'
+                    ? 'border-emerald-400 bg-emerald-600/35 text-white hover:bg-emerald-600/55'
+                    : 'border-cyan-electric bg-cyan-500/20 text-white shadow-cyan-glow hover:bg-cyan-500/35'
+                }`}
               >
-                <Mail className="w-4 h-4 text-cyan-electric" />
-                {loading ? 'Envoi du code en cours...' : 'Recevoir mon code de connexion (6 chiffres)'}
+                {intent === 'signup' ? (
+                  <>
+                    <UserPlus className="w-4 h-4 text-emerald-300" />
+                    {loading
+                      ? 'Envoi du code en cours...'
+                      : "S'inscrire et recevoir mon code (6 chiffres)"}
+                  </>
+                ) : (
+                  <>
+                    <LogIn className="w-4 h-4 text-cyan-electric" />
+                    {loading
+                      ? 'Envoi du code en cours...'
+                      : 'Se connecter et recevoir mon code (6 chiffres)'}
+                  </>
+                )}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
@@ -187,7 +320,7 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
                   className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-200"
                 >
                   <KeyRound className="w-4 h-4 text-cyan-electric" />
-                  Code de vérification à 6 chiffres envoyé à {email}
+                  Code à 6 chiffres envoyé à {email}
                 </label>
                 <input
                   id="auth-code-input"
@@ -210,14 +343,18 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
                 className="stitch-btn-primary w-full py-3 text-sm disabled:opacity-50"
               >
                 <ShieldCheck className="w-4 h-4 text-cyan-electric" />
-                {loading ? 'Vérification...' : 'Valider le code et ouvrir ma session'}
+                {loading
+                  ? 'Vérification...'
+                  : intent === 'signup'
+                  ? "Finaliser mon inscription et ouvrir ma session"
+                  : 'Valider le code et me connecter'}
               </button>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <button
                   type="button"
                   onClick={() => {
-                    setStep('email');
+                    setStep('form');
                     setCode('');
                     setErrorMsg(null);
                     setInfoMsg(null);
@@ -226,7 +363,7 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
                   className="stitch-btn py-1.5 text-xs"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  Changer d&apos;adresse email
+                  Modifier l&apos;adresse email
                 </button>
 
                 <button
@@ -235,16 +372,11 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
                   onClick={(e) => handleRequestCode(e)}
                   className="stitch-btn py-1.5 text-xs"
                 >
-                  Renvoyer un nouveau code
+                  Renvoyer un code
                 </button>
               </div>
             </form>
           )}
-
-          <p className="border-t border-slate-700 pt-3 text-[11px] text-slate-300">
-            Outil d&apos;aide à la décision en sources ouvertes (OSINT) · Personnes morales
-            uniquement (RGPD). Votre session est stockée séparément par adresse email.
-          </p>
         </div>
       </div>
     </div>

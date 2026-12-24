@@ -149,20 +149,24 @@ export function App() {
     }
   };
 
-  const loadAiConfigForUser = (userKey: string, email: string): AiConfig => {
+  const loadAiConfigForUser = (userKey: string, email: string, displayName?: string, serviceUnit?: string): AiConfig => {
+    const defaultAnalystLabel =
+      displayName && serviceUnit
+        ? `${displayName} (${serviceUnit})`
+        : displayName || email;
     try {
       const key = scopedStorageKey(userKey, 'ai_config');
       const saved = localStorage.getItem(key);
       if (saved) {
         return {
           ...DEFAULT_AI_CONFIG,
-          analystId: email,
+          analystId: defaultAnalystLabel,
           ...(JSON.parse(saved) as Partial<AiConfig>)
         };
       }
-      return { ...DEFAULT_AI_CONFIG, analystId: email };
+      return { ...DEFAULT_AI_CONFIG, analystId: defaultAnalystLabel };
     } catch {
-      return { ...DEFAULT_AI_CONFIG, analystId: email };
+      return { ...DEFAULT_AI_CONFIG, analystId: defaultAnalystLabel };
     }
   };
 
@@ -171,7 +175,9 @@ export function App() {
   );
 
   const [aiConfig, setAiConfig] = useState<AiConfig>(() =>
-    session ? loadAiConfigForUser(session.userKey, session.email) : DEFAULT_AI_CONFIG
+    session
+      ? loadAiConfigForUser(session.userKey, session.email, session.displayName, session.serviceUnit)
+      : DEFAULT_AI_CONFIG
   );
 
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
@@ -186,7 +192,9 @@ export function App() {
   useEffect(() => {
     if (!session) return;
     setDossiers(loadDossiersForUser(session.userKey));
-    setAiConfig(loadAiConfigForUser(session.userKey, session.email));
+    setAiConfig(
+      loadAiConfigForUser(session.userKey, session.email, session.displayName, session.serviceUnit)
+    );
     setSelectedIncident(null);
     setScreenedIncident(null);
     setAssigningIncident(null);

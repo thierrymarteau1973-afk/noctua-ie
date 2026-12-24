@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noctua-ie-v14';
+const CACHE_NAME = 'noctua-ie-v15';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
