@@ -13,6 +13,7 @@ import { AlertBanner } from './components/AlertBanner';
 import { CharterModal } from './components/CharterModal';
 import { BriefingView } from './components/BriefingView';
 import { AssignToDossierModal } from './components/AssignToDossierModal';
+import { InstallShortcutModal } from './components/InstallShortcutModal';
 import { WatchMapTab } from './components/tabs/WatchMapTab';
 import { SearchScreenTab } from './components/tabs/SearchScreenTab';
 import { DossiersTab } from './components/tabs/DossiersTab';
@@ -133,6 +134,7 @@ export function App() {
   });
 
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [showInstallModal, setShowInstallModal] = useState(false);
 
   // Chargement des données statiques JSON alimentées par GitHub Actions
   useEffect(() => {
@@ -208,11 +210,15 @@ export function App() {
     }
   };
 
-  const handleInstallPwa = async () => {
+  const handleNativeInstallPwa = async () => {
     if (!deferredPrompt) return;
     await deferredPrompt.prompt();
     await deferredPrompt.userChoice;
     setDeferredPrompt(null);
+  };
+
+  const handleInstallButtonClick = () => {
+    setShowInstallModal(true);
   };
 
   // Calcul temps réel des alertes de rattachement aux dossiers ouverts
@@ -355,6 +361,14 @@ export function App() {
     <div className="min-h-screen bg-obsidian-950 text-slate-50 flex flex-col">
       {!charterAccepted && <CharterModal onAccept={handleAcceptCharter} />}
 
+      {showInstallModal && (
+        <InstallShortcutModal
+          canNativeInstall={Boolean(deferredPrompt)}
+          onNativeInstall={handleNativeInstallPwa}
+          onClose={() => setShowInstallModal(false)}
+        />
+      )}
+
       {assigningIncident && (
         <AssignToDossierModal
           incident={assigningIncident}
@@ -394,7 +408,7 @@ export function App() {
         alertCount={dossierAlerts.length}
         onOpenBriefing={() => setBriefingMode(true)}
         canInstallPwa={Boolean(deferredPrompt)}
-        onInstallPwa={handleInstallPwa}
+        onInstallPwa={handleInstallButtonClick}
         sovereignLocalOnly={aiConfig.sovereignLocalOnly}
         strictFactualOnly={aiConfig.strictFactualOnly}
       />

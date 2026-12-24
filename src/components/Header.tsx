@@ -6,7 +6,7 @@ import {
   TrendingUp,
   Cpu,
   Maximize2,
-  Download
+  MonitorDown
 } from 'lucide-react';
 import { TabId } from '../types';
 import { NoctuaLogo } from './NoctuaLogo';
@@ -111,17 +111,25 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
           )}
 
-          {canInstallPwa && (
-            <button
-              type="button"
-              onClick={onInstallPwa}
-              className="stitch-btn whitespace-nowrap border-emerald-400/80 py-1.5 px-2.5 text-xs text-emerald-200 hover:border-emerald-300"
-              title="Installer le raccourci Noctua IE sur votre bureau Windows"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden xl:inline">Installer</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onInstallPwa}
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border-2 border-emerald-400 bg-emerald-600/25 px-2.5 py-1.5 text-xs font-extrabold text-white hover:bg-emerald-600/45 transition-all cursor-pointer"
+            title={
+              canInstallPwa
+                ? 'Installer directement le raccourci Noctua IE avec son icône sur votre bureau Windows'
+                : 'Installer le raccourci Noctua IE avec son icône sur votre bureau Windows'
+            }
+          >
+            <img
+              src="./icons/icon-192.png"
+              alt=""
+              aria-hidden="true"
+              className="h-4 w-4 rounded-sm"
+            />
+            <MonitorDown className="w-3.5 h-3.5 text-emerald-300" />
+            <span>Raccourci Bureau</span>
+          </button>
 
           <button
             type="button"
