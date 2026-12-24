@@ -1,7 +1,7 @@
 /**
  * Service d'authentification 100 % local (géré directement via localStorage)
  * avec validation stricte des e-mails, contrôle de complexité des mots de passe,
- * hachage salé SHA-256 et isolation complète des sessions par adresse e-mail.
+ * question secrète de récupération, hachage salé SHA-256 et isolation complète des sessions.
  *
  * Aucun serveur tiers, aucune API externe.
  */
@@ -20,6 +20,9 @@ export interface LocalUserAccount {
   userKey: string;
   passwordSalt: string;
   passwordHash: string;
+  securityQuestion?: string;
+  securityAnswerSalt?: string;
+  securityAnswerHash?: string;
   displayName: string;
   serviceUnit: string;
   registeredAt: string;
@@ -40,6 +43,17 @@ export interface AuthActionResult {
   errors: string[];
 }
 
+export const SECRET_QUESTIONS: string[] = [
+  'Quel est le prénom de votre premier animal de compagnie ?',
+  'Quelle est votre ville de naissance ?',
+  'Quel est le nom de votre école primaire ?',
+  'Quel est le modèle de votre premier véhicule ?',
+  "Quel est le prénom de votre meilleur(e) ami(e) d'enfance ?",
+  'Quel est le titre de votre film ou livre préféré ?'
+];
+
+export const CUSTOM_QUESTION_VALUE = '__custom__';
+
 const STORAGE_SESSION = 'noctua_ie_active_session_v1';
 const STORAGE_LOCAL_ACCOUNTS = 'noctua_ie_local_accounts_v1';
 // Empreinte SHA-256 de l'adresse administrateur (jamais exposée en clair)
@@ -47,6 +61,15 @@ const ADMIN_EMAIL_HASH = '8c9d053b76e6acd27829cb5165cf7fba6f7211fded35a4e0be641f
 
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
+}
+
+export function normalizeSecretAnswer(answer: string): string {
+  return answer
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ');
 }
 
 export function isValidEmail(email: string): boolean {
@@ -192,6 +215,8 @@ export async function registerLocalUser(params: {
   confirmEmail: string;
   password: string;
   confirmPassword: string;
+  securityQuestion: string;
+  securityAnswer: string;
   displayName?: string;
   serviceUnit?: string;
 }): Promise<AuthActionResult> {
@@ -200,6 +225,8 @@ export async function registerLocalUser(params: {
   const confirmEmail = normalizeEmail(params.confirmEmail);
   const password = params.password;
   const confirmPassword = params.confirmPassword;
+  const securityQuestion = params.securityQuestion.trim();
+  const normalizedAnswer = normalizeSecretAnswer(params.securityAnswer);
 
   // 1. Validation des adresses e-mail
   if (!email) {
@@ -232,11 +259,19 @@ export async function registerLocalUser(params: {
     errors.push('Les deux mots de passe ne sont pas identiques.');
   }
 
+  // 3. Validation de la question secrète de récupération
+  if (!securityQuestion || securityQuestion.length < 5) {
+    errors.push('Veuillez choisir ou saisir une question secrète de récupération.');
+  }
+  if (!normalizedAnswer || normalizedAnswer.length < 2) {
+    errors.push('Veuillez saisir une réponse secrète (au moins 2 caractères) pour la récupération du mot de passe.');
+  }
+
   if (errors.length > 0) {
     return { ok: false, errors };
   }
 
-  // 3. Vérification unicité du compte local
+  // 4. Vérification unicité du compte local
   const accounts = loadLocalAccounts();
   if (accounts.some((acc) => acc.email === email)) {
     return {
@@ -247,9 +282,11 @@ export async function registerLocalUser(params: {
     };
   }
 
-  // 4. Création sécurisée (sel + empreinte SHA-256)
+  // 5. Création sécurisée (sel + empreinte SHA-256 pour le mot de passe et la réponse secrète)
   const salt = generateSalt();
   const passwordHash = await sha256Hex(`${salt}::${password}`);
+  const answerSalt = generateSalt();
+  const securityAnswerHash = await sha256Hex(`${answerSalt}::${normalizedAnswer}`);
   const userKey = deriveUserKey(email);
   const admin = await isAdminEmail(email);
 
@@ -258,6 +295,9 @@ export async function registerLocalUser(params: {
     userKey,
     passwordSalt: salt,
     passwordHash,
+    securityQuestion,
+    securityAnswerSalt: answerSalt,
+    securityAnswerHash,
     displayName: params.displayName?.trim() || '',
     serviceUnit: params.serviceUnit?.trim() || '',
     registeredAt: new Date().toISOString()
@@ -328,7 +368,9 @@ export async function loginLocalUser(params: {
   if (candidateHash !== existing.passwordHash) {
     return {
       ok: false,
-      errors: ['Mot de passe incorrect. Vérifiez votre saisie (majuscules, minuscules, chiffres et caractère spécial).']
+      errors: [
+        'Mot de passe incorrect. Vérifiez votre saisie ou cliquez sur « Mot de passe oublié ? ».'
+      ]
     };
   }
 
@@ -342,4 +384,115 @@ export async function loginLocalUser(params: {
   };
   saveActiveSession(session);
   return { ok: true, session, errors: [] };
+}
+
+export function getAccountRecoveryQuestion(rawEmail: string): {
+  ok: boolean;
+  question?: string;
+  error?: string;
+} {
+  const email = normalizeEmail(rawEmail);
+  if (!email) {
+    return { ok: false, error: 'Veuillez saisir votre adresse e-mail.' };
+  }
+  if (!isValidEmail(email)) {
+    return { ok: false, error: 'L’adresse e-mail saisie n’est pas valide.' };
+  }
+
+  const existing = loadLocalAccounts().find((acc) => acc.email === email);
+  if (!existing) {
+    return {
+      ok: false,
+      error: `Aucun compte enregistré pour ${email} sur ce navigateur.`
+    };
+  }
+
+  if (!existing.securityQuestion || !existing.securityAnswerHash || !existing.securityAnswerSalt) {
+    return {
+      ok: false,
+      error:
+        'Ce compte a été créé sans question secrète enregistrée. Créez un nouveau compte si besoin.'
+    };
+  }
+
+  return { ok: true, question: existing.securityQuestion };
+}
+
+export async function resetLocalPassword(params: {
+  email: string;
+  securityAnswer: string;
+  newPassword: string;
+  confirmNewPassword: string;
+}): Promise<AuthActionResult> {
+  const errors: string[] = [];
+  const email = normalizeEmail(params.email);
+  const normalizedAnswer = normalizeSecretAnswer(params.securityAnswer);
+  const newPassword = params.newPassword;
+  const confirmNewPassword = params.confirmNewPassword;
+
+  if (!email || !isValidEmail(email)) {
+    return { ok: false, errors: ['Adresse e-mail invalide.'] };
+  }
+
+  const accounts = loadLocalAccounts();
+  const idx = accounts.findIndex((acc) => acc.email === email);
+  if (idx === -1) {
+    return {
+      ok: false,
+      errors: [`Aucun compte enregistré pour ${email} sur ce navigateur.`]
+    };
+  }
+
+  const account = accounts[idx];
+  if (!account.securityAnswerSalt || !account.securityAnswerHash) {
+    return {
+      ok: false,
+      errors: ['Aucune question secrète n’est configurée pour ce compte.']
+    };
+  }
+
+  if (!normalizedAnswer) {
+    errors.push('Veuillez saisir la réponse à votre question secrète.');
+  } else {
+    const candidateAnswerHash = await sha256Hex(`${account.securityAnswerSalt}::${normalizedAnswer}`);
+    if (candidateAnswerHash !== account.securityAnswerHash) {
+      errors.push('La réponse à la question secrète est incorrecte.');
+    }
+  }
+
+  if (!newPassword) {
+    errors.push('Veuillez saisir votre nouveau mot de passe.');
+  } else {
+    const pwCheck = validatePasswordStrength(newPassword);
+    if (!pwCheck.valid) {
+      errors.push(
+        `Nouveau mot de passe non conforme — il manque : ${pwCheck.missingCriteria.join(' ; ')}.`
+      );
+    }
+  }
+
+  if (!confirmNewPassword) {
+    errors.push('Veuillez confirmer votre nouveau mot de passe.');
+  } else if (newPassword && newPassword !== confirmNewPassword) {
+    errors.push('Les deux nouveaux mots de passe ne sont pas identiques.');
+  }
+
+  if (errors.length > 0) {
+    return { ok: false, errors };
+  }
+
+  const newSalt = generateSalt();
+  const newHash = await sha256Hex(`${newSalt}::${newPassword}`);
+
+  const updated: LocalUserAccount = {
+    ...account,
+    passwordSalt: newSalt,
+    passwordHash: newHash
+  };
+
+  const nextAccounts = [...accounts];
+  nextAccounts[idx] = updated;
+  saveLocalAccounts(nextAccounts);
+
+  return { ok: true, errors: [] };
 }
