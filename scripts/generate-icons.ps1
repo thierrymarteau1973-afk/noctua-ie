@@ -42,9 +42,14 @@ function Draw-NoctuaMasterBitmap {
     New-RoundedRectPath -x $pad -y $pad -w $rectW -h $rectH -r $radius
   }
 
+  # Fond de base Obsidian plein sur toute la tuile (évite tout coin hors-ellipse)
+  $baseFillBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 4, 9, 20))
+  $g.FillPath($baseFillBrush, $tilePath)
+  $baseFillBrush.Dispose()
+
   # Dégradé radial sombre Obsidian / Deep Navy avec halo bleu électrique au centre
   $bgPath = New-Object System.Drawing.Drawing2D.GraphicsPath
-  $bgPath.AddEllipse(-120 * $s, -160 * $s, 1264 * $s, 1264 * $s)
+  $bgPath.AddEllipse(-220 * $s, -220 * $s, 1464 * $s, 1464 * $s)
   $bgBrush = New-Object System.Drawing.Drawing2D.PathGradientBrush($bgPath)
   $bgBrush.CenterPoint = New-Object System.Drawing.PointF((512.0 * $s), (390.0 * $s))
   $bgBrush.CenterColor = [System.Drawing.Color]::FromArgb(255, 19, 49, 96)
