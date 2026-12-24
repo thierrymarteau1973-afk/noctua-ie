@@ -121,11 +121,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={onInstallPwa}
             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border-2 border-emerald-400 bg-emerald-600/25 px-2.5 py-1.5 text-xs font-extrabold text-white hover:bg-emerald-600/45 transition-all cursor-pointer"
-            title={
-              canInstallPwa
-                ? 'Installer directement le raccourci Noctua IE avec son icône sur votre bureau Windows'
-                : 'Installer le raccourci Noctua IE avec son icône sur votre bureau Windows'
-            }
+            title="Installer le raccourci Noctua IE avec son icône sur votre bureau Windows"
           >
             <img
               src="./icons/icon-192.png"
@@ -134,37 +130,31 @@ export const Header: React.FC<HeaderProps> = ({
               className="h-4 w-4 rounded-sm"
             />
             <MonitorDown className="w-3.5 h-3.5 text-emerald-300" />
-            <span>Raccourci Bureau</span>
+            <span className="hidden xl:inline">Raccourci Bureau</span>
+            <span className="xl:hidden">Bureau</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenBriefing}
-            className="stitch-btn-primary whitespace-nowrap py-1.5 px-3 text-xs xl:text-sm"
+            className="stitch-btn-primary whitespace-nowrap py-1.5 px-2.5 text-xs"
             title="Activer le mode Briefing plein écran"
           >
             <Maximize2 className="w-3.5 h-3.5 text-cyan-electric" />
             <span>Briefing</span>
           </button>
 
-          <div className="flex items-center gap-1.5 rounded-lg border-2 border-slate-500 bg-[#0D1A30] px-2 py-1">
-            <span
-              className="hidden 2xl:inline-flex items-center gap-1 max-w-[170px] truncate text-[11px] font-bold text-cyan-200"
-              title={`Session active : ${userEmail}`}
-            >
-              <UserCheck className="w-3.5 h-3.5 shrink-0 text-emerald-400" />
-              <span className="truncate">{userEmail}</span>
-            </span>
-            <button
-              type="button"
-              onClick={onLogout}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-500 bg-[#14223B] px-2 py-1 text-[11px] font-extrabold text-white hover:border-red-400 hover:text-red-200 cursor-pointer"
-              title={`Déconnecter ${userEmail} / Changer de session`}
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Quitter</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onLogout}
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border-2 border-slate-400 bg-[#14223B] px-2.5 py-1.5 text-xs font-extrabold text-white hover:border-red-400 hover:text-red-200 cursor-pointer"
+            title={`Session : ${userEmail} — Cliquer pour se déconnecter ou changer d'utilisateur`}
+          >
+            <UserCheck className="hidden 2xl:block w-3.5 h-3.5 text-emerald-400" />
+            <span className="hidden 2xl:inline max-w-[140px] truncate text-cyan-200">{userEmail}</span>
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Quitter</span>
+          </button>
         </div>
       </div>
     </header>
