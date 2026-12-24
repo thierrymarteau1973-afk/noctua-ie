@@ -22,6 +22,12 @@ import { computeDossierAlerts, correlateIncident } from './services/correlationE
 import { DEFAULT_AI_CONFIG } from './services/aiRelay';
 import { exportDossierPdf } from './services/pdfExport';
 import { hasValidSourceUrl } from './services/factGuard';
+import {
+  applyMultiCriteriaFilters,
+  EMPTY_MULTI_FILTERS,
+  MultiCriteriaFilters,
+  summarizeActiveFilters
+} from './data/multiFilters';
 
 const STORAGE_CHARTER = 'noctua_ie_charter_accepted_v1';
 const STORAGE_DOSSIERS = 'noctua_ie_dossiers_v1';
@@ -95,6 +101,7 @@ export function App() {
     code: 'FR',
     label: 'France entière'
   });
+  const [multiFilters, setMultiFilters] = useState<MultiCriteriaFilters>(EMPTY_MULTI_FILTERS);
 
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [rssHealth, setRssHealth] = useState<RssFeedHealth[]>([]);
@@ -283,6 +290,61 @@ export function App() {
     setActiveTab('dossiers');
   };
 
+  const handleExportPrecisionPdf = () => {
+    const filtered = applyMultiCriteriaFilters(incidents, multiFilters).filter((inc) => {
+      if (territory.level === 'eu') return true;
+      if (territory.level === 'national') return inc.location.countryCode === 'FR';
+      if (territory.level === 'region') return inc.location.regionCode === territory.code;
+      return inc.location.departmentCode === territory.code;
+    });
+    const activeLabels = summarizeActiveFilters(multiFilters);
+    const adhocDossier: Dossier = {
+      id: `dos-filter-${Date.now()}`,
+      reference: `NIE-FILTRE-${territory.code}`,
+      name: `Extraction multicritères — ${territory.label}`,
+      description:
+        activeLabels.length > 0
+          ? `Rapport de précision généré sur critères multiples : ${activeLabels.join(' | ')}.`
+          : `Synthèse territoriale sur ${territory.label}.`,
+      analystId: aiConfig.analystId,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      territory,
+      criteria: {
+        nafPrefixes: multiFilters.sectorIds,
+        modusOperandi: multiFilters.threatTypes,
+        suspectedActors: multiFilters.interferenceIds,
+        keywords: activeLabels
+      },
+      incidentIds: filtered.map((i) => i.id),
+      dismissedIncidentIds: [],
+      notes: activeLabels.length > 0 ? `Critères appliqués :\n- ${activeLabels.join('\n- ')}` : ''
+    };
+    const matches = filtered.map((inc) => ({
+      incident: inc,
+      score: Math.min(4, Math.max(1, activeLabels.length)),
+      strength:
+        activeLabels.length >= 3
+          ? ('RATTACHEMENT FORT' as const)
+          : activeLabels.length === 2
+          ? ('RATTACHEMENT PROBABLE' as const)
+          : ('SIGNAL FAIBLE / À SURVEILLER' as const),
+      matchedCriteria: {
+        naf: multiFilters.sectorIds.length > 0,
+        modusOperandi: multiFilters.threatTypes.length > 0,
+        actor: multiFilters.interferenceIds.length > 0,
+        geoTemporal: Boolean(multiFilters.dateFrom || multiFilters.dateTo || territory.level !== 'eu')
+      },
+      reasons: activeLabels.length > 0 ? activeLabels : [`Périmètre ${territory.label}`]
+    }));
+    exportDossierPdf({
+      dossier: adhocDossier,
+      incidents: filtered,
+      matches,
+      analystId: aiConfig.analystId
+    });
+  };
+
   const briefingMatches = useMemo(() => {
     const focus = selectedIncident ?? screenedIncident ?? incidents[0] ?? null;
     if (!focus) return [];
@@ -359,9 +421,13 @@ export function App() {
             incidents={incidents}
             territory={territory}
             onChangeTerritory={setTerritory}
+            multiFilters={multiFilters}
+            onChangeMultiFilters={setMultiFilters}
             selectedIncident={selectedIncident}
             onSelectIncident={setSelectedIncident}
             onScreenIncident={handleScreenIncident}
+            onLaunchFilterScreening={() => setActiveTab('criblage')}
+            onExportPrecisionPdf={handleExportPrecisionPdf}
             dossiers={dossiers}
             onAddToDossier={handleAttachIncident}
             onOpenAssignDossier={setAssigningIncident}
@@ -374,6 +440,9 @@ export function App() {
             incidents={incidents}
             territory={territory}
             onChangeTerritory={setTerritory}
+            multiFilters={multiFilters}
+            onChangeMultiFilters={setMultiFilters}
+            onExportPrecisionPdf={handleExportPrecisionPdf}
             activeScreenedIncident={screenedIncident}
             onSelectScreenedIncident={setScreenedIncident}
             onInspectIncidentOnMap={handleInspectIncidentOnMap}

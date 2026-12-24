@@ -11,9 +11,7 @@ import {
   CheckCircle2,
   AlertTriangle,
   FolderPlus,
-  Calendar,
-  Globe,
-  Crosshair
+  Globe
 } from 'lucide-react';
 import {
   AdHocQuery,
@@ -24,6 +22,7 @@ import {
   TerritorySelection
 } from '../../types';
 import { TerritorySelector } from '../TerritorySelector';
+import { MultiCriteriaFilterBar } from '../MultiCriteriaFilterBar';
 import { CorrelationGraph } from '../CorrelationGraph';
 import {
   correlateAdHocQuery,
@@ -39,11 +38,20 @@ import {
   fetchLiveGdeltArticles,
   LiveGdeltArticle
 } from '../../data/interferenceSources';
+import {
+  applyMultiCriteriaFilters,
+  MultiCriteriaFilters,
+  STRATEGIC_SECTOR_OPTIONS,
+  summarizeActiveFilters
+} from '../../data/multiFilters';
 
 interface SearchScreenTabProps {
   incidents: Incident[];
   territory: TerritorySelection;
   onChangeTerritory: (next: TerritorySelection) => void;
+  multiFilters: MultiCriteriaFilters;
+  onChangeMultiFilters: (next: MultiCriteriaFilters) => void;
+  onExportPrecisionPdf: () => void;
   activeScreenedIncident: Incident | null;
   onSelectScreenedIncident: (incident: Incident | null) => void;
   onInspectIncidentOnMap: (incident: Incident) => void;
@@ -69,14 +77,13 @@ const EMPTY_ADHOC: AdHocQuery = {
   freeNotes: ''
 };
 
-function formatIsoDate(d: Date): string {
-  return d.toISOString().slice(0, 10);
-}
-
 export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
   incidents,
   territory,
   onChangeTerritory,
+  multiFilters,
+  onChangeMultiFilters,
+  onExportPrecisionPdf,
   activeScreenedIncident,
   onSelectScreenedIncident,
   onInspectIncidentOnMap,
@@ -86,12 +93,6 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
 }) => {
   const [mode, setMode] = useState<'known' | 'adhoc'>('known');
   const [searchText, setSearchText] = useState('');
-
-  // Nouveaux filtres globaux : Ingérence (Pays / Mouvance) + Grilles calendaires (Du / Au)
-  const [interferenceId, setInterferenceId] = useState<string>('ALL');
-  const [dateFrom, setDateFrom] = useState<string>('2026-12-01');
-  const [dateTo, setDateTo] = useState<string>('2026-12-23');
-  const [activePreset, setActivePreset] = useState<string>('30j');
 
   // Résultats temps réel GDELT
   const [gdeltArticles, setGdeltArticles] = useState<LiveGdeltArticle[]>([]);
@@ -106,36 +107,17 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
   const [aiResult, setAiResult] = useState<AiRelayResult | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
 
-  const applyDatePreset = (preset: '24h' | '7j' | '30j' | '3m' | '1a' | 'all') => {
-    setActivePreset(preset);
-    if (preset === 'all') {
-      setDateFrom('');
-      setDateTo('');
-      return;
-    }
-    // Date de référence alignée sur le jeu de veille (ou date courante)
-    const refDate = new Date('2026-12-23T12:00:00Z');
-    const start = new Date(refDate);
-    if (preset === '24h') start.setDate(start.getDate() - 1);
-    else if (preset === '7j') start.setDate(start.getDate() - 7);
-    else if (preset === '30j') start.setDate(start.getDate() - 30);
-    else if (preset === '3m') start.setMonth(start.getMonth() - 3);
-    else if (preset === '1a') start.setFullYear(start.getFullYear() - 1);
-    setDateFrom(formatIsoDate(start));
-    setDateTo(formatIsoDate(refDate));
-  };
+  const multiFilteredIncidents = useMemo(
+    () => applyMultiCriteriaFilters(incidents, multiFilters),
+    [incidents, multiFilters]
+  );
 
   const scopedIncidents = useMemo(
-    () => filterIncidentsByTerritory(incidents, territory),
-    [incidents, territory]
+    () => filterIncidentsByTerritory(multiFilteredIncidents, territory),
+    [multiFilteredIncidents, territory]
   );
 
-  const selectedInterference = useMemo(
-    () => INTERFERENCE_OPTIONS.find((o) => o.id === interferenceId) ?? INTERFERENCE_OPTIONS[0],
-    [interferenceId]
-  );
-
-  // Cas 1 : Recherche instantanée dans la base recensée + filtre Ingérence + filtre Calendaire
+  // Cas 1 : Recherche instantanée dans la base filtrée par tous les critères cochés + période
   const matchingKnownIncidents = useMemo(() => {
     const q = searchText
       .toLowerCase()
@@ -143,37 +125,31 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
       .replace(/[\u0300-\u036f]/g, '')
       .trim();
 
-    const pool = q ? incidents : scopedIncidents;
+    const pool = q ? multiFilteredIncidents : scopedIncidents;
+    if (!q) return pool;
 
     return pool.filter((inc) => {
-      // Filtre période calendaire
-      if (dateFrom && inc.date < dateFrom) return false;
-      if (dateTo && inc.date > dateTo) return false;
-
       const blob = `${inc.targetCompany} ${inc.title} ${inc.summary} ${inc.sirene.nafCode} ${inc.sirene.siret} ${inc.sirene.filiereStrategique} ${inc.location.departmentName} ${inc.threatType} ${inc.modusOperandi.join(' ')} ${inc.suspectedActor} ${inc.suspectedOrigin}`
         .toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '');
-
-      // Filtre Ingérence (Pays / Mouvance)
-      if (selectedInterference.id !== 'ALL' && selectedInterference.matchKeywords.length > 0) {
-        const hit = selectedInterference.matchKeywords.some((kw) =>
-          blob.includes(
-            kw
-              .toLowerCase()
-              .normalize('NFD')
-              .replace(/[\u0300-\u036f]/g, '')
-          )
-        );
-        if (!hit) return false;
-      }
-
-      if (!q) return true;
       return blob.includes(q);
     });
-  }, [incidents, scopedIncidents, searchText, dateFrom, dateTo, selectedInterference]);
+  }, [multiFilteredIncidents, scopedIncidents, searchText]);
 
-  // Liens multi-moteurs OSINT (Google, Yandex, Baidu, DuckDuckGo, GDELT)
+  // Termes combinés issus des cases cochées (Filières + Menaces/Drones) pour Google / Yandex / Baidu / GDELT
+  const selectedExtraTerms = useMemo(() => {
+    const terms: string[] = [];
+    for (const t of multiFilters.threatTypes) {
+      terms.push(t.split(' / ')[0]);
+    }
+    for (const sId of multiFilters.sectorIds) {
+      const sec = STRATEGIC_SECTOR_OPTIONS.find((s) => s.id === sId);
+      if (sec) terms.push(sec.label.split(' (')[0]);
+    }
+    return terms;
+  }, [multiFilters.threatTypes, multiFilters.sectorIds]);
+
   const osintEngines = useMemo(() => {
     const effectiveKeywords =
       mode === 'adhoc'
@@ -184,40 +160,46 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
 
     return buildOsintSearchUrls({
       keywords: effectiveKeywords,
-      interferenceId,
+      interferenceIds: multiFilters.interferenceIds,
+      extraTerms: selectedExtraTerms,
       territoryLabel: territory.label,
-      dateFrom,
-      dateTo
+      dateFrom: multiFilters.dateFrom,
+      dateTo: multiFilters.dateTo
     });
-  }, [mode, adhocForm, searchText, activeScreenedIncident, interferenceId, territory.label, dateFrom, dateTo]);
+  }, [
+    mode,
+    adhocForm,
+    searchText,
+    activeScreenedIncident,
+    multiFilters.interferenceIds,
+    multiFilters.dateFrom,
+    multiFilters.dateTo,
+    selectedExtraTerms,
+    territory.label
+  ]);
 
-  // Résultats du criblage (Cas 1 ou Cas 2)
+  // Résultats du criblage (Cas 1, Cas 2 ou Criblage direct sur les filtres cochés)
   const correlationMatches: CorrelationMatch[] = useMemo(() => {
     if (mode === 'adhoc' && adhocSubmitted) {
       return correlateAdHocQuery(adhocSubmitted, incidents);
     }
     if (activeScreenedIncident) {
-      const all = correlateIncident(activeScreenedIncident, incidents);
-      return all.filter((m) => {
-        if (dateFrom && m.incident.date < dateFrom) return false;
-        if (dateTo && m.incident.date > dateTo) return false;
-        return true;
-      });
+      return correlateIncident(activeScreenedIncident, multiFilteredIncidents);
     }
     return [];
-  }, [mode, adhocSubmitted, activeScreenedIncident, incidents, dateFrom, dateTo]);
+  }, [mode, adhocSubmitted, activeScreenedIncident, incidents, multiFilteredIncidents]);
 
   const detectedBilingualConcepts = useMemo(() => {
     if (mode === 'adhoc') {
       return normalizeTextToConcepts(
-        `${adhocForm.titleOrCompany} ${adhocForm.nafOrSector} ${adhocForm.modusOperandi} ${adhocForm.freeNotes}`
+        `${adhocForm.titleOrCompany} ${adhocForm.nafOrSector} ${adhocForm.modusOperandi} ${adhocForm.freeNotes} ${selectedExtraTerms.join(' ')}`
       );
     }
     if (activeScreenedIncident) {
       return activeScreenedIncident.normalizedConcepts;
     }
-    return [];
-  }, [mode, adhocForm, activeScreenedIncident]);
+    return normalizeTextToConcepts(selectedExtraTerms.join(' '));
+  }, [mode, adhocForm, activeScreenedIncident, selectedExtraTerms]);
 
   const handleLaunchKnownScreen = (inc: Incident) => {
     setMode('known');
@@ -226,41 +208,57 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
     onSelectScreenedIncident(inc);
   };
 
-  const handleLaunchAdHoc = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (
-      !adhocForm.titleOrCompany.trim() &&
-      !adhocForm.nafOrSector.trim() &&
-      !adhocForm.modusOperandi.trim() &&
-      !adhocForm.freeNotes.trim() &&
-      interferenceId === 'ALL'
-    ) {
-      return;
-    }
+  const handleScreenFromCheckedFilters = () => {
+    const actorLabels = multiFilters.interferenceIds
+      .map((id) => INTERFERENCE_OPTIONS.find((o) => o.id === id)?.label ?? id)
+      .join(', ');
+    const sectorLabels = multiFilters.sectorIds
+      .map((id) => STRATEGIC_SECTOR_OPTIONS.find((s) => s.id === id)?.label ?? id)
+      .join(', ');
+    const modusLabels = multiFilters.threatTypes.join(', ');
+
+    const query: AdHocQuery = {
+      titleOrCompany:
+        adhocForm.titleOrCompany.trim() ||
+        searchText.trim() ||
+        summarizeActiveFilters(multiFilters)[0] ||
+        `Criblage multi-critères (${territory.label})`,
+      nafOrSector: [adhocForm.nafOrSector, sectorLabels].filter(Boolean).join(', '),
+      modusOperandi: [adhocForm.modusOperandi, modusLabels].filter(Boolean).join(', '),
+      suspectedActor: [adhocForm.suspectedActor, actorLabels].filter(Boolean).join(', '),
+      interferenceCategory: multiFilters.interferenceIds[0] ?? 'ALL',
+      geoZone: adhocForm.geoZone || territory.label,
+      dateFrom: multiFilters.dateFrom,
+      dateTo: multiFilters.dateTo,
+      freeNotes: adhocForm.freeNotes
+    };
+
     setMode('adhoc');
     onSelectScreenedIncident(null);
     setAiResult(null);
-    setAdhocSubmitted({
-      ...adhocForm,
-      interferenceCategory: interferenceId,
-      dateFrom,
-      dateTo
-    });
+    setAdhocSubmitted(query);
+  };
+
+  const handleLaunchAdHoc = (e: React.FormEvent) => {
+    e.preventDefault();
+    handleScreenFromCheckedFilters();
   };
 
   const handleLiveGdeltSearch = async () => {
     setGdeltLoading(true);
     setGdeltStatus(null);
-    const effectiveKeywords =
-      mode === 'adhoc'
-        ? [adhocForm.titleOrCompany, adhocForm.modusOperandi].filter(Boolean).join(' ')
-        : searchText;
+    const effectiveKeywords = [
+      mode === 'adhoc' ? `${adhocForm.titleOrCompany} ${adhocForm.modusOperandi}` : searchText,
+      ...selectedExtraTerms
+    ]
+      .filter(Boolean)
+      .join(' ');
 
     const res = await fetchLiveGdeltArticles({
       keywords: effectiveKeywords,
-      interferenceId,
-      dateFrom,
-      dateTo
+      interferenceIds: multiFilters.interferenceIds,
+      dateFrom: multiFilters.dateFrom,
+      dateTo: multiFilters.dateTo
     });
     setGdeltArticles(res.articles);
     setGdeltStatus(
@@ -291,10 +289,7 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
   const handleGenerateAiSynthesis = async () => {
     const subject =
       mode === 'adhoc' && adhocSubmitted
-        ? adhocSubmitted.titleOrCompany ||
-          selectedInterference.label ||
-          adhocSubmitted.modusOperandi ||
-          'Signalement libre'
+        ? adhocSubmitted.titleOrCompany || adhocSubmitted.modusOperandi || 'Criblage multi-critères'
         : activeScreenedIncident?.targetCompany ?? 'Cible';
     setAiLoading(true);
     const result = await runAiRelaySynthesis(subject, correlationMatches, aiConfig);
@@ -304,228 +299,111 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
 
   const centerLabel =
     mode === 'adhoc' && adhocSubmitted
-      ? adhocSubmitted.titleOrCompany || selectedInterference.label
+      ? adhocSubmitted.titleOrCompany || 'Criblage multi-critères'
       : activeScreenedIncident?.targetCompany ?? 'Aucune cible sélectionnée';
 
   const centerSubLabel =
     mode === 'adhoc' && adhocSubmitted
-      ? adhocSubmitted.nafOrSector || adhocSubmitted.geoZone || `${dateFrom || '…'} → ${dateTo || '…'}`
+      ? adhocSubmitted.nafOrSector ||
+        adhocSubmitted.geoZone ||
+        `${multiFilters.dateFrom || '…'} → ${multiFilters.dateTo || '…'}`
       : activeScreenedIncident
       ? `${activeScreenedIncident.sirene.nafCode} · ${activeScreenedIncident.location.departmentCode}`
       : 'Sélectionnez un fait';
 
-  const countryOptions = INTERFERENCE_OPTIONS.filter(
-    (o) => o.group === 'Pays / Ingérences étatiques (hypothèses OSINT)'
-  );
-  const movementOptions = INTERFERENCE_OPTIONS.filter(
-    (o) => o.group === 'Mouvances / Activisme / Cybercriminalité'
-  );
-
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5">
+      {/* 1. Sélecteur territorial (101 Départements / 18 Régions / France / UE) */}
       <TerritorySelector
         value={territory}
         onChange={onChangeTerritory}
         incidentCount={scopedIncidents.length}
       />
 
-      {/* Nouveau bloc : Ingérence (Pays / Mouvances) + Grilles calendaires + Moteurs OSINT */}
-      <section className="stitch-panel p-4 space-y-4 border-2 border-cyan-electric/50">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          {/* Menu déroulant Ingérence : Pays ou Mouvance */}
-          <div className="lg:col-span-5 space-y-1.5">
-            <label
-              htmlFor="interference-select"
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-electric"
-            >
-              <Crosshair className="w-4 h-4" />
-              Ingérence — Pays ou Mouvance ciblée :
-            </label>
-            <select
-              id="interference-select"
-              value={interferenceId}
-              onChange={(e) => {
-                setInterferenceId(e.target.value);
-                const opt = INTERFERENCE_OPTIONS.find((o) => o.id === e.target.value);
-                if (opt && opt.id !== 'ALL') {
-                  setAdhocForm((p) => ({
-                    ...p,
-                    interferenceCategory: opt.id,
-                    suspectedActor: opt.label
-                  }));
-                } else {
-                  setAdhocForm((p) => ({ ...p, interferenceCategory: 'ALL' }));
-                }
-              }}
-              className="stitch-input border-cyan-electric/80 font-bold"
-            >
-              <optgroup
-                label="Pays / Ingérences étatiques (hypothèses OSINT)"
-                className="bg-obsidian-900 text-cyan-200"
-              >
-                {countryOptions.map((opt) => (
-                  <option key={opt.id} value={opt.id} className="bg-obsidian-900 text-white">
-                    {opt.label}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup
-                label="Mouvances / Activisme / Cybercriminalité"
-                className="bg-obsidian-900 text-amber-200"
-              >
-                {movementOptions.map((opt) => (
-                  <option key={opt.id} value={opt.id} className="bg-obsidian-900 text-white">
-                    {opt.label}
-                  </option>
-                ))}
-              </optgroup>
-            </select>
+      {/* 2. Barre multi-critères à cases à cocher + Grilles calendaires + Rapport PDF précis */}
+      <MultiCriteriaFilterBar
+        filters={multiFilters}
+        onChange={onChangeMultiFilters}
+        resultCount={matchingKnownIncidents.length}
+        totalCount={incidents.length}
+        onLaunchScreening={handleScreenFromCheckedFilters}
+        onExportPrecisionPdf={onExportPrecisionPdf}
+      />
+
+      {/* 3. Moteurs de recherche OSINT multi-sources (Google, Yandex, Baidu, DuckDuckGo, GDELT) */}
+      <section className="stitch-panel p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2.5">
+          <div>
+            <h3 className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-white">
+              <Globe className="w-4 h-4 text-cyan-electric" />
+              Moteurs OSINT multi-sources (Google, Yandex, Baidu, DuckDuckGo, GDELT) synchronisés sur vos cases cochées
+            </h3>
+            <p className="text-[11px] text-slate-300">
+              Période :{' '}
+              <span className="font-mono text-cyan-300">
+                {multiFilters.dateFrom || 'début libre'} → {multiFilters.dateTo || 'aujourd’hui'}
+              </span>{' '}
+              · Traduction automatique FR / EN / Cyrillique / Chinois.
+            </p>
           </div>
 
-          {/* Grilles calendaires (Du / Au) + Raccourcis de délai */}
-          <div className="lg:col-span-7 space-y-1.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-electric">
-                <Calendar className="w-4 h-4" />
-                Période de recherche (Grilles calendaires) :
-              </span>
+          <button
+            type="button"
+            onClick={handleLiveGdeltSearch}
+            disabled={gdeltLoading}
+            className="stitch-btn-primary py-1.5 text-xs"
+          >
+            <Globe className="w-3.5 h-3.5 text-cyan-electric" />
+            {gdeltLoading ? 'Interrogation GDELT...' : 'Interroger GDELT en direct ici'}
+          </button>
+        </div>
 
-              <div className="flex flex-wrap items-center gap-1">
-                {(
-                  [
-                    { id: '24h', label: '24h' },
-                    { id: '7j', label: '7 jours' },
-                    { id: '30j', label: '30 jours' },
-                    { id: '3m', label: '3 mois' },
-                    { id: '1a', label: '1 an' },
-                    { id: 'all', label: 'Tout' }
-                  ] as const
-                ).map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => applyDatePreset(p.id)}
-                    className={`rounded-md border px-2 py-0.5 text-[11px] font-bold transition-colors ${
-                      activePreset === p.id
-                        ? 'border-cyan-electric bg-cyan-500/20 text-white'
-                        : 'border-slate-600 bg-obsidian-900 text-slate-300 hover:border-cyan-400'
-                    }`}
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          {osintEngines.map((eng) => (
+            <a
+              key={eng.id}
+              href={eng.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col justify-between rounded-lg border-2 border-slate-600 bg-obsidian-900 p-2.5 hover:border-cyan-electric hover:bg-obsidian-800 transition-all"
+              title={eng.queryPreview}
+            >
+              <div className="flex items-center justify-between gap-1 text-xs font-extrabold text-white">
+                <span>{eng.name}</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0 text-cyan-electric" />
+              </div>
+              <div className="mt-1 text-[10px] text-slate-300">{eng.regionHint}</div>
+            </a>
+          ))}
+        </div>
+
+        {gdeltStatus && (
+          <div className="mt-3 space-y-2 border-t border-slate-800 pt-2.5">
+            <div className="text-xs font-bold text-cyan-200">{gdeltStatus}</div>
+            {gdeltArticles.length > 0 && (
+              <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+                {gdeltArticles.map((art, i) => (
+                  <a
+                    key={`${art.url}-${i}`}
+                    href={art.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-slate-700 bg-obsidian-900 p-2.5 hover:border-cyan-electric text-xs"
                   >
-                    {p.label}
-                  </button>
+                    <div className="font-bold text-white line-clamp-2">{art.title}</div>
+                    <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
+                      <span className="text-cyan-300 font-semibold">{art.domain}</span>
+                      <span>{art.sourcecountry}</span>
+                    </div>
+                  </a>
                 ))}
               </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <div className="flex items-center gap-2">
-                <label htmlFor="date-from" className="w-8 shrink-0 text-xs font-bold text-slate-300">
-                  Du
-                </label>
-                <input
-                  id="date-from"
-                  type="date"
-                  value={dateFrom}
-                  onChange={(e) => {
-                    setDateFrom(e.target.value);
-                    setActivePreset('custom');
-                  }}
-                  style={{ colorScheme: 'dark' }}
-                  className="stitch-input py-2 font-mono text-xs"
-                />
-              </div>
-              <div className="flex items-center gap-2">
-                <label htmlFor="date-to" className="w-8 shrink-0 text-xs font-bold text-slate-300">
-                  Au
-                </label>
-                <input
-                  id="date-to"
-                  type="date"
-                  value={dateTo}
-                  onChange={(e) => {
-                    setDateTo(e.target.value);
-                    setActivePreset('custom');
-                  }}
-                  style={{ colorScheme: 'dark' }}
-                  className="stitch-input py-2 font-mono text-xs"
-                />
-              </div>
-            </div>
+            )}
           </div>
-        </div>
-
-        {/* Moteurs de recherche OSINT multi-sources (Google, Yandex, Baidu, DuckDuckGo, GDELT) */}
-        <div className="rounded-xl border border-slate-700 bg-obsidian-950/90 p-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-            <div>
-              <h3 className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-white">
-                <Globe className="w-4 h-4 text-cyan-electric" />
-                Moteurs de recherche OSINT externes sur la période choisie (Google, Yandex, Baidu, DuckDuckGo, GDELT)
-              </h3>
-              <p className="text-[11px] text-slate-300">
-                Requêtes automatiquement traduites (FR / EN / Cyrillique / Chinois) et bornées sur
-                vos dates {dateFrom || 'début libre'} → {dateTo || 'aujourd’hui'}.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleLiveGdeltSearch}
-              disabled={gdeltLoading}
-              className="stitch-btn-primary py-1.5 text-xs"
-            >
-              <Globe className="w-3.5 h-3.5 text-cyan-electric" />
-              {gdeltLoading ? 'Interrogation GDELT...' : 'Interroger GDELT en direct ici'}
-            </button>
-          </div>
-
-          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
-            {osintEngines.map((eng) => (
-              <a
-                key={eng.id}
-                href={eng.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col justify-between rounded-lg border-2 border-slate-600 bg-obsidian-900 p-2.5 hover:border-cyan-electric hover:bg-obsidian-800 transition-all"
-                title={eng.queryPreview}
-              >
-                <div className="flex items-center justify-between gap-1 text-xs font-extrabold text-white">
-                  <span>{eng.name}</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0 text-cyan-electric" />
-                </div>
-                <div className="mt-1 text-[10px] text-slate-300">{eng.regionHint}</div>
-              </a>
-            ))}
-          </div>
-
-          {gdeltStatus && (
-            <div className="mt-3 space-y-2 border-t border-slate-800 pt-2.5">
-              <div className="text-xs font-bold text-cyan-200">{gdeltStatus}</div>
-              {gdeltArticles.length > 0 && (
-                <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-                  {gdeltArticles.map((art, i) => (
-                    <a
-                      key={`${art.url}-${i}`}
-                      href={art.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-lg border border-slate-700 bg-obsidian-900 p-2.5 hover:border-cyan-electric text-xs"
-                    >
-                      <div className="font-bold text-white line-clamp-2">{art.title}</div>
-                      <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
-                        <span className="text-cyan-300 font-semibold">{art.domain}</span>
-                        <span>{art.sourcecountry}</span>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+        )}
       </section>
 
-      {/* Fenêtre de recherche et dialogue libre à double usage */}
+      {/* 4. Fenêtre de recherche et dialogue libre à double usage */}
       <section className="stitch-panel p-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-3">
           <div>
@@ -581,8 +459,8 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
               {matchingKnownIncidents.length === 0 ? (
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/60 bg-amber-950/30 p-3 text-xs text-amber-100">
                   <span>
-                    Aucun fait dans la base locale ne correspond à ces filtres (période / pays /
-                    mouvance). Utilisez les moteurs <strong>Google / Yandex / Baidu / GDELT</strong>{' '}
+                    Aucun fait dans la base locale ne correspond à cette combinaison de cases
+                    cochées. Utilisez les moteurs <strong>Google / Yandex / Baidu / GDELT</strong>{' '}
                     ci-dessus ou lancez un criblage libre.
                   </span>
                   <button
@@ -693,7 +571,7 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
                   type="text"
                   value={adhocForm.nafOrSector}
                   onChange={(e) => setAdhocForm((p) => ({ ...p, nafOrSector: e.target.value }))}
-                  placeholder="Ex. 30.30Z, aéronautique, énergie, santé..."
+                  placeholder="Ex. 30.30Z, aéronautique, défense, énergie..."
                   className="stitch-input"
                 />
               </div>
@@ -713,7 +591,7 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
 
               <div>
                 <label className="mb-1 block text-xs font-bold text-slate-200">
-                  Acteur, pays ou mouvance (synchronisé avec le menu Ingérence)
+                  Acteur, pays ou mouvance (cumulé avec vos cases cochées)
                 </label>
                 <input
                   type="text"
@@ -789,7 +667,7 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
 
               <button type="submit" className="stitch-btn-primary">
                 <Radar className="w-4 h-4 text-cyan-electric" />
-                Lancer le criblage immédiat sur la période choisie
+                Lancer le criblage précis sur vos critères et votre période
               </button>
             </div>
           </form>
@@ -807,7 +685,7 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
         </div>
       </section>
 
-      {/* Résultats du criblage : Graphe de liens + Liste classée + Synthèse IA relais */}
+      {/* Résultats du criblage : Graphe de liens + Liste classée + Synthèse anti-hallucination */}
       {(activeScreenedIncident || adhocSubmitted) && (
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
           <div className="xl:col-span-7 space-y-4">
@@ -818,17 +696,15 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
               onSelectIncident={onInspectIncidentOnMap}
             />
 
-            {/* Bloc Synthèse Relais IA 4 niveaux */}
             <div className="stitch-panel p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
                 <div>
                   <h3 className="inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white">
                     <Sparkles className="w-4 h-4 text-cyan-electric" />
-                    Synthèse argumentée (Relais IA 4 niveaux / Local)
+                    Synthèse argumentée (Mode Factuel Strict / Relais IA T=0.0)
                   </h3>
                   <p className="text-[11px] text-slate-300">
-                    Bascule automatique en cas de quota (HTTP 429) : Gemini → Groq → OpenRouter /
-                    Mistral → Ollama local.
+                    Zéro hallucination : citations [Réf. #] obligatoires et audit post-génération.
                   </p>
                 </div>
 
@@ -893,8 +769,7 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
               ) : (
                 <p className="mt-3 text-xs text-slate-300">
                   Cliquez sur <strong>Générer la synthèse</strong> pour produire une analyse
-                  prudente d&apos;aide à la décision (fonctionne immédiatement même sans clé API
-                  grâce au moteur analytique déterministe intégré).
+                  strictement factuelle et sourcée.
                 </p>
               )}
             </div>
@@ -910,7 +785,7 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
               <div className="mt-3 max-h-[600px] space-y-3 overflow-y-auto pr-1">
                 {correlationMatches.length === 0 ? (
                   <p className="text-xs text-slate-300">
-                    Aucun rapprochement factuel détecté sur cette période calendaire.
+                    Aucun rapprochement factuel détecté sur cette combinaison de critères / période.
                   </p>
                 ) : (
                   correlationMatches.map((m) => (

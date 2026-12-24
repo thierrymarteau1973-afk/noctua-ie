@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noctua-ie-v10';
+const CACHE_NAME = 'noctua-ie-v11';
 const CORE_ASSETS = [
   './manifest.webmanifest',
   './favicon.svg',

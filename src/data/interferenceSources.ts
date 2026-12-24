@@ -144,16 +144,40 @@ export interface SearchEngineLink {
 
 export function buildOsintSearchUrls(params: {
   keywords: string;
-  interferenceId: string;
+  interferenceId?: string;
+  interferenceIds?: string[];
+  extraTerms?: string[];
   territoryLabel: string;
   dateFrom?: string;
   dateTo?: string;
 }): SearchEngineLink[] {
-  const opt =
-    INTERFERENCE_OPTIONS.find((o) => o.id === params.interferenceId) ?? INTERFERENCE_OPTIONS[0];
-  const baseTerms = [params.keywords.trim(), params.territoryLabel === 'Union européenne (27 États)' ? 'Europe' : params.territoryLabel]
+  const activeIds =
+    params.interferenceIds && params.interferenceIds.length > 0
+      ? params.interferenceIds
+      : params.interferenceId && params.interferenceId !== 'ALL'
+      ? [params.interferenceId]
+      : [];
+
+  const activeOpts = activeIds
+    .map((id) => INTERFERENCE_OPTIONS.find((o) => o.id === id))
+    .filter((o): o is InterferenceOption => Boolean(o && o.id !== 'ALL'));
+
+  const extraStr = (params.extraTerms ?? []).filter(Boolean).join(' ');
+  const baseTerms = [
+    params.keywords.trim(),
+    extraStr,
+    params.territoryLabel === 'Union européenne (27 États)' ? 'Europe' : params.territoryLabel
+  ]
     .filter(Boolean)
     .join(' ');
+
+  const googleOptQuery = activeOpts.map((o) => o.googleQuery).filter(Boolean).join(' OR ');
+  const yandexOptQuery = activeOpts.map((o) => o.yandexQuery).filter(Boolean).join(' OR ');
+  const baiduOptQuery = activeOpts.map((o) => o.baiduQuery).filter(Boolean).join(' OR ');
+  const gdeltOptQuery =
+    activeOpts.length > 0
+      ? activeOpts.map((o) => `(${o.gdeltQuery})`).join(' OR ')
+      : INTERFERENCE_OPTIONS[0].gdeltQuery;
 
   const dateOpsGoogle = [
     params.dateFrom ? `after:${params.dateFrom}` : '',
@@ -162,19 +186,22 @@ export function buildOsintSearchUrls(params: {
     .filter(Boolean)
     .join(' ');
 
-  const googleQ = [baseTerms, opt.googleQuery, dateOpsGoogle].filter(Boolean).join(' ').trim();
+  const googleQ = [baseTerms, googleOptQuery ? `(${googleOptQuery})` : '', dateOpsGoogle]
+    .filter(Boolean)
+    .join(' ')
+    .trim();
 
   // Yandex date operator: date:YYYYMMDD..YYYYMMDD
   const yFrom = params.dateFrom ? params.dateFrom.replace(/-/g, '') : '';
   const yTo = params.dateTo ? params.dateTo.replace(/-/g, '') : '';
   const yDate = yFrom || yTo ? `date:${yFrom || '20240101'}..${yTo || '20261231'}` : '';
-  const yandexQ = [params.keywords.trim(), opt.yandexQuery || baseTerms, yDate]
+  const yandexQ = [params.keywords.trim(), extraStr, yandexOptQuery || baseTerms, yDate]
     .filter(Boolean)
     .join(' ')
     .trim();
 
   // Baidu time filter via gpc=stf (unix timestamps)
-  const baiduQ = [params.keywords.trim(), opt.baiduQuery || baseTerms]
+  const baiduQ = [params.keywords.trim(), extraStr, baiduOptQuery || baseTerms]
     .filter(Boolean)
     .join(' ')
     .trim();
@@ -190,14 +217,14 @@ export function buildOsintSearchUrls(params: {
   }
 
   // DuckDuckGo date range df=YYYY-MM-DD..YYYY-MM-DD
-  const ddgQ = [baseTerms, opt.googleQuery].filter(Boolean).join(' ').trim();
+  const ddgQ = [baseTerms, googleOptQuery ? `(${googleOptQuery})` : ''].filter(Boolean).join(' ').trim();
   const ddgDateParam =
     params.dateFrom && params.dateTo
       ? `&df=${encodeURIComponent(`${params.dateFrom}..${params.dateTo}`)}`
       : '';
 
   // GDELT 2.0 Web Explorer / API
-  const gdeltQ = [params.keywords.trim(), opt.gdeltQuery].filter(Boolean).join(' ').trim();
+  const gdeltQ = [params.keywords.trim(), extraStr, gdeltOptQuery].filter(Boolean).join(' ').trim();
   const gStart = params.dateFrom ? `${params.dateFrom.replace(/-/g, '')}000000` : '';
   const gEnd = params.dateTo ? `${params.dateTo.replace(/-/g, '')}235959` : '';
   const gdeltDateParams =
@@ -255,13 +282,28 @@ export interface LiveGdeltArticle {
 
 export async function fetchLiveGdeltArticles(params: {
   keywords: string;
-  interferenceId: string;
+  interferenceId?: string;
+  interferenceIds?: string[];
   dateFrom?: string;
   dateTo?: string;
 }): Promise<{ ok: boolean; articles: LiveGdeltArticle[]; message?: string }> {
-  const opt =
-    INTERFERENCE_OPTIONS.find((o) => o.id === params.interferenceId) ?? INTERFERENCE_OPTIONS[0];
-  const rawQuery = [params.keywords.trim(), opt.gdeltQuery].filter(Boolean).join(' ');
+  const activeIds =
+    params.interferenceIds && params.interferenceIds.length > 0
+      ? params.interferenceIds
+      : params.interferenceId && params.interferenceId !== 'ALL'
+      ? [params.interferenceId]
+      : [];
+
+  const activeOpts = activeIds
+    .map((id) => INTERFERENCE_OPTIONS.find((o) => o.id === id))
+    .filter((o): o is InterferenceOption => Boolean(o && o.id !== 'ALL'));
+
+  const gdeltPart =
+    activeOpts.length > 0
+      ? activeOpts.map((o) => `(${o.gdeltQuery})`).join(' OR ')
+      : INTERFERENCE_OPTIONS[0].gdeltQuery;
+
+  const rawQuery = [params.keywords.trim(), gdeltPart].filter(Boolean).join(' ');
   const gStart = params.dateFrom ? `${params.dateFrom.replace(/-/g, '')}000000` : '';
   const gEnd = params.dateTo ? `${params.dateTo.replace(/-/g, '')}235959` : '';
   const datePart =
