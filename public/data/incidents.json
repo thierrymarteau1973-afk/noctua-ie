@@ -1,5 +1,456 @@
 [
   {
+    "id": "INC-RSS-1798091087311-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-24",
+    "detectedAt": "2026-12-24T05:31:04.000Z",
+    "title": "DÉCRYPTAGE. Comment des puces américaines Nvidia ont pu se retrouver dans des drones iraniens... qui ont frappé des soldats des États-Unis ?",
+    "summary": "Le 22 décembre, le New York Times a révélé que des drones iraniens, utilisés contre les forces américaines au Moyen-Orient, contenaient des puces Nvidia, malgré l&#039;embargo des États-Unis sur l&#039;Iran. Ces composants,...",
+    "excerptProof": "« DÉCRYPTAGE. Comment des puces américaines Nvidia ont pu se retrouver dans des drones iraniens... qui ont frappé des soldats des États-Unis ? »",
+    "targetCompany": "Fait OSINT (La Dépêche du Midi) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "uav_drone"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Dépêche du Midi",
+      "url": "https://www.ladepeche.fr/2026/12/24/decryptage-comment-des-puces-americaines-nvidia-ont-pu-se-retrouver-dans-des-drones-iraniens-qui-ont-frappe-des-soldats-des-etats-unis-13717206.php",
+      "publishedAt": "2026-12-24T05:31:04.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798091091746-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-23",
+    "detectedAt": "2026-12-23T18:31:02.000Z",
+    "title": "Cyberattaque de la Commission de la carte de presse : un suspect de 19 ans arrêté après la fuite de plus de 150 000 comptes",
+    "summary": "Un suspect de 19 ans a été interpellé mardi 22 décembre à Tours dans l&#039;enquête sur la cyberattaque visant la Commission de la carte d&#039;identité des journalistes professionnels (CCIJP). Le piratage a exposé les données...",
+    "excerptProof": "« Cyberattaque de la Commission de la carte de presse : un suspect de 19 ans arrêté après la fuite de plus de 150 000 comptes »",
+    "targetCompany": "Fait OSINT (La Dépêche du Midi) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Tours (37) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Tours",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 47.3943,
+      "lng": 0.6949,
+      "departmentCode": "37",
+      "departmentName": "Tours (37 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Dépêche du Midi",
+      "url": "https://www.ladepeche.fr/2026/12/23/cyberattaque-de-la-commission-de-la-carte-de-presse-un-suspect-de-19-ans-arrete-apres-la-fuite-de-plus-de-150-000-comptes-13717944.php",
+      "publishedAt": "2026-12-23T18:31:02.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798091091747-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-23",
+    "detectedAt": "2026-12-23T18:01:04.000Z",
+    "title": "Pilote tué par balle, explosion des profits : autour des prisons d’Occitanie, une nouvelle guerre des drones ?",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Pilote tué par balle, explosion des profits : autour des prisons d’Occitanie, une nouvelle guerre des drones ? »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "uav_drone"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/23/pilote-tue-par-balle-explosion-des-profits-autour-des-prisons-doccitanie-une-nouvelle-guerre-des-drones-13716056.php",
+      "publishedAt": "2026-12-23T18:01:04.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798091091747-4",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-23",
+    "detectedAt": "2026-12-23T17:00:02.000Z",
+    "title": "Tornade dans l’Aude : réparation des infrastructures, soutenir le budget communal… De nouvelles aides accordées à Pomas",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Tornade dans l’Aude : réparation des infrastructures, soutenir le budget communal… De nouvelles aides accordées à Pomas »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/23/tornade-dans-laude-reparation-des-infrastructures-soutenir-le-budget-communal-de-nouvelles-aides-accordees-a-pomas-13717818.php",
+      "publishedAt": "2026-12-23T17:00:02.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798091091941-5",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-23",
+    "detectedAt": "2026-12-23T17:18:48.000Z",
+    "title": "Cyberattaque contre la Commission de la carte de presse : un jeune homme de 19 ans arrêté après la diffusion de données personnelles",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Cyberattaque contre la Commission de la carte de presse : un jeune homme de 19 ans arrêté après la diffusion de données personnelles »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Tours (37) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Tours",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 47.3943,
+      "lng": 0.6949,
+      "departmentCode": "37",
+      "departmentName": "Tours (37 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/23/cyberattaque-contre-la-commission-de-la-carte-de-presse-un-jeune-homme-de-19-ans-arrete-apres-la-diffusion-de-donnees-personnelles-13717865.php",
+      "publishedAt": "2026-12-23T17:18:48.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798091091941-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-24",
+    "detectedAt": "2026-12-24T05:05:03.000Z",
+    "title": "Guerre en Ukraine : Kiev frappe fort avec le Shrike SELENA, ce nouveau drone de reconnaissance tactique, pour ne plus dépendre des modèles chinois",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Guerre en Ukraine : Kiev frappe fort avec le Shrike SELENA, ce nouveau drone de reconnaissance tactique, pour ne plus dépendre des modèles chinois »",
+    "targetCompany": "Fait OSINT (L'Indépendant) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "uav_drone"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "L'Indépendant",
+      "url": "https://www.lindependant.fr/2026/12/24/guerre-en-ukraine-kiev-frappe-fort-avec-le-shrike-selena-ce-nouveau-drone-de-reconnaissance-tactique-pour-ne-plus-dependre-des-modeles-chinois-13717764.php",
+      "publishedAt": "2026-12-24T05:05:03.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798091091941-7",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-23",
+    "detectedAt": "2026-12-23T19:50:00.000Z",
+    "title": "Médias. Cyberattaque chez un prestataire : les données d'abonnés d'une quarantaine de médias dérobées",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Médias. Cyberattaque chez un prestataire : les données d'abonnés d'une quarantaine de médias dérobées »",
+    "targetCompany": "Fait OSINT (L'Est Républicain) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "L'Est Républicain",
+      "url": "https://www.estrepublicain.fr/faits-divers-justice/2026/12/23/cyberattaque-chez-un-prestataire-les-donnees-d-abonnes-d-une-quarantaine-de-medias-derobees",
+      "publishedAt": "2026-12-23T19:50:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Le Progrès",
+      "Le Bien Public",
+      "Le Journal de Saône-et-Loire"
+    ]
+  },
+  {
+    "id": "INC-RSS-1798091091942-8",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-23",
+    "detectedAt": "2026-12-23T11:05:00.000Z",
+    "title": "Allemagne. Les contrôles aux frontières doivent être assouplis à partir du 1er janvier 2027",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Allemagne. Les contrôles aux frontières doivent être assouplis à partir du 1er janvier 2027 »",
+    "targetCompany": "Fait OSINT (Dernières Nouvelles d'Alsace (DNA)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "Dernières Nouvelles d'Alsace (DNA)",
+      "url": "https://www.dna.fr/faits-divers-justice/2026/12/22/moins-de-controles-aux-frontieres-a-partir-du-1er-janvier-2027",
+      "publishedAt": "2026-12-23T11:05:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "L'Alsace"
+    ]
+  },
+  {
     "id": "INC-2026-001",
     "date": "2026-12-23",
     "detectedAt": "2026-12-23T06:42:00+01:00",
