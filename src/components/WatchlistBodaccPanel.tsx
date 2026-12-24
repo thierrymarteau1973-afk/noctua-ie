@@ -13,8 +13,9 @@ import { BodaccSignal, Incident, WatchlistEntity } from '../types';
 import { FRENCH_DEPARTMENTS } from '../data/territories';
 import { searchSireneCompany } from '../services/sireneService';
 import { fetchBodaccWeakSignals } from '../services/bodaccService';
+import { scopedStorageKey } from '../services/emailOtpService';
 
-const STORAGE_WATCHLIST = 'noctua_ie_watchlist_v1';
+const LEGACY_STORAGE_WATCHLIST = 'noctua_ie_watchlist_v1';
 
 const INITIAL_WATCHLIST: WatchlistEntity[] = [
   {
@@ -42,24 +43,37 @@ const INITIAL_WATCHLIST: WatchlistEntity[] = [
 ];
 
 interface WatchlistBodaccPanelProps {
+  userKey: string;
   incidents: Incident[];
   defaultDepartmentCode?: string;
   onInspectIncident: (incident: Incident) => void;
 }
 
 export const WatchlistBodaccPanel: React.FC<WatchlistBodaccPanelProps> = ({
+  userKey,
   incidents,
   defaultDepartmentCode = '64',
   onInspectIncident
 }) => {
+  const storageKey = scopedStorageKey(userKey, 'watchlist');
   const [watchlist, setWatchlist] = useState<WatchlistEntity[]>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_WATCHLIST);
+      const saved =
+        localStorage.getItem(storageKey) ?? localStorage.getItem(LEGACY_STORAGE_WATCHLIST);
       return saved ? (JSON.parse(saved) as WatchlistEntity[]) : INITIAL_WATCHLIST;
     } catch {
       return INITIAL_WATCHLIST;
     }
   });
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      setWatchlist(saved ? (JSON.parse(saved) as WatchlistEntity[]) : INITIAL_WATCHLIST);
+    } catch {
+      setWatchlist(INITIAL_WATCHLIST);
+    }
+  }, [storageKey]);
 
   const [name, setName] = useState('');
   const [siret, setSiret] = useState('');
@@ -81,11 +95,11 @@ export const WatchlistBodaccPanel: React.FC<WatchlistBodaccPanelProps> = ({
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_WATCHLIST, JSON.stringify(watchlist));
+      localStorage.setItem(storageKey, JSON.stringify(watchlist));
     } catch {
       // ignore
     }
-  }, [watchlist]);
+  }, [watchlist, storageKey]);
 
   const handleSireneAutofill = async () => {
     if (!name.trim()) return;

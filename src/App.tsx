@@ -14,6 +14,7 @@ import { CharterModal } from './components/CharterModal';
 import { BriefingView } from './components/BriefingView';
 import { AssignToDossierModal } from './components/AssignToDossierModal';
 import { InstallShortcutModal } from './components/InstallShortcutModal';
+import { AuthGateModal } from './components/AuthGateModal';
 import { WatchMapTab } from './components/tabs/WatchMapTab';
 import { SearchScreenTab } from './components/tabs/SearchScreenTab';
 import { DossiersTab } from './components/tabs/DossiersTab';
@@ -23,6 +24,16 @@ import { computeDossierAlerts, correlateIncident } from './services/correlationE
 import { DEFAULT_AI_CONFIG } from './services/aiRelay';
 import { exportDossierPdf } from './services/pdfExport';
 import { hasValidSourceUrl } from './services/factGuard';
+import {
+  AuthProviderConfig,
+  clearActiveSession,
+  DEFAULT_AUTH_CONFIG,
+  loadActiveSession,
+  loadEffectiveAuthConfig,
+  saveLocalAuthConfig,
+  scopedStorageKey,
+  UserSession
+} from './services/emailOtpService';
 import {
   applyMultiCriteriaFilters,
   EMPTY_MULTI_FILTERS,
@@ -85,6 +96,9 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export function App() {
+  const [session, setSession] = useState<UserSession | null>(() => loadActiveSession());
+  const [authConfig, setAuthConfig] = useState<AuthProviderConfig>(DEFAULT_AUTH_CONFIG);
+
   const [activeTab, setActiveTab] = useState<TabId>('veille');
   const [briefingMode, setBriefingMode] = useState(false);
 
@@ -115,26 +129,68 @@ export function App() {
   const [screenedIncident, setScreenedIncident] = useState<Incident | null>(null);
   const [assigningIncident, setAssigningIncident] = useState<Incident | null>(null);
 
-  const [dossiers, setDossiers] = useState<Dossier[]>(() => {
+  const loadDossiersForUser = (userKey: string): Dossier[] => {
     try {
-      const saved = localStorage.getItem(STORAGE_DOSSIERS);
-      return saved ? (JSON.parse(saved) as Dossier[]) : INITIAL_DOSSIERS;
+      const key = scopedStorageKey(userKey, 'dossiers');
+      const saved = localStorage.getItem(key);
+      if (saved) return JSON.parse(saved) as Dossier[];
+      // Migration douce des anciens dossiers locaux uniquement pour le premier utilisateur
+      const migratedFlag = localStorage.getItem('noctua_ie_legacy_migrated');
+      if (!migratedFlag) {
+        const legacy = localStorage.getItem(STORAGE_DOSSIERS);
+        if (legacy) {
+          localStorage.setItem('noctua_ie_legacy_migrated', userKey);
+          return JSON.parse(legacy) as Dossier[];
+        }
+      }
+      return INITIAL_DOSSIERS;
     } catch {
       return INITIAL_DOSSIERS;
     }
-  });
+  };
 
-  const [aiConfig, setAiConfig] = useState<AiConfig>(() => {
+  const loadAiConfigForUser = (userKey: string, email: string): AiConfig => {
     try {
-      const saved = localStorage.getItem(STORAGE_AI_CONFIG);
-      return saved ? { ...DEFAULT_AI_CONFIG, ...(JSON.parse(saved) as Partial<AiConfig>) } : DEFAULT_AI_CONFIG;
+      const key = scopedStorageKey(userKey, 'ai_config');
+      const saved = localStorage.getItem(key);
+      if (saved) {
+        return {
+          ...DEFAULT_AI_CONFIG,
+          analystId: email,
+          ...(JSON.parse(saved) as Partial<AiConfig>)
+        };
+      }
+      return { ...DEFAULT_AI_CONFIG, analystId: email };
     } catch {
-      return DEFAULT_AI_CONFIG;
+      return { ...DEFAULT_AI_CONFIG, analystId: email };
     }
-  });
+  };
+
+  const [dossiers, setDossiers] = useState<Dossier[]>(() =>
+    session ? loadDossiersForUser(session.userKey) : INITIAL_DOSSIERS
+  );
+
+  const [aiConfig, setAiConfig] = useState<AiConfig>(() =>
+    session ? loadAiConfigForUser(session.userKey, session.email) : DEFAULT_AI_CONFIG
+  );
 
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstallModal, setShowInstallModal] = useState(false);
+
+  // Chargement de la config d'authentification Email OTP (public/data/auth-config.json + surcharge locale)
+  useEffect(() => {
+    loadEffectiveAuthConfig().then(setAuthConfig);
+  }, []);
+
+  // Rechargement isolé des dossiers et préférences à chaque changement de session email
+  useEffect(() => {
+    if (!session) return;
+    setDossiers(loadDossiersForUser(session.userKey));
+    setAiConfig(loadAiConfigForUser(session.userKey, session.email));
+    setSelectedIncident(null);
+    setScreenedIncident(null);
+    setAssigningIncident(null);
+  }, [session?.userKey]);
 
   // Chargement des données statiques JSON alimentées par GitHub Actions
   useEffect(() => {
@@ -183,22 +239,36 @@ export function App() {
     return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
 
-  // Persistance locale des dossiers et de la config IA BYOK
+  // Persistance locale isolée par session utilisateur
   useEffect(() => {
+    if (!session) return;
     try {
-      localStorage.setItem(STORAGE_DOSSIERS, JSON.stringify(dossiers));
+      localStorage.setItem(scopedStorageKey(session.userKey, 'dossiers'), JSON.stringify(dossiers));
     } catch {
       // ignore storage quota errors
     }
-  }, [dossiers]);
+  }, [dossiers, session]);
 
   const handleSaveAiConfig = (next: AiConfig) => {
     setAiConfig(next);
+    if (!session) return;
     try {
-      localStorage.setItem(STORAGE_AI_CONFIG, JSON.stringify(next));
+      localStorage.setItem(scopedStorageKey(session.userKey, 'ai_config'), JSON.stringify(next));
     } catch {
       // ignore
     }
+  };
+
+  const handleSaveAuthConfig = (next: AuthProviderConfig) => {
+    setAuthConfig(next);
+    saveLocalAuthConfig(next);
+  };
+
+  const handleLogout = () => {
+    clearActiveSession();
+    setSession(null);
+    setBriefingMode(false);
+    setActiveTab('veille');
   };
 
   const handleAcceptCharter = () => {
@@ -357,6 +427,10 @@ export function App() {
     return correlateIncident(focus, incidents);
   }, [selectedIncident, screenedIncident, incidents]);
 
+  if (!session) {
+    return <AuthGateModal authConfig={authConfig} onAuthenticated={setSession} />;
+  }
+
   return (
     <div className="min-h-screen bg-obsidian-950 text-slate-50 flex flex-col">
       {!charterAccepted && <CharterModal onAccept={handleAcceptCharter} />}
@@ -411,6 +485,8 @@ export function App() {
         onInstallPwa={handleInstallButtonClick}
         sovereignLocalOnly={aiConfig.sovereignLocalOnly}
         strictFactualOnly={aiConfig.strictFactualOnly}
+        userEmail={session.email}
+        onLogout={handleLogout}
       />
 
       <AlertBanner
@@ -468,6 +544,7 @@ export function App() {
 
         {activeTab === 'dossiers' && (
           <DossiersTab
+            userKey={session.userKey}
             dossiers={dossiers}
             alerts={dossierAlerts}
             incidents={incidents}
@@ -497,8 +574,12 @@ export function App() {
 
         {activeTab === 'config' && (
           <ConfigAiTab
+            userKey={session.userKey}
+            userEmail={session.email}
             aiConfig={aiConfig}
             onSaveConfig={handleSaveAiConfig}
+            authConfig={authConfig}
+            onSaveAuthConfig={handleSaveAuthConfig}
             rssHealth={rssHealth}
           />
         )}

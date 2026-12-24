@@ -28,6 +28,7 @@ import { WatchlistBodaccPanel } from '../WatchlistBodaccPanel';
 import { SpeakButton } from '../SpeakButton';
 
 interface DossiersTabProps {
+  userKey: string;
   dossiers: Dossier[];
   alerts: DossierAlert[];
   incidents: Incident[];
@@ -43,6 +44,7 @@ interface DossiersTabProps {
 }
 
 export const DossiersTab: React.FC<DossiersTabProps> = ({
+  userKey,
   dossiers,
   alerts,
   incidents,
@@ -787,6 +789,7 @@ export const DossiersTab: React.FC<DossiersTabProps> = ({
 
       {/* Portefeuille Entreprises Stratégiques (Watchlist SIRET) & Signaux faibles BODACC */}
       <WatchlistBodaccPanel
+        userKey={userKey}
         incidents={incidents}
         defaultDepartmentCode={
           currentTerritory.level === 'department' ? currentTerritory.code : '64'
@@ -796,6 +799,7 @@ export const DossiersTab: React.FC<DossiersTabProps> = ({
 
       {/* Module Liste de Diffusion & Newsletter PDF (Envoi à la demande ou Automatisé) */}
       <NewsletterDispatchPanel
+        userKey={userKey}
         dossiers={dossiers}
         incidents={incidents}
         analystId={analystId}

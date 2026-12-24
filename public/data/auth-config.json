@@ -1,0 +1,9 @@
+{
+  "provider": "local_fallback",
+  "allowedDomains": [],
+  "supabaseUrl": "",
+  "supabaseAnonKey": "",
+  "emailjsServiceId": "",
+  "emailjsTemplateId": "",
+  "emailjsPublicKey": ""
+}

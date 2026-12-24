@@ -6,7 +6,9 @@ import {
   TrendingUp,
   Cpu,
   Maximize2,
-  MonitorDown
+  MonitorDown,
+  LogOut,
+  UserCheck
 } from 'lucide-react';
 import { TabId } from '../types';
 import { NoctuaLogo } from './NoctuaLogo';
@@ -20,6 +22,8 @@ interface HeaderProps {
   onInstallPwa: () => void;
   sovereignLocalOnly: boolean;
   strictFactualOnly: boolean;
+  userEmail: string;
+  onLogout: () => void;
 }
 
 const TABS: Array<{ id: TabId; label: string; icon: React.ReactNode }> = [
@@ -38,7 +42,9 @@ export const Header: React.FC<HeaderProps> = ({
   canInstallPwa,
   onInstallPwa,
   sovereignLocalOnly,
-  strictFactualOnly
+  strictFactualOnly,
+  userEmail,
+  onLogout
 }) => {
   return (
     <header className="sticky top-0 z-[1200] border-b border-cyan-electric/30 bg-obsidian-950/95 shadow-lg backdrop-blur-md">
@@ -140,6 +146,25 @@ export const Header: React.FC<HeaderProps> = ({
             <Maximize2 className="w-3.5 h-3.5 text-cyan-electric" />
             <span>Briefing</span>
           </button>
+
+          <div className="flex items-center gap-1.5 rounded-lg border-2 border-slate-500 bg-[#0D1A30] px-2 py-1">
+            <span
+              className="hidden 2xl:inline-flex items-center gap-1 max-w-[170px] truncate text-[11px] font-bold text-cyan-200"
+              title={`Session active : ${userEmail}`}
+            >
+              <UserCheck className="w-3.5 h-3.5 shrink-0 text-emerald-400" />
+              <span className="truncate">{userEmail}</span>
+            </span>
+            <button
+              type="button"
+              onClick={onLogout}
+              className="inline-flex items-center gap-1 rounded-md border border-slate-500 bg-[#14223B] px-2 py-1 text-[11px] font-extrabold text-white hover:border-red-400 hover:text-red-200 cursor-pointer"
+              title={`Déconnecter ${userEmail} / Changer de session`}
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Quitter</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>

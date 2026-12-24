@@ -22,9 +22,10 @@ import {
 import { correlateAdHocQuery } from '../services/correlationEngine';
 import { buildDeterministicSynthesis } from '../services/aiRelay';
 import { exportDossierPdf } from '../services/pdfExport';
+import { scopedStorageKey } from '../services/emailOtpService';
 
-const STORAGE_LISTS = 'noctua_ie_distribution_lists_v1';
-const STORAGE_LOGS = 'noctua_ie_dispatch_logs_v1';
+const LEGACY_STORAGE_LISTS = 'noctua_ie_distribution_lists_v1';
+const LEGACY_STORAGE_LOGS = 'noctua_ie_dispatch_logs_v1';
 
 const INITIAL_LISTS: DistributionList[] = [
   {
@@ -44,6 +45,7 @@ const INITIAL_LISTS: DistributionList[] = [
 ];
 
 interface NewsletterDispatchPanelProps {
+  userKey: string;
   dossiers: Dossier[];
   incidents: Incident[];
   analystId: string;
@@ -57,13 +59,17 @@ const FREQ_LABELS: Record<NewsletterFrequency, string> = {
 };
 
 export const NewsletterDispatchPanel: React.FC<NewsletterDispatchPanelProps> = ({
+  userKey,
   dossiers,
   incidents,
   analystId
 }) => {
+  const listsKey = scopedStorageKey(userKey, 'distribution_lists');
+  const logsKey = scopedStorageKey(userKey, 'dispatch_logs');
+
   const [lists, setLists] = useState<DistributionList[]>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_LISTS);
+      const saved = localStorage.getItem(listsKey) ?? localStorage.getItem(LEGACY_STORAGE_LISTS);
       return saved ? (JSON.parse(saved) as DistributionList[]) : INITIAL_LISTS;
     } catch {
       return INITIAL_LISTS;
@@ -72,12 +78,24 @@ export const NewsletterDispatchPanel: React.FC<NewsletterDispatchPanelProps> = (
 
   const [logs, setLogs] = useState<DispatchLogEntry[]>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_LOGS);
+      const saved = localStorage.getItem(logsKey) ?? localStorage.getItem(LEGACY_STORAGE_LOGS);
       return saved ? (JSON.parse(saved) as DispatchLogEntry[]) : [];
     } catch {
       return [];
     }
   });
+
+  useEffect(() => {
+    try {
+      const savedL = localStorage.getItem(listsKey);
+      const savedLog = localStorage.getItem(logsKey);
+      setLists(savedL ? (JSON.parse(savedL) as DistributionList[]) : INITIAL_LISTS);
+      setLogs(savedLog ? (JSON.parse(savedLog) as DispatchLogEntry[]) : []);
+    } catch {
+      setLists(INITIAL_LISTS);
+      setLogs([]);
+    }
+  }, [listsKey, logsKey]);
 
   const [selectedListId, setSelectedListId] = useState<string>(lists[0]?.id ?? '');
   const [newListName, setNewListName] = useState('');
@@ -87,19 +105,19 @@ export const NewsletterDispatchPanel: React.FC<NewsletterDispatchPanelProps> = (
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_LISTS, JSON.stringify(lists));
+      localStorage.setItem(listsKey, JSON.stringify(lists));
     } catch {
       // ignore
     }
-  }, [lists]);
+  }, [lists, listsKey]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_LOGS, JSON.stringify(logs));
+      localStorage.setItem(logsKey, JSON.stringify(logs));
     } catch {
       // ignore
     }
-  }, [logs]);
+  }, [logs, logsKey]);
 
   const activeList = lists.find((l) => l.id === selectedListId) ?? lists[0] ?? null;
 
