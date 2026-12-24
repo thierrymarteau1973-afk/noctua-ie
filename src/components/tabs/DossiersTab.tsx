@@ -25,6 +25,7 @@ import {
 } from '../../services/cryptoExport';
 import { NewsletterDispatchPanel } from '../NewsletterDispatchPanel';
 import { WatchlistBodaccPanel } from '../WatchlistBodaccPanel';
+import { SpeakButton } from '../SpeakButton';
 
 interface DossiersTabProps {
   dossiers: Dossier[];
@@ -322,7 +323,8 @@ export const DossiersTab: React.FC<DossiersTabProps> = ({
                   </a>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <SpeakButton speechId={`dos-alert-${al.id}`} incident={al.incident} compact />
                   <button
                     type="button"
                     onClick={() => onAttachIncident(al.dossierId, al.incident.id)}
@@ -657,17 +659,20 @@ export const DossiersTab: React.FC<DossiersTabProps> = ({
                                 </span>
                               </a>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                onAttachIncident(activeDossier.id, inc.id);
-                                showToast(`« ${inc.targetCompany} » ajouté au dossier.`);
-                              }}
-                              className="inline-flex items-center gap-1 rounded-lg border-2 border-emerald-400 bg-emerald-600/25 px-2.5 py-1 text-xs font-extrabold text-emerald-100 hover:bg-emerald-600/40 shrink-0"
-                            >
-                              <FolderPlus className="w-3.5 h-3.5" />
-                              Ajouter au dossier
-                            </button>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <SpeakButton speechId={`feed-${inc.id}`} incident={inc} compact />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onAttachIncident(activeDossier.id, inc.id);
+                                  showToast(`« ${inc.targetCompany} » ajouté au dossier.`);
+                                }}
+                                className="inline-flex items-center gap-1 rounded-lg border-2 border-emerald-400 bg-emerald-600/25 px-2.5 py-1 text-xs font-extrabold text-emerald-100 hover:bg-emerald-600/40 shrink-0"
+                              >
+                                <FolderPlus className="w-3.5 h-3.5" />
+                                Ajouter au dossier
+                              </button>
+                            </div>
                           </div>
                         ))}
                     </div>
@@ -722,7 +727,8 @@ export const DossiersTab: React.FC<DossiersTabProps> = ({
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <SpeakButton speechId={`dos-inc-${inc.id}`} incident={inc} compact />
                           <button
                             type="button"
                             onClick={() => onInspectIncident(inc)}

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Dossier, Incident } from '../types';
 import { auditIncidentSource } from '../services/factGuard';
+import { SpeakButton } from './SpeakButton';
 
 interface IncidentDetailDrawerProps {
   incident: Incident;
@@ -93,15 +94,18 @@ export const IncidentDetailDrawer: React.FC<IncidentDetailDrawerProps> = ({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex items-center gap-1 rounded-lg border-2 border-slate-500 bg-obsidian-800 px-2.5 py-1.5 text-xs font-bold text-white hover:border-cyan-electric hover:text-cyan-200"
-            title="Fermer la fiche signet"
-          >
-            <X className="w-4 h-4" />
-            Fermer
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <SpeakButton speechId={`drawer-${incident.id}`} incident={incident} compact />
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex items-center gap-1 rounded-lg border-2 border-slate-400 bg-[#14223B] px-2.5 py-1.5 text-xs font-bold text-white hover:border-cyan-electric hover:text-cyan-200"
+              title="Fermer la fiche signet"
+            >
+              <X className="w-4 h-4" />
+              Fermer
+            </button>
+          </div>
         </div>
 
         {/* Corps défilable du signet enrichi */}

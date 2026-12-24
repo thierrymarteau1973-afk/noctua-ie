@@ -24,6 +24,7 @@ import {
 import { TerritorySelector } from '../TerritorySelector';
 import { MultiCriteriaFilterBar } from '../MultiCriteriaFilterBar';
 import { CorrelationGraph } from '../CorrelationGraph';
+import { SpeakButton } from '../SpeakButton';
 import {
   correlateAdHocQuery,
   correlateIncident,
@@ -508,7 +509,8 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
                         </a>
                       </div>
 
-                      <div className="flex shrink-0 items-center gap-2">
+                      <div className="flex shrink-0 flex-wrap items-center gap-2">
+                        <SpeakButton speechId={`search-${inc.id}`} incident={inc} compact />
                         <button
                           type="button"
                           onClick={() => onOpenAssignDossier(inc)}
@@ -841,7 +843,8 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
                             </div>
                           )}
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <SpeakButton speechId={`corr-${m.incident.id}`} incident={m.incident} compact />
                           <button
                             type="button"
                             onClick={() => onOpenAssignDossier(m.incident)}

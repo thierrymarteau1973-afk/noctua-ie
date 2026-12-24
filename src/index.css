@@ -7,47 +7,49 @@
   body,
   #root {
     height: 100%;
-    background-color: #04070f;
-    color: #f8fafc;
+    background-color: #050a16;
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.45;
   }
 }
 
 @layer components {
   .stitch-panel {
-    @apply bg-obsidian-850/95 border border-slate-700/90 rounded-xl shadow-panel;
+    @apply bg-[#0D1628] border-2 border-slate-600/90 rounded-xl shadow-panel;
   }
 
   .stitch-btn {
-    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg font-semibold text-sm
-      border-2 border-slate-500/80 bg-obsidian-800 text-white
-      hover:border-cyan-electric hover:bg-obsidian-700 hover:text-cyan-200
+    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg font-bold text-sm
+      border-2 border-slate-400/90 bg-[#14223B] text-white
+      hover:border-cyan-electric hover:bg-[#1A2D4F] hover:text-cyan-100
       active:scale-[0.99] transition-all duration-150 cursor-pointer select-none;
   }
 
   .stitch-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm
-      border-2 border-cyan-electric bg-cyan-500/15 text-white shadow-cyan-glow
-      hover:bg-cyan-500/25 hover:text-cyan-100
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-extrabold text-sm
+      border-2 border-cyan-electric bg-cyan-500/20 text-white shadow-cyan-glow
+      hover:bg-cyan-500/35 hover:text-white
       active:scale-[0.99] transition-all duration-150 cursor-pointer select-none;
   }
 
   .stitch-btn-danger {
-    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg font-semibold text-sm
-      border-2 border-red-500/90 bg-red-950/50 text-red-100
-      hover:bg-red-900/70 hover:border-red-400
+    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg font-bold text-sm
+      border-2 border-red-400 bg-red-950/70 text-white
+      hover:bg-red-900/90 hover:border-red-300
       active:scale-[0.99] transition-all duration-150 cursor-pointer select-none;
   }
 
   .stitch-btn-amber {
-    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg font-semibold text-sm
-      border-2 border-amber-400/90 bg-amber-950/50 text-amber-100
-      hover:bg-amber-900/70 hover:border-amber-300
+    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg font-bold text-sm
+      border-2 border-amber-400 bg-amber-950/70 text-white
+      hover:bg-amber-900/90 hover:border-amber-300
       active:scale-[0.99] transition-all duration-150 cursor-pointer select-none;
   }
 
   .stitch-input {
-    @apply w-full rounded-lg border-2 border-slate-600 bg-obsidian-900 px-3.5 py-2.5 text-sm text-white
-      placeholder:text-slate-400 focus:border-cyan-electric focus:outline-none focus:ring-2 focus:ring-cyan-500/25;
+    @apply w-full rounded-lg border-2 border-slate-400/90 bg-[#081020] px-3.5 py-2.5 text-sm font-medium text-white
+      placeholder:text-slate-300 focus:border-cyan-electric focus:outline-none focus:ring-2 focus:ring-cyan-500/35;
   }
 }
 

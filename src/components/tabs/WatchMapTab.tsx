@@ -15,6 +15,7 @@ import { MultiCriteriaFilterBar } from '../MultiCriteriaFilterBar';
 import { FlashMatinal } from '../FlashMatinal';
 import { TacticalMap } from '../TacticalMap';
 import { IncidentDetailDrawer } from '../IncidentDetailDrawer';
+import { SpeakButton } from '../SpeakButton';
 import { filterIncidentsByTerritory, getFlashMatinal } from '../../services/correlationEngine';
 import { applyMultiCriteriaFilters, MultiCriteriaFilters } from '../../data/multiFilters';
 
@@ -130,25 +131,28 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
                         : 'border-slate-700 bg-obsidian-900/95 hover:border-cyan-electric/80'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="font-mono font-bold text-cyan-electric">
                         {inc.date} · {inc.sirene.nafCode}
                       </span>
-                      <span
-                        className={`rounded border px-1.5 py-0.5 font-extrabold uppercase ${
-                          inc.severity === 'critique'
-                            ? 'border-red-400 bg-red-950/70 text-red-200'
-                            : inc.severity === 'vigilance'
-                            ? 'border-amber-400 bg-amber-950/70 text-amber-200'
-                            : 'border-emerald-400 bg-emerald-950/70 text-emerald-200'
-                        }`}
-                      >
-                        {inc.severity}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <SpeakButton speechId={`list-${inc.id}`} incident={inc} compact />
+                        <span
+                          className={`rounded border px-2 py-0.5 text-[11px] font-extrabold uppercase ${
+                            inc.severity === 'critique'
+                              ? 'border-red-400 bg-red-950/80 text-red-100'
+                              : inc.severity === 'vigilance'
+                              ? 'border-amber-400 bg-amber-950/80 text-amber-100'
+                              : 'border-emerald-400 bg-emerald-950/80 text-emerald-100'
+                          }`}
+                        >
+                          {inc.severity}
+                        </span>
+                      </div>
                     </div>
 
-                    <h3 className="mt-1 text-sm font-extrabold text-white">{inc.targetCompany}</h3>
-                    <p className="mt-0.5 text-xs text-slate-200 line-clamp-2">{inc.title}</p>
+                    <h3 className="mt-1.5 text-base font-extrabold text-white">{inc.targetCompany}</h3>
+                    <p className="mt-1 text-sm text-slate-100 line-clamp-2">{inc.title}</p>
 
                     <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-300">
                       <span className="inline-flex items-center gap-1">

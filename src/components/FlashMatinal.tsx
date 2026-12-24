@@ -1,6 +1,8 @@
 import React from 'react';
 import { Zap, Radar, MapPin, ShieldAlert, FolderPlus, ExternalLink } from 'lucide-react';
 import { Incident, TerritorySelection } from '../types';
+import { SpeakButton } from './SpeakButton';
+import { formatFlashMatinalForSpeech } from '../services/speechService';
 
 interface FlashMatinalProps {
   items: Incident[];
@@ -34,9 +36,19 @@ export const FlashMatinal: React.FC<FlashMatinalProps> = ({
           </h2>
         </div>
 
-        <span className="text-[11px] font-semibold text-slate-300">
-          Passe matinale RSS 4 niveaux + CERT-FR
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          {items.length > 0 && (
+            <SpeakButton
+              speechId={`flash-all-${territory.code}`}
+              customText={formatFlashMatinalForSpeech(items, territory.label)}
+              label="Écouter le Flash"
+              compact
+            />
+          )}
+          <span className="text-xs font-semibold text-slate-200">
+            Passe matinale RSS 4 niveaux + CERT-FR
+          </span>
+        </div>
       </div>
 
       {items.length === 0 ? (
@@ -57,21 +69,24 @@ export const FlashMatinal: React.FC<FlashMatinalProps> = ({
               className="flex flex-col justify-between rounded-xl border-2 border-slate-700 bg-obsidian-900/95 p-3 hover:border-cyan-electric/80 transition-colors"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-[11px]">
+                <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-mono font-extrabold text-cyan-electric">
                     FLASH #{idx + 1} · {inc.date}
                   </span>
-                  <span
-                    className={`rounded border px-1.5 py-0.5 font-extrabold uppercase ${
-                      inc.severity === 'critique'
-                        ? 'border-red-400 bg-red-950/80 text-red-200'
-                        : inc.severity === 'vigilance'
-                        ? 'border-amber-400 bg-amber-950/80 text-amber-200'
-                        : 'border-emerald-400 bg-emerald-950/80 text-emerald-200'
-                    }`}
-                  >
-                    {inc.severity}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <SpeakButton speechId={`flash-${inc.id}`} incident={inc} compact />
+                    <span
+                      className={`rounded border px-2 py-0.5 text-[11px] font-extrabold uppercase ${
+                        inc.severity === 'critique'
+                          ? 'border-red-400 bg-red-950/80 text-red-100'
+                          : inc.severity === 'vigilance'
+                          ? 'border-amber-400 bg-amber-950/80 text-amber-100'
+                          : 'border-emerald-400 bg-emerald-950/80 text-emerald-100'
+                      }`}
+                    >
+                      {inc.severity}
+                    </span>
+                  </div>
                 </div>
 
                 <h3 className="mt-1.5 text-sm font-extrabold text-white line-clamp-2">

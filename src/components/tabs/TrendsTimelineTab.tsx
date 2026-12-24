@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { CalendarClock, BarChart3, Layers, Radar, MapPin, ShieldCheck, FolderPlus, ExternalLink } from 'lucide-react';
 import { Incident, TrendsData } from '../../types';
+import { SpeakButton } from '../SpeakButton';
 
 interface TrendsTimelineTabProps {
   incidents: Incident[];
@@ -245,6 +246,7 @@ export const TrendsTimelineTab: React.FC<TrendsTimelineTabProps> = ({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  <SpeakButton speechId={`timeline-${inc.id}`} incident={inc} compact />
                   <button
                     type="button"
                     onClick={() => onOpenAssignDossier(inc)}
