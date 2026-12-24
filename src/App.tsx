@@ -494,6 +494,7 @@ export function App() {
         sovereignLocalOnly={aiConfig.sovereignLocalOnly}
         strictFactualOnly={aiConfig.strictFactualOnly}
         userEmail={session.email}
+        isAdmin={Boolean(session.isAdmin)}
         onLogout={handleLogout}
       />
 

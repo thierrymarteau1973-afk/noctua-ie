@@ -23,6 +23,7 @@ interface HeaderProps {
   sovereignLocalOnly: boolean;
   strictFactualOnly: boolean;
   userEmail: string;
+  isAdmin?: boolean;
   onLogout: () => void;
 }
 
@@ -44,6 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
   sovereignLocalOnly,
   strictFactualOnly,
   userEmail,
+  isAdmin = false,
   onLogout
 }) => {
   return (
@@ -147,9 +149,14 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onLogout}
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border-2 border-slate-400 bg-[#14223B] px-2.5 py-1.5 text-xs font-extrabold text-white hover:border-red-400 hover:text-red-200 cursor-pointer"
-            title={`Session : ${userEmail} — Cliquer pour se déconnecter ou changer d'utilisateur`}
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border-2 border-slate-400 bg-[#14223B] px-2.5 py-1.5 text-xs font-extrabold text-white hover:border-red-400 hover:text-red-200 cursor-pointer"
+            title={`Session : ${userEmail}${isAdmin ? ' (Administrateur)' : ''} — Cliquer pour se déconnecter ou changer d'utilisateur`}
           >
+            {isAdmin && (
+              <span className="rounded bg-amber-500/25 border border-amber-400 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">
+                ADMIN
+              </span>
+            )}
             <UserCheck className="hidden 2xl:block w-3.5 h-3.5 text-emerald-400" />
             <span className="hidden 2xl:inline max-w-[140px] truncate text-cyan-200">{userEmail}</span>
             <LogOut className="w-3.5 h-3.5" />

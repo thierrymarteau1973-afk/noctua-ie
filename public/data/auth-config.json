@@ -1,5 +1,6 @@
 {
   "provider": "local_fallback",
+  "adminEmails": ["thierry.marteau.1973@gmail.com"],
   "allowedDomains": [],
   "supabaseUrl": "",
   "supabaseAnonKey": "",

@@ -12,6 +12,7 @@ export type AuthProviderMode = 'supabase' | 'emailjs' | 'local_fallback';
 
 export interface AuthProviderConfig {
   provider: AuthProviderMode;
+  adminEmails: string[]; // Adresses administrateur dispensées du code OTP
   allowedDomains: string[]; // Optionnel : ex. ["interieur.gouv.fr", "gendarmerie.interieur.gouv.fr"]
   supabaseUrl: string;
   supabaseAnonKey: string;
@@ -25,8 +26,9 @@ export interface UserSession {
   userKey: string; // Clé unique dérivée de l'email pour isoler les données de session
   displayName?: string;
   serviceUnit?: string;
+  isAdmin?: boolean;
   authenticatedAt: string;
-  providerUsed: AuthProviderMode;
+  providerUsed: AuthProviderMode | 'admin_direct';
 }
 
 export interface RegisteredUserProfile {
@@ -39,8 +41,11 @@ export interface RegisteredUserProfile {
 
 export type AuthIntent = 'login' | 'signup';
 
+export const DEFAULT_ADMIN_EMAIL = 'thierry.marteau.1973@gmail.com';
+
 export const DEFAULT_AUTH_CONFIG: AuthProviderConfig = {
   provider: 'local_fallback',
+  adminEmails: [DEFAULT_ADMIN_EMAIL],
   allowedDomains: [],
   supabaseUrl: '',
   supabaseAnonKey: '',
@@ -48,6 +53,37 @@ export const DEFAULT_AUTH_CONFIG: AuthProviderConfig = {
   emailjsTemplateId: '',
   emailjsPublicKey: ''
 };
+
+export function isAdminEmail(email: string, cfg?: AuthProviderConfig): boolean {
+  const clean = normalizeEmail(email);
+  const admins = (cfg?.adminEmails?.length ? cfg.adminEmails : [DEFAULT_ADMIN_EMAIL]).map(
+    normalizeEmail
+  );
+  return admins.includes(clean);
+}
+
+export function createDirectAdminSession(email: string = DEFAULT_ADMIN_EMAIL): UserSession {
+  const clean = normalizeEmail(email);
+  const userKey = deriveUserKey(clean);
+  const session: UserSession = {
+    email: clean,
+    userKey,
+    displayName: 'Thierry Marteau',
+    serviceUnit: 'Administrateur Noctua IE',
+    isAdmin: true,
+    authenticatedAt: new Date().toISOString(),
+    providerUsed: 'admin_direct'
+  };
+  upsertRegisteredUser({
+    email: clean,
+    userKey,
+    displayName: 'Thierry Marteau',
+    serviceUnit: 'Administrateur Noctua IE',
+    registeredAt: new Date().toISOString()
+  });
+  saveActiveSession(session);
+  return session;
+}
 
 const STORAGE_SESSION = 'noctua_ie_active_session_v1';
 const STORAGE_AUTH_CONFIG = 'noctua_ie_auth_config_v1';
