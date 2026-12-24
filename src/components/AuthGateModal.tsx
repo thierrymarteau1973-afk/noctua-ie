@@ -344,26 +344,26 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
                   className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-200"
                 >
                   <KeyRound className="w-4 h-4 text-cyan-electric" />
-                  Code à 6 chiffres envoyé à {email}
+                  Code unique reçu par email sur {email}
                 </label>
                 <input
                   id="auth-code-input"
                   type="text"
                   inputMode="numeric"
-                  pattern="[0-9]{6}"
-                  maxLength={6}
+                  pattern="[0-9]{6,8}"
+                  maxLength={8}
                   required
                   autoFocus
                   value={code}
-                  onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 8))}
                   placeholder="000000"
-                  className="stitch-input text-center font-mono text-2xl tracking-[0.45em]"
+                  className="stitch-input text-center font-mono text-2xl tracking-[0.35em]"
                 />
               </div>
 
               <button
                 type="submit"
-                disabled={loading || code.length !== 6}
+                disabled={loading || code.length < 6}
                 className="stitch-btn-primary w-full py-3 text-sm disabled:opacity-50"
               >
                 <ShieldCheck className="w-4 h-4 text-cyan-electric" />

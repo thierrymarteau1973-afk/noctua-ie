@@ -42,17 +42,33 @@ export interface RegisteredUserProfile {
 export type AuthIntent = 'login' | 'signup';
 
 export const DEFAULT_ADMIN_EMAIL = 'thierry.marteau.1973@gmail.com';
+export const DEFAULT_SUPABASE_URL = 'https://wfgjvjmvpkuiwheyxdnl.supabase.co';
+export const DEFAULT_SUPABASE_KEY = 'sb_publishable_fBJ2pqLtGmOZ5MMg8V1vUg_wUIRvZ0H';
 
 export const DEFAULT_AUTH_CONFIG: AuthProviderConfig = {
-  provider: 'local_fallback',
+  provider: 'supabase',
   adminEmails: [DEFAULT_ADMIN_EMAIL],
   allowedDomains: [],
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: DEFAULT_SUPABASE_URL,
+  supabaseAnonKey: DEFAULT_SUPABASE_KEY,
   emailjsServiceId: '',
   emailjsTemplateId: '',
   emailjsPublicKey: ''
 };
+
+function buildSupabaseHeaders(apiKey: string): Record<string, string> {
+  const key = apiKey.trim();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    apikey: key
+  };
+  // Les clés JWT historiques (eyJ...) acceptent Authorization: Bearer,
+  // tandis que les clés modernes sb_publishable_... utilisent exclusivement apikey.
+  if (key.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
+}
 
 export function isAdminEmail(email: string, cfg?: AuthProviderConfig): boolean {
   const clean = normalizeEmail(email);
@@ -185,24 +201,38 @@ export function saveLocalAuthConfig(cfg: AuthProviderConfig): void {
 
 export async function loadEffectiveAuthConfig(): Promise<AuthProviderConfig> {
   const local = loadLocalAuthConfig();
+  let baseConfig: AuthProviderConfig = { ...DEFAULT_AUTH_CONFIG };
+
   try {
-    const res = await fetch('./data/auth-config.json');
+    const res = await fetch('./data/auth-config.json', { cache: 'no-store' });
     if (res.ok) {
       const remote = (await res.json()) as Partial<AuthProviderConfig>;
-      // La config locale override uniquement si l'utilisateur l'a explicitement renseignée
-      const merged: AuthProviderConfig = {
-        ...DEFAULT_AUTH_CONFIG,
-        ...remote,
-        ...(local && (local.supabaseUrl || local.emailjsServiceId || local.allowedDomains.length > 0)
-          ? local
-          : {})
-      };
-      return merged;
+      baseConfig = { ...DEFAULT_AUTH_CONFIG, ...remote };
     }
   } catch {
-    // fallback to local
+    // utilise DEFAULT_AUTH_CONFIG si hors ligne
   }
-  return local ?? DEFAULT_AUTH_CONFIG;
+
+  if (!local) return baseConfig;
+
+  const hasCustomSupabase =
+    local.provider === 'supabase' && !!local.supabaseUrl?.trim() && !!local.supabaseAnonKey?.trim();
+  const hasCustomEmailJs =
+    local.provider === 'emailjs' &&
+    !!local.emailjsServiceId?.trim() &&
+    !!local.emailjsTemplateId?.trim() &&
+    !!local.emailjsPublicKey?.trim();
+
+  if (hasCustomSupabase || hasCustomEmailJs) {
+    return { ...baseConfig, ...local };
+  }
+
+  // Conserve uniquement les domaines autorisés personnalisés sans écraser Supabase par un ancien local_fallback
+  if (local.allowedDomains && local.allowedDomains.length > 0) {
+    return { ...baseConfig, allowedDomains: local.allowedDomains };
+  }
+
+  return baseConfig;
 }
 
 export function resolveActiveProvider(cfg: AuthProviderConfig): AuthProviderMode {
@@ -316,11 +346,7 @@ export async function requestEmailOtpCode(
       const base = config.supabaseUrl.replace(/\/+$/, '');
       const res = await fetch(`${base}/auth/v1/otp`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: config.supabaseAnonKey.trim(),
-          Authorization: `Bearer ${config.supabaseAnonKey.trim()}`
-        },
+        headers: buildSupabaseHeaders(config.supabaseAnonKey),
         body: JSON.stringify({
           email,
           create_user: intent === 'signup',
@@ -335,10 +361,16 @@ export async function requestEmailOtpCode(
       });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        const rawErr = errData?.msg || errData?.error_description || `HTTP ${res.status}`;
-        if (intent === 'login' && /signups not allowed|not found/i.test(rawErr)) {
+        const rawErr =
+          errData?.msg || errData?.error_description || errData?.message || `HTTP ${res.status}`;
+        if (intent === 'login' && /signups not allowed|not found|user not found/i.test(rawErr)) {
           throw new Error(
-            `Compte non inscrit pour ${email}. Cliquez sur « S’inscrire » pour créer votre session.`
+            `Aucun compte inscrit pour ${email}. Cliquez sur l'onglet « S’inscrire » pour créer votre session et recevoir votre code.`
+          );
+        }
+        if (res.status === 429 || /rate limit|security purposes|over_email_send_rate_limit/i.test(rawErr)) {
+          throw new Error(
+            `Délai de sécurité Supabase actif : attendez 60 secondes avant de redemander un code (ou quota horaire d'emails gratuits temporairement atteint).`
           );
         }
         throw new Error(rawErr);
@@ -349,14 +381,14 @@ export async function requestEmailOtpCode(
         displayName: options?.displayName?.trim(),
         serviceUnit: options?.serviceUnit?.trim(),
         codeHash: '',
-        expiresAt: Date.now() + 10 * 60 * 1000,
+        expiresAt: Date.now() + 15 * 60 * 1000,
         attemptsLeft: 5,
         provider: 'supabase'
       };
       return {
         ok: true,
         providerUsed: 'supabase',
-        message: `Un code de vérification à 6 chiffres vient d'être envoyé par email à ${email}. Vérifiez votre boîte de réception.`
+        message: `Un code unique de vérification vient d'être envoyé par email à ${email}. Vérifiez votre boîte de réception (et éventuellement vos courriers indésirables).`
       };
     } catch (err) {
       return {
@@ -450,8 +482,11 @@ export async function verifyEmailOtpCode(
   const email = normalizeEmail(rawEmail);
   const code = rawCode.replace(/\s+/g, '').trim();
 
-  if (!/^\d{6}$/.test(code)) {
-    return { ok: false, message: 'Le code doit comporter exactement 6 chiffres.' };
+  if (!/^\d{6,8}$/.test(code)) {
+    return {
+      ok: false,
+      message: 'Le code doit comporter 6 à 8 chiffres (recopiez exactement le code reçu par email).'
+    };
   }
 
   if (!pendingOtp || pendingOtp.email !== email) {
@@ -460,7 +495,7 @@ export async function verifyEmailOtpCode(
 
   if (Date.now() > pendingOtp.expiresAt) {
     pendingOtp = null;
-    return { ok: false, message: 'Ce code a expiré (délai de 10 minutes dépassé). Demandez un nouveau code.' };
+    return { ok: false, message: 'Ce code a expiré. Veuillez demander un nouveau code.' };
   }
 
   if (pendingOtp.attemptsLeft <= 0) {
@@ -472,30 +507,47 @@ export async function verifyEmailOtpCode(
   if (pendingOtp.provider === 'supabase') {
     try {
       const base = config.supabaseUrl.replace(/\/+$/, '');
-      const res = await fetch(`${base}/auth/v1/verify`, {
+      const headers = buildSupabaseHeaders(config.supabaseAnonKey);
+
+      let res = await fetch(`${base}/auth/v1/verify`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: config.supabaseAnonKey.trim(),
-          Authorization: `Bearer ${config.supabaseAnonKey.trim()}`
-        },
+        headers,
         body: JSON.stringify({
           email,
           token: code,
           type: 'email'
         })
       });
+
+      // Lors d'une toute première inscription, Supabase peut attendre type: "signup"
+      if (!res.ok && pendingOtp.intent === 'signup') {
+        res = await fetch(`${base}/auth/v1/verify`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            email,
+            token: code,
+            type: 'signup'
+          })
+        });
+      }
+
       if (!res.ok) {
         pendingOtp.attemptsLeft -= 1;
         return {
           ok: false,
-          message: `Code invalide (${pendingOtp.attemptsLeft} essai(s) restant(s)).`
+          message: `Code invalide ou expiré (${pendingOtp.attemptsLeft} essai(s) restant(s)).`
         };
       }
+
+      const verifyData = await res.json().catch(() => ({}));
+      const meta = verifyData?.user?.user_metadata ?? {};
       const existingProfile = findRegisteredUser(email);
       const userKey = deriveUserKey(email);
-      const displayName = pendingOtp.displayName || existingProfile?.displayName || '';
-      const serviceUnit = pendingOtp.serviceUnit || existingProfile?.serviceUnit || '';
+      const displayName =
+        pendingOtp.displayName || existingProfile?.displayName || meta?.display_name || '';
+      const serviceUnit =
+        pendingOtp.serviceUnit || existingProfile?.serviceUnit || meta?.service_unit || '';
 
       if (pendingOtp.intent === 'signup' || !existingProfile) {
         upsertRegisteredUser({
@@ -517,7 +569,7 @@ export async function verifyEmailOtpCode(
       };
       pendingOtp = null;
       saveActiveSession(session);
-      return { ok: true, session, message: 'Authentification vérifiée.' };
+      return { ok: true, session, message: 'Authentification Supabase vérifiée.' };
     } catch (err) {
       return { ok: false, message: `Erreur de vérification Supabase : ${(err as Error).message}` };
     }

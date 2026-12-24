@@ -1,9 +1,9 @@
 {
-  "provider": "local_fallback",
+  "provider": "supabase",
   "adminEmails": ["thierry.marteau.1973@gmail.com"],
   "allowedDomains": [],
-  "supabaseUrl": "",
-  "supabaseAnonKey": "",
+  "supabaseUrl": "https://wfgjvjmvpkuiwheyxdnl.supabase.co",
+  "supabaseAnonKey": "sb_publishable_fBJ2pqLtGmOZ5MMg8V1vUg_wUIRvZ0H",
   "emailjsServiceId": "",
   "emailjsTemplateId": "",
   "emailjsPublicKey": ""
