@@ -13,7 +13,7 @@ import { BodaccSignal, Incident, WatchlistEntity } from '../types';
 import { FRENCH_DEPARTMENTS } from '../data/territories';
 import { searchSireneCompany } from '../services/sireneService';
 import { fetchBodaccWeakSignals } from '../services/bodaccService';
-import { scopedStorageKey } from '../services/emailOtpService';
+import { scopedStorageKey } from '../services/localAuthService';
 
 const LEGACY_STORAGE_WATCHLIST = 'noctua_ie_watchlist_v1';
 

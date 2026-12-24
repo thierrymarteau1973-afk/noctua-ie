@@ -25,15 +25,11 @@ import { DEFAULT_AI_CONFIG } from './services/aiRelay';
 import { exportDossierPdf } from './services/pdfExport';
 import { hasValidSourceUrl } from './services/factGuard';
 import {
-  AuthProviderConfig,
   clearActiveSession,
-  DEFAULT_AUTH_CONFIG,
   loadActiveSession,
-  loadEffectiveAuthConfig,
-  saveLocalAuthConfig,
   scopedStorageKey,
   UserSession
-} from './services/emailOtpService';
+} from './services/localAuthService';
 import {
   applyMultiCriteriaFilters,
   EMPTY_MULTI_FILTERS,
@@ -97,7 +93,6 @@ interface BeforeInstallPromptEvent extends Event {
 
 export function App() {
   const [session, setSession] = useState<UserSession | null>(() => loadActiveSession());
-  const [authConfig, setAuthConfig] = useState<AuthProviderConfig>(DEFAULT_AUTH_CONFIG);
 
   const [activeTab, setActiveTab] = useState<TabId>('veille');
   const [briefingMode, setBriefingMode] = useState(false);
@@ -183,11 +178,6 @@ export function App() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstallModal, setShowInstallModal] = useState(false);
 
-  // Chargement de la config d'authentification Email OTP (public/data/auth-config.json + surcharge locale)
-  useEffect(() => {
-    loadEffectiveAuthConfig().then(setAuthConfig);
-  }, []);
-
   // Rechargement isolé des dossiers et préférences à chaque changement de session email
   useEffect(() => {
     if (!session) return;
@@ -265,11 +255,6 @@ export function App() {
     } catch {
       // ignore
     }
-  };
-
-  const handleSaveAuthConfig = (next: AuthProviderConfig) => {
-    setAuthConfig(next);
-    saveLocalAuthConfig(next);
   };
 
   const handleLogout = () => {
@@ -436,7 +421,7 @@ export function App() {
   }, [selectedIncident, screenedIncident, incidents]);
 
   if (!session) {
-    return <AuthGateModal authConfig={authConfig} onAuthenticated={setSession} />;
+    return <AuthGateModal onAuthenticated={setSession} />;
   }
 
   return (
@@ -587,8 +572,6 @@ export function App() {
             userEmail={session.email}
             aiConfig={aiConfig}
             onSaveConfig={handleSaveAiConfig}
-            authConfig={authConfig}
-            onSaveAuthConfig={handleSaveAuthConfig}
             rssHealth={rssHealth}
           />
         )}

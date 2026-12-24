@@ -13,16 +13,11 @@ import {
   Trash2,
   ExternalLink,
   Search,
-  Mail,
-  Download
+  Lock
 } from 'lucide-react';
 import { AiConfig, RssFeedHealth } from '../../types';
 import { testOllamaConnection } from '../../services/aiRelay';
-import {
-  AuthProviderConfig,
-  AuthProviderMode,
-  scopedStorageKey
-} from '../../services/emailOtpService';
+import { scopedStorageKey } from '../../services/localAuthService';
 
 const LEGACY_CUSTOM_RSS = 'noctua_ie_custom_rss_v1';
 const LEGACY_DISABLED_RSS = 'noctua_ie_disabled_rss_v1';
@@ -32,8 +27,6 @@ interface ConfigAiTabProps {
   userEmail: string;
   aiConfig: AiConfig;
   onSaveConfig: (next: AiConfig) => void;
-  authConfig: AuthProviderConfig;
-  onSaveAuthConfig: (next: AuthProviderConfig) => void;
   rssHealth: RssFeedHealth[];
 }
 
@@ -42,14 +35,9 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
   userEmail,
   aiConfig,
   onSaveConfig,
-  authConfig,
-  onSaveAuthConfig,
   rssHealth
 }) => {
   const [form, setForm] = useState<AiConfig>(aiConfig);
-  const [authForm, setAuthForm] = useState<AuthProviderConfig>(authConfig);
-  const [domainsInput, setDomainsInput] = useState(authConfig.allowedDomains.join(', '));
-  const [authSavedNotice, setAuthSavedNotice] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
   const [ollamaStatus, setOllamaStatus] = useState<{ ok: boolean; message: string } | null>(null);
   const [testingOllama, setTestingOllama] = useState(false);
@@ -60,11 +48,6 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
   useEffect(() => {
     setForm(aiConfig);
   }, [aiConfig]);
-
-  useEffect(() => {
-    setAuthForm(authConfig);
-    setDomainsInput(authConfig.allowedDomains.join(', '));
-  }, [authConfig]);
 
   // Gestion personnalisée des flux RSS + filtres sur les 81+ sources (cloisonné par session)
   const [customFeeds, setCustomFeeds] = useState<RssFeedHealth[]>(() => {
@@ -119,42 +102,6 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
       // ignore
     }
   }, [disabledIds, disabledRssKey]);
-
-  const handleSaveAuth = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleanedDomains = domainsInput
-      .split(',')
-      .map((d) => d.trim().toLowerCase().replace(/^@/, ''))
-      .filter(Boolean);
-    const nextCfg: AuthProviderConfig = {
-      ...authForm,
-      allowedDomains: cleanedDomains
-    };
-    onSaveAuthConfig(nextCfg);
-    setAuthSavedNotice('Paramètres d’authentification Email OTP enregistrés.');
-    setTimeout(() => setAuthSavedNotice(null), 4000);
-  };
-
-  const handleExportAuthConfigJson = () => {
-    const cleanedDomains = domainsInput
-      .split(',')
-      .map((d) => d.trim().toLowerCase().replace(/^@/, ''))
-      .filter(Boolean);
-    const payload: AuthProviderConfig = {
-      ...authForm,
-      allowedDomains: cleanedDomains
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'auth-config.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    setAuthSavedNotice(
-      'Fichier auth-config.json téléchargé : placez-le dans public/data/ de votre dépôt GitHub pour activer l’envoi réel des codes OTP pour tous vos collègues.'
-    );
-  };
 
   const allFeeds = useMemo(
     () =>
@@ -243,157 +190,25 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Nouveau bloc : Configuration de l'Authentification par Email + Code OTP à 6 chiffres */}
-      <section className="stitch-panel border-2 border-cyan-electric/70 p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-3">
+      {/* Statut de la session locale autonome */}
+      <section className="stitch-panel border-2 border-cyan-electric/60 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="inline-flex items-center gap-2 text-base font-extrabold text-white">
-              <Mail className="w-5 h-5 text-cyan-electric" />
-              Authentification par Email &amp; Envoi de Code OTP (Sessions Individuelles)
+              <Lock className="w-5 h-5 text-cyan-electric" />
+              Session locale autonome (100 % navigateur — aucun serveur tiers)
             </h2>
-            <p className="text-xs text-slate-200">
-              Session active : <strong className="text-cyan-electric">{userEmail}</strong> · Connectez
-              un relais gratuit (<strong>Supabase Auth</strong> ou <strong>EmailJS</strong>) pour
-              envoyer automatiquement un vrai code à 6 chiffres par email à chaque utilisateur.
+            <p className="mt-1 text-xs text-slate-200">
+              Compte actif : <strong className="text-cyan-electric">{userEmail}</strong> · Votre
+              compte (mot de passe chiffré par empreinte SHA-256), vos dossiers de suivi, vos listes
+              de diffusion et vos réglages restent strictement enregistrés en local sur ce poste.
             </p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handleExportAuthConfigJson}
-              className="stitch-btn py-1.5 text-xs"
-            >
-              <Download className="w-3.5 h-3.5 text-cyan-electric" />
-              Exporter auth-config.json (GitHub)
-            </button>
-          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/70 bg-emerald-950/60 px-3 py-1.5 text-xs font-extrabold text-emerald-200">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            Stockage local isolé
+          </span>
         </div>
-
-        {authSavedNotice && (
-          <div className="rounded-lg border-2 border-emerald-400 bg-emerald-950/65 px-3.5 py-2 text-xs font-bold text-emerald-100">
-            {authSavedNotice}
-          </div>
-        )}
-
-        <form onSubmit={handleSaveAuth} className="space-y-3">
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-xs font-bold text-slate-200">
-                Relais d&apos;envoi des codes par email
-              </label>
-              <select
-                value={authForm.provider}
-                onChange={(e) =>
-                  setAuthForm((p) => ({ ...p, provider: e.target.value as AuthProviderMode }))
-                }
-                className="stitch-input py-2 text-xs font-bold"
-              >
-                <option value="supabase" className="bg-obsidian-900 text-white">
-                  Supabase Auth OTP (Gratuit — 50 000 utilisateurs/mois, recommandé)
-                </option>
-                <option value="emailjs" className="bg-obsidian-900 text-white">
-                  EmailJS (Gratuit — 200 emails/mois, clé publique GitHub Pages)
-                </option>
-                <option value="local_fallback" className="bg-obsidian-900 text-white">
-                  Mode autonome local (code affiché à l&apos;écran avant branchement email)
-                </option>
-              </select>
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs font-bold text-slate-200">
-                Restriction aux domaines autorisés (facultatif, séparés par virgule)
-              </label>
-              <input
-                type="text"
-                value={domainsInput}
-                onChange={(e) => setDomainsInput(e.target.value)}
-                placeholder="Ex. interieur.gouv.fr, gendarmerie.interieur.gouv.fr (vide = tous)"
-                className="stitch-input py-2 text-xs"
-              />
-            </div>
-          </div>
-
-          {authForm.provider === 'supabase' && (
-            <div className="grid grid-cols-1 gap-3 rounded-xl border border-cyan-electric/50 bg-obsidian-900 p-3.5 md:grid-cols-2">
-              <div>
-                <label className="mb-1 block text-xs font-bold text-cyan-200">
-                  Supabase Project URL
-                </label>
-                <input
-                  type="url"
-                  value={authForm.supabaseUrl}
-                  onChange={(e) => setAuthForm((p) => ({ ...p, supabaseUrl: e.target.value }))}
-                  placeholder="https://xxxxxxxx.supabase.co"
-                  className="stitch-input py-2 font-mono text-xs"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-bold text-cyan-200">
-                  Supabase Publishable / Anon Key (clé publique autorisée côté navigateur)
-                </label>
-                <input
-                  type="text"
-                  value={authForm.supabaseAnonKey}
-                  onChange={(e) => setAuthForm((p) => ({ ...p, supabaseAnonKey: e.target.value }))}
-                  placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."
-                  className="stitch-input py-2 font-mono text-xs"
-                />
-              </div>
-            </div>
-          )}
-
-          {authForm.provider === 'emailjs' && (
-            <div className="grid grid-cols-1 gap-3 rounded-xl border border-cyan-electric/50 bg-obsidian-900 p-3.5 md:grid-cols-3">
-              <div>
-                <label className="mb-1 block text-xs font-bold text-cyan-200">
-                  EmailJS Service ID
-                </label>
-                <input
-                  type="text"
-                  value={authForm.emailjsServiceId}
-                  onChange={(e) => setAuthForm((p) => ({ ...p, emailjsServiceId: e.target.value }))}
-                  placeholder="service_xxxxxx"
-                  className="stitch-input py-2 font-mono text-xs"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-bold text-cyan-200">
-                  EmailJS Template ID (variables : to_email, otp_code)
-                </label>
-                <input
-                  type="text"
-                  value={authForm.emailjsTemplateId}
-                  onChange={(e) =>
-                    setAuthForm((p) => ({ ...p, emailjsTemplateId: e.target.value }))
-                  }
-                  placeholder="template_xxxxxx"
-                  className="stitch-input py-2 font-mono text-xs"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-bold text-cyan-200">
-                  EmailJS Public Key
-                </label>
-                <input
-                  type="text"
-                  value={authForm.emailjsPublicKey}
-                  onChange={(e) => setAuthForm((p) => ({ ...p, emailjsPublicKey: e.target.value }))}
-                  placeholder="Votre clé publique EmailJS"
-                  className="stitch-input py-2 font-mono text-xs"
-                />
-              </div>
-            </div>
-          )}
-
-          <div className="flex justify-end">
-            <button type="submit" className="stitch-btn-primary py-2 text-xs">
-              <Save className="w-4 h-4 text-cyan-electric" />
-              Enregistrer la configuration Email OTP
-            </button>
-          </div>
-        </form>
       </section>
 
       {/* Architecture 4 Agents + Relais IA Gratuit BYOK */}

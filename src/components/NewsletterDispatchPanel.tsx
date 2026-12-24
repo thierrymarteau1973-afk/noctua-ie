@@ -22,7 +22,7 @@ import {
 import { correlateAdHocQuery } from '../services/correlationEngine';
 import { buildDeterministicSynthesis } from '../services/aiRelay';
 import { exportDossierPdf } from '../services/pdfExport';
-import { scopedStorageKey } from '../services/emailOtpService';
+import { scopedStorageKey } from '../services/localAuthService';
 
 const LEGACY_STORAGE_LISTS = 'noctua_ie_distribution_lists_v1';
 const LEGACY_STORAGE_LOGS = 'noctua_ie_dispatch_logs_v1';

@@ -1,111 +1,145 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Mail,
-  KeyRound,
+  Lock,
   ShieldCheck,
   ArrowRight,
-  RotateCcw,
   AlertTriangle,
-  Lock,
   UserPlus,
   LogIn,
   Building2,
-  User
+  User,
+  Eye,
+  EyeOff,
+  CheckCircle2,
+  Circle
 } from 'lucide-react';
 import {
-  AuthIntent,
-  AuthProviderConfig,
-  createDirectAdminSession,
-  isAdminEmail,
-  loadRegisteredUsers,
-  requestEmailOtpCode,
-  resolveActiveProvider,
+  hasAnyLocalAccount,
+  isValidEmail,
+  loginLocalUser,
+  normalizeEmail,
+  registerLocalUser,
   UserSession,
-  verifyEmailOtpCode
-} from '../services/emailOtpService';
+  validatePasswordStrength
+} from '../services/localAuthService';
 import { NoctuaLogo } from './NoctuaLogo';
 
 interface AuthGateModalProps {
-  authConfig: AuthProviderConfig;
   onAuthenticated: (session: UserSession) => void;
 }
 
-export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuthenticated }) => {
-  const registeredUsers = loadRegisteredUsers();
-  // Si aucun compte n'existe encore sur ce poste, ouvrir directement sur "S'inscrire"
-  const [intent, setIntent] = useState<AuthIntent>(registeredUsers.length > 0 ? 'login' : 'signup');
-  const [step, setStep] = useState<'form' | 'code'>('form');
+type AuthMode = 'login' | 'signup';
+
+export const AuthGateModal: React.FC<AuthGateModalProps> = ({ onAuthenticated }) => {
+  // Si aucun compte n'existe encore sur ce navigateur, ouvrir sur "Inscription"
+  const [mode, setMode] = useState<AuthMode>(() => (hasAnyLocalAccount() ? 'login' : 'signup'));
+
+  // Champs communs / Inscription
   const [email, setEmail] = useState('');
+  const [confirmEmail, setConfirmEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [serviceUnit, setServiceUnit] = useState('');
   const [charterOk, setCharterOk] = useState(false);
-  const [code, setCode] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [infoMsg, setInfoMsg] = useState<string | null>(null);
-  const [localPreviewCode, setLocalPreviewCode] = useState<string | null>(null);
 
-  const activeProvider = resolveActiveProvider(authConfig);
+  // Affichage / masquage des mots de passe
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const switchIntent = (next: AuthIntent) => {
-    setIntent(next);
-    setStep('form');
-    setCode('');
-    setErrorMsg(null);
-    setInfoMsg(null);
-    setLocalPreviewCode(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState<string[]>([]);
+
+  const pwCheck = useMemo(() => validatePasswordStrength(password), [password]);
+  const emailsMatch =
+    email.trim().length > 0 &&
+    confirmEmail.trim().length > 0 &&
+    normalizeEmail(email) === normalizeEmail(confirmEmail) &&
+    isValidEmail(email);
+  const passwordsMatch = password.length > 0 && confirmPassword.length > 0 && password === confirmPassword;
+
+  const switchMode = (nextMode: AuthMode) => {
+    setMode(nextMode);
+    setErrors([]);
+    setPassword('');
+    setConfirmPassword('');
+    setShowPassword(false);
+    setShowConfirmPassword(false);
   };
 
-  const handleRequestCode = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrors([]);
 
-    // Dispense discrète de code OTP pour l'adresse administrateur (vérifiée par empreinte SHA-256)
-    if (await isAdminEmail(email, authConfig)) {
-      const adminSession = createDirectAdminSession(email);
-      onAuthenticated(adminSession);
+    if (mode === 'signup') {
+      const localErrors: string[] = [];
+
+      const cleanEmail = normalizeEmail(email);
+      const cleanConfirm = normalizeEmail(confirmEmail);
+
+      if (!cleanEmail) {
+        localErrors.push('Veuillez saisir votre adresse e-mail.');
+      } else if (!isValidEmail(cleanEmail)) {
+        localErrors.push('L’adresse e-mail saisie n’est pas valide (exemple : prenom.nom@service.fr).');
+      }
+
+      if (!cleanConfirm) {
+        localErrors.push('Veuillez confirmer votre adresse e-mail.');
+      } else if (cleanEmail && cleanEmail !== cleanConfirm) {
+        localErrors.push('Les deux adresses e-mail ne sont pas identiques.');
+      }
+
+      if (!password) {
+        localErrors.push('Veuillez saisir un mot de passe.');
+      } else if (!pwCheck.valid) {
+        localErrors.push(
+          `Mot de passe non conforme — il manque : ${pwCheck.missingCriteria.join(' ; ')}.`
+        );
+      }
+
+      if (!confirmPassword) {
+        localErrors.push('Veuillez confirmer votre mot de passe.');
+      } else if (password && password !== confirmPassword) {
+        localErrors.push('Les deux mots de passe ne sont pas identiques.');
+      }
+
+      if (!charterOk) {
+        localErrors.push('Veuillez accepter la charte OSINT / RGPD pour finaliser votre inscription.');
+      }
+
+      if (localErrors.length > 0) {
+        setErrors(localErrors);
+        return;
+      }
+
+      setSubmitting(true);
+      const res = await registerLocalUser({
+        email,
+        confirmEmail,
+        password,
+        confirmPassword,
+        displayName,
+        serviceUnit
+      });
+      setSubmitting(false);
+
+      if (!res.ok || !res.session) {
+        setErrors(res.errors);
+        return;
+      }
+
+      onAuthenticated(res.session);
       return;
     }
 
-    if (intent === 'signup' && !charterOk) {
-      setErrorMsg('Veuillez accepter la charte OSINT / RGPD pour finaliser votre inscription.');
-      return;
-    }
-
-    setErrorMsg(null);
-    setInfoMsg(null);
-    setLocalPreviewCode(null);
-    setLoading(true);
-
-    const res = await requestEmailOtpCode(email, authConfig, {
-      intent,
-      displayName,
-      serviceUnit
-    });
-    setLoading(false);
-
-    if (!res.ok) {
-      setErrorMsg(res.message);
-      return;
-    }
-
-    setInfoMsg(res.message);
-    if (res.localPreviewCode) {
-      setLocalPreviewCode(res.localPreviewCode);
-    }
-    setCode('');
-    setStep('code');
-  };
-
-  const handleVerifyCode = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMsg(null);
-    setLoading(true);
-
-    const res = await verifyEmailOtpCode(email, code, authConfig);
-    setLoading(false);
+    // Mode Connexion
+    setSubmitting(true);
+    const res = await loginLocalUser({ email, password });
+    setSubmitting(false);
 
     if (!res.ok || !res.session) {
-      setErrorMsg(res.message);
+      setErrors(res.errors);
       return;
     }
 
@@ -114,279 +148,343 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
 
   return (
     <div className="fixed inset-0 z-[1600] flex items-center justify-center overflow-y-auto bg-[#040812] p-4">
-      <div className="w-full max-w-lg overflow-hidden rounded-2xl border-2 border-cyan-electric bg-[#0D1628] shadow-2xl">
+      <div className="my-auto w-full max-w-lg overflow-hidden rounded-2xl border-2 border-cyan-electric bg-[#0D1628] shadow-2xl">
         {/* En-tête Noctua IE */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-700 bg-[#071020] px-6 py-4">
           <NoctuaLogo compact />
           <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-cyan-electric/70 bg-cyan-950/60 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-cyan-200">
             <Lock className="w-3.5 h-3.5" />
-            Accès par Session
+            Accès Session Locale
           </span>
         </div>
 
-        {/* Deux gros boutons encadrés : Se connecter / S'inscrire */}
+        {/* Bascule rapide Connexion / Inscription */}
         <div className="grid grid-cols-2 gap-2.5 border-b-2 border-slate-700 bg-[#0A1324] px-6 py-3.5">
           <button
             type="button"
-            onClick={() => switchIntent('login')}
+            onClick={() => switchMode('login')}
             className={`inline-flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-2.5 text-sm font-extrabold transition-all cursor-pointer ${
-              intent === 'login'
+              mode === 'login'
                 ? 'border-cyan-electric bg-cyan-500/25 text-white shadow-cyan-glow'
                 : 'border-slate-500 bg-[#13213A] text-slate-200 hover:border-cyan-400 hover:text-white'
             }`}
           >
             <LogIn className="w-4 h-4 text-cyan-electric" />
-            Se connecter
+            Connexion
           </button>
 
           <button
             type="button"
-            onClick={() => switchIntent('signup')}
+            onClick={() => switchMode('signup')}
             className={`inline-flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-2.5 text-sm font-extrabold transition-all cursor-pointer ${
-              intent === 'signup'
+              mode === 'signup'
                 ? 'border-emerald-400 bg-emerald-600/30 text-white shadow-lg'
                 : 'border-slate-500 bg-[#13213A] text-slate-200 hover:border-emerald-400 hover:text-white'
             }`}
           >
             <UserPlus className="w-4 h-4 text-emerald-300" />
-            S&apos;inscrire
+            Inscription
           </button>
         </div>
 
         <div className="space-y-4 p-6">
           <div>
             <h1 className="text-lg font-extrabold text-white">
-              {intent === 'signup'
-                ? 'Créer votre session personnelle Noctua IE'
-                : 'Se connecter à votre session personnelle'}
+              {mode === 'signup'
+                ? 'Créer votre compte personnel Noctua IE'
+                : 'Connexion à votre session Noctua IE'}
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-200">
-              {intent === 'signup'
-                ? 'Renseignez votre adresse email professionnelle pour recevoir un code à 6 chiffres et ouvrir votre espace personnel cloisonné.'
-                : 'Saisissez votre adresse email déjà inscrite pour recevoir un nouveau code à usage unique à 6 chiffres.'}
+              {mode === 'signup'
+                ? 'Votre compte et vos dossiers de suivi sont enregistrés localement sur votre poste, en totale autonomie.'
+                : 'Saisissez votre adresse e-mail et votre mot de passe pour ouvrir votre espace de travail cloisonné.'}
             </p>
           </div>
 
-          {/* Statut du relais d'envoi email */}
-          <div
-            className={`rounded-xl border px-3.5 py-2 text-xs font-bold ${
-              activeProvider === 'local_fallback'
-                ? 'border-amber-400/80 bg-amber-950/45 text-amber-100'
-                : 'border-emerald-400/80 bg-emerald-950/45 text-emerald-100'
-            }`}
-          >
-            {activeProvider === 'supabase' && (
-              <span>
-                Relais Email actif : <strong>Supabase Auth OTP</strong> — code à 6 chiffres envoyé
-                par email.
-              </span>
-            )}
-            {activeProvider === 'emailjs' && (
-              <span>
-                Relais Email actif : <strong>EmailJS</strong> — code à 6 chiffres envoyé par email.
-              </span>
-            )}
-            {activeProvider === 'local_fallback' && (
-              <span>
-                Mode autonome : code à 6 chiffres généré localement (connectez{' '}
-                <strong>Supabase</strong> ou <strong>EmailJS</strong> dans{' '}
-                <em>Configuration IA</em> pour l&apos;envoi réel par email).
-              </span>
-            )}
-          </div>
-
-          {errorMsg && (
-            <div className="flex items-start gap-2 rounded-xl border-2 border-red-400 bg-red-950/70 p-3 text-xs font-bold text-red-100">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" />
-              <span>{errorMsg}</span>
-            </div>
-          )}
-
-          {infoMsg && (
-            <div className="rounded-xl border-2 border-cyan-electric/70 bg-cyan-950/45 p-3 text-xs font-bold text-cyan-100">
-              {infoMsg}
-            </div>
-          )}
-
-          {localPreviewCode && step === 'code' && (
-            <div className="rounded-xl border-2 border-amber-400 bg-amber-950/60 p-3 text-center">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-200">
-                Code à 6 chiffres (mode autonome en attente du relais Email)
+          {/* Messages d'erreur détaillés */}
+          {errors.length > 0 && (
+            <div
+              role="alert"
+              className="space-y-1.5 rounded-xl border-2 border-red-400 bg-red-950/75 p-3.5 text-xs font-bold text-red-100"
+            >
+              <div className="flex items-center gap-2 text-red-200">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-red-300" />
+                <span>Impossible de valider — veuillez corriger les points suivants :</span>
               </div>
-              <div className="mt-1 font-mono text-2xl font-extrabold tracking-[0.35em] text-white">
-                {localPreviewCode}
-              </div>
+              <ul className="list-disc space-y-1 pl-6 text-red-100">
+                {errors.map((err, idx) => (
+                  <li key={idx}>{err}</li>
+                ))}
+              </ul>
             </div>
           )}
 
-          {step === 'form' ? (
-            <form onSubmit={handleRequestCode} className="space-y-3.5">
+          <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+            {/* Champ Adresse e-mail */}
+            <div>
+              <label
+                htmlFor="auth-email-input"
+                className="mb-1 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-200"
+              >
+                <Mail className="w-4 h-4 text-cyan-electric" />
+                Adresse e-mail *
+              </label>
+              <input
+                id="auth-email-input"
+                type="email"
+                autoComplete="email"
+                autoFocus
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="ex. prenom.nom@service.fr"
+                className="stitch-input"
+              />
+            </div>
+
+            {/* Champ Confirmer l'adresse e-mail (Inscription uniquement) */}
+            {mode === 'signup' && (
               <div>
                 <label
-                  htmlFor="auth-email-input"
-                  className="mb-1 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-200"
+                  htmlFor="auth-confirm-email-input"
+                  className="mb-1 flex items-center justify-between gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-200"
                 >
-                  <Mail className="w-4 h-4 text-cyan-electric" />
-                  Adresse email professionnelle *
+                  <span className="inline-flex items-center gap-1.5">
+                    <Mail className="w-4 h-4 text-cyan-electric" />
+                    Confirmer l&apos;adresse e-mail *
+                  </span>
+                  {confirmEmail.trim().length > 0 && (
+                    <span
+                      className={`text-[11px] normal-case font-bold ${
+                        emailsMatch ? 'text-emerald-300' : 'text-red-300'
+                      }`}
+                    >
+                      {emailsMatch ? '✓ Identiques' : '✗ Différentes ou invalides'}
+                    </span>
+                  )}
                 </label>
                 <input
-                  id="auth-email-input"
+                  id="auth-confirm-email-input"
                   type="email"
-                  required
-                  autoFocus
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ex. prenom.nom@service.fr"
+                  autoComplete="email"
+                  value={confirmEmail}
+                  onChange={(e) => setConfirmEmail(e.target.value)}
+                  placeholder="Ressaisissez votre adresse e-mail"
                   className="stitch-input"
                 />
               </div>
+            )}
 
-              {intent === 'signup' && (
-                <>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="auth-name-input"
-                        className="mb-1 flex items-center gap-1 text-xs font-bold text-slate-200"
-                      >
-                        <User className="w-3.5 h-3.5 text-cyan-electric" />
-                        Nom / Identifiant PDF
-                      </label>
-                      <input
-                        id="auth-name-input"
-                        type="text"
-                        value={displayName}
-                        onChange={(e) => setDisplayName(e.target.value)}
-                        placeholder="Ex. Référent Sûreté 64"
-                        className="stitch-input py-2 text-xs"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="auth-unit-input"
-                        className="mb-1 flex items-center gap-1 text-xs font-bold text-slate-200"
-                      >
-                        <Building2 className="w-3.5 h-3.5 text-cyan-electric" />
-                        Service / Unité
-                      </label>
-                      <input
-                        id="auth-unit-input"
-                        type="text"
-                        value={serviceUnit}
-                        onChange={(e) => setServiceUnit(e.target.value)}
-                        placeholder="Ex. CECOP / Gendarmerie / Police"
-                        className="stitch-input py-2 text-xs"
-                      />
-                    </div>
-                  </div>
+            {/* Champ Mot de passe */}
+            <div>
+              <label
+                htmlFor="auth-password-input"
+                className="mb-1 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-200"
+              >
+                <Lock className="w-4 h-4 text-cyan-electric" />
+                Mot de passe *
+              </label>
+              <div className="relative">
+                <input
+                  id="auth-password-input"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={
+                    mode === 'signup'
+                      ? 'Ex. Noctua2026! (majuscule, minuscule, chiffre, spécial)'
+                      : 'Votre mot de passe'
+                  }
+                  className="stitch-input pr-11"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-slate-600 bg-[#13213A] p-1.5 text-slate-200 hover:border-cyan-electric hover:text-white cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
 
-                  <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border-2 border-slate-500 bg-[#101C33] p-3 text-xs text-slate-100 hover:border-cyan-electric">
-                    <input
-                      type="checkbox"
-                      checked={charterOk}
-                      onChange={(e) => setCharterOk(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-cyan-400"
-                    />
-                    <span>
-                      J&apos;accepte la charte Noctua IE (sources ouvertes OSINT uniquement,
-                      personnes morales exclusivement conformément au RGPD).
+            {/* Champ Confirmer le mot de passe + Checklist sécurité (Inscription uniquement) */}
+            {mode === 'signup' && (
+              <>
+                <div>
+                  <label
+                    htmlFor="auth-confirm-password-input"
+                    className="mb-1 flex items-center justify-between gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-200"
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <Lock className="w-4 h-4 text-cyan-electric" />
+                      Confirmer le mot de passe *
                     </span>
+                    {confirmPassword.length > 0 && (
+                      <span
+                        className={`text-[11px] normal-case font-bold ${
+                          passwordsMatch ? 'text-emerald-300' : 'text-red-300'
+                        }`}
+                      >
+                        {passwordsMatch ? '✓ Identiques' : '✗ Différents'}
+                      </span>
+                    )}
                   </label>
+                  <div className="relative">
+                    <input
+                      id="auth-confirm-password-input"
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      placeholder="Ressaisissez votre mot de passe"
+                      className="stitch-input pr-11"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword((v) => !v)}
+                      aria-label={
+                        showConfirmPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+                      }
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-slate-600 bg-[#13213A] p-1.5 text-slate-200 hover:border-cyan-electric hover:text-white cursor-pointer"
+                    >
+                      {showConfirmPassword ? (
+                        <EyeOff className="w-4 h-4" />
+                      ) : (
+                        <Eye className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Indicateur en direct des règles de sécurité du mot de passe */}
+                <div className="rounded-xl border border-slate-600 bg-[#081224] p-3 text-xs space-y-1.5">
+                  <div className="font-extrabold text-cyan-200">
+                    Critères de sécurité obligatoires du mot de passe :
+                  </div>
+                  <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                    {[
+                      { ok: pwCheck.hasUpper, label: 'Au moins 1 majuscule (A-Z)' },
+                      { ok: pwCheck.hasLower, label: 'Des lettres minuscules (a-z)' },
+                      { ok: pwCheck.hasDigit, label: 'Des chiffres (0-9)' },
+                      { ok: pwCheck.hasSpecial, label: '1 caractère spécial (! @ # $ % *...)' }
+                    ].map((rule) => (
+                      <div
+                        key={rule.label}
+                        className={`flex items-center gap-1.5 font-semibold ${
+                          rule.ok ? 'text-emerald-300' : 'text-slate-300'
+                        }`}
+                      >
+                        {rule.ok ? (
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-emerald-400" />
+                        ) : (
+                          <Circle className="w-3.5 h-3.5 shrink-0 text-slate-500" />
+                        )}
+                        <span>{rule.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Informations profil optionnelles pour les rapports PDF */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="auth-name-input"
+                      className="mb-1 flex items-center gap-1 text-xs font-bold text-slate-200"
+                    >
+                      <User className="w-3.5 h-3.5 text-cyan-electric" />
+                      Nom / Identifiant PDF
+                    </label>
+                    <input
+                      id="auth-name-input"
+                      type="text"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      placeholder="Ex. Référent Sûreté 64"
+                      className="stitch-input py-2 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="auth-unit-input"
+                      className="mb-1 flex items-center gap-1 text-xs font-bold text-slate-200"
+                    >
+                      <Building2 className="w-3.5 h-3.5 text-cyan-electric" />
+                      Service / Unité
+                    </label>
+                    <input
+                      id="auth-unit-input"
+                      type="text"
+                      value={serviceUnit}
+                      onChange={(e) => setServiceUnit(e.target.value)}
+                      placeholder="Ex. CECOP / Gendarmerie / Police"
+                      className="stitch-input py-2 text-xs"
+                    />
+                  </div>
+                </div>
+
+                {/* Acceptation charte OSINT / RGPD */}
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border-2 border-slate-500 bg-[#101C33] p-3 text-xs text-slate-100 hover:border-cyan-electric">
+                  <input
+                    type="checkbox"
+                    checked={charterOk}
+                    onChange={(e) => setCharterOk(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-cyan-400"
+                  />
+                  <span>
+                    J&apos;accepte la charte Noctua IE (sources ouvertes OSINT uniquement, personnes
+                    morales exclusivement conformément au RGPD).
+                  </span>
+                </label>
+              </>
+            )}
+
+            {/* Bouton principal de validation */}
+            <button
+              type="submit"
+              disabled={submitting}
+              className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-extrabold transition-all cursor-pointer disabled:opacity-60 ${
+                mode === 'signup'
+                  ? 'border-emerald-400 bg-emerald-600/35 text-white hover:bg-emerald-600/55'
+                  : 'border-cyan-electric bg-cyan-500/20 text-white shadow-cyan-glow hover:bg-cyan-500/35'
+              }`}
+            >
+              {mode === 'signup' ? (
+                <>
+                  <ShieldCheck className="w-4 h-4 text-emerald-300" />
+                  {submitting ? 'Création du compte...' : 'Valider mon inscription et ouvrir ma session'}
+                </>
+              ) : (
+                <>
+                  <LogIn className="w-4 h-4 text-cyan-electric" />
+                  {submitting ? 'Vérification...' : 'Se connecter'}
                 </>
               )}
+              <ArrowRight className="w-4 h-4" />
+            </button>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-extrabold transition-all cursor-pointer ${
-                  intent === 'signup'
-                    ? 'border-emerald-400 bg-emerald-600/35 text-white hover:bg-emerald-600/55'
-                    : 'border-cyan-electric bg-cyan-500/20 text-white shadow-cyan-glow hover:bg-cyan-500/35'
-                }`}
-              >
-                {intent === 'signup' ? (
-                  <>
-                    <UserPlus className="w-4 h-4 text-emerald-300" />
-                    {loading
-                      ? 'Envoi du code en cours...'
-                      : "S'inscrire et recevoir mon code (6 chiffres)"}
-                  </>
-                ) : (
-                  <>
-                    <LogIn className="w-4 h-4 text-cyan-electric" />
-                    {loading
-                      ? 'Envoi du code en cours...'
-                      : 'Se connecter et recevoir mon code (6 chiffres)'}
-                  </>
-                )}
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
-          ) : (
-            <form onSubmit={handleVerifyCode} className="space-y-4">
-              <div>
-                <label
-                  htmlFor="auth-code-input"
-                  className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-200"
-                >
-                  <KeyRound className="w-4 h-4 text-cyan-electric" />
-                  Code unique reçu par email sur {email}
-                </label>
-                <input
-                  id="auth-code-input"
-                  type="text"
-                  inputMode="numeric"
-                  pattern="[0-9]{6,8}"
-                  maxLength={8}
-                  required
-                  autoFocus
-                  value={code}
-                  onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 8))}
-                  placeholder="000000"
-                  className="stitch-input text-center font-mono text-2xl tracking-[0.35em]"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading || code.length < 6}
-                className="stitch-btn-primary w-full py-3 text-sm disabled:opacity-50"
-              >
-                <ShieldCheck className="w-4 h-4 text-cyan-electric" />
-                {loading
-                  ? 'Vérification...'
-                  : intent === 'signup'
-                  ? "Finaliser mon inscription et ouvrir ma session"
-                  : 'Valider le code et me connecter'}
-              </button>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            {/* Lien explicite de bascule en pied de formulaire */}
+            <div className="border-t border-slate-700 pt-3 text-center">
+              {mode === 'login' ? (
                 <button
                   type="button"
-                  onClick={() => {
-                    setStep('form');
-                    setCode('');
-                    setErrorMsg(null);
-                    setInfoMsg(null);
-                    setLocalPreviewCode(null);
-                  }}
-                  className="stitch-btn py-1.5 text-xs"
+                  onClick={() => switchMode('signup')}
+                  className="text-xs font-bold text-cyan-200 underline hover:text-cyan-electric cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  Modifier l&apos;adresse email
+                  Pas encore de compte sur ce poste ? Passer à l&apos;Inscription
                 </button>
-
+              ) : (
                 <button
                   type="button"
-                  disabled={loading}
-                  onClick={(e) => handleRequestCode(e)}
-                  className="stitch-btn py-1.5 text-xs"
+                  onClick={() => switchMode('login')}
+                  className="text-xs font-bold text-cyan-200 underline hover:text-cyan-electric cursor-pointer"
                 >
-                  Renvoyer un code
+                  Vous avez déjà un compte ? Passer à la Connexion
                 </button>
-              </div>
-            </form>
-          )}
+              )}
+            </div>
+          </form>
         </div>
       </div>
     </div>
