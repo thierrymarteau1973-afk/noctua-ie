@@ -19,7 +19,7 @@ export const InstallShortcutModal: React.FC<InstallShortcutModalProps> = ({
       ? `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}`
       : 'https://thierrymarteau1973-afk.github.io/noctua-ie/';
 
-  const icoUrl = `${appUrl.replace(/\/$/, '')}/icons/noctua-ie.ico`;
+  const icoUrl = `${appUrl.replace(/\/$/, '')}/icons/noctua-ie.ico?v=2`;
 
   const handleNative = async () => {
     await onNativeInstall();
@@ -34,7 +34,7 @@ export const InstallShortcutModal: React.FC<InstallShortcutModalProps> = ({
     const psOneLiner = [
       `$dir = Join-Path $env:LOCALAPPDATA 'NoctuaIE'`,
       `New-Item -ItemType Directory -Force -Path $dir | Out-Null`,
-      `$ico = Join-Path $dir 'noctua-ie.ico'`,
+      `$ico = Join-Path $dir 'noctua-ie-v2.ico'`,
       `Invoke-WebRequest -Uri '${icoUrl}' -OutFile $ico`,
       `$desktop = [Environment]::GetFolderPath('Desktop')`,
       `$ws = New-Object -ComObject WScript.Shell`,
@@ -45,6 +45,7 @@ export const InstallShortcutModal: React.FC<InstallShortcutModalProps> = ({
       `$lnk.IconLocation = "$ico,0"`,
       `$lnk.Description = 'Noctua IE - Veille Economique Predictive & OSINT'`,
       `$lnk.Save()`,
+      `Start-Process -FilePath 'ie4uinit.exe' -ArgumentList '-show' -WindowStyle Hidden -ErrorAction SilentlyContinue`,
       `Write-Host 'Raccourci Noctua IE cree sur le Bureau Windows !' -ForegroundColor Cyan`
     ].join('; ');
 
@@ -86,9 +87,9 @@ export const InstallShortcutModal: React.FC<InstallShortcutModalProps> = ({
         <div className="flex items-center justify-between border-b-2 border-slate-700 bg-[#071020] px-5 py-4">
           <div className="flex items-center gap-3">
             <img
-              src="./icons/icon-192.png"
+              src="./icons/icon-192.png?v=2"
               alt="Icône Noctua IE"
-              className="h-12 w-12 rounded-xl border-2 border-cyan-electric shadow-cyan-glow"
+              className="h-14 w-14 rounded-xl border-2 border-cyan-electric shadow-cyan-glow"
             />
             <div>
               <h2 className="text-base font-extrabold text-white">
