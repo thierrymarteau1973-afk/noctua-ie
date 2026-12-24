@@ -12,7 +12,8 @@ export type AuthProviderMode = 'supabase' | 'emailjs' | 'local_fallback';
 
 export interface AuthProviderConfig {
   provider: AuthProviderMode;
-  adminEmails: string[]; // Adresses administrateur dispensées du code OTP
+  adminEmails?: string[]; // Optionnel : adresses administrateur dispensées du code OTP
+  adminEmailHashes?: string[]; // Empreintes SHA-256 des adresses administrateur (ne pas exposer en clair)
   allowedDomains: string[]; // Optionnel : ex. ["interieur.gouv.fr", "gendarmerie.interieur.gouv.fr"]
   supabaseUrl: string;
   supabaseAnonKey: string;
@@ -41,13 +42,14 @@ export interface RegisteredUserProfile {
 
 export type AuthIntent = 'login' | 'signup';
 
-export const DEFAULT_ADMIN_EMAIL = 'thierry.marteau.1973@gmail.com';
+export const DEFAULT_ADMIN_EMAIL_HASH =
+  '8c9d053b76e6acd27829cb5165cf7fba6f7211fded35a4e0be641f768c7a5a39';
 export const DEFAULT_SUPABASE_URL = 'https://wfgjvjmvpkuiwheyxdnl.supabase.co';
 export const DEFAULT_SUPABASE_KEY = 'sb_publishable_fBJ2pqLtGmOZ5MMg8V1vUg_wUIRvZ0H';
 
 export const DEFAULT_AUTH_CONFIG: AuthProviderConfig = {
   provider: 'supabase',
-  adminEmails: [DEFAULT_ADMIN_EMAIL],
+  adminEmailHashes: [DEFAULT_ADMIN_EMAIL_HASH],
   allowedDomains: [],
   supabaseUrl: DEFAULT_SUPABASE_URL,
   supabaseAnonKey: DEFAULT_SUPABASE_KEY,
@@ -70,22 +72,28 @@ function buildSupabaseHeaders(apiKey: string): Record<string, string> {
   return headers;
 }
 
-export function isAdminEmail(email: string, cfg?: AuthProviderConfig): boolean {
+export async function isAdminEmail(email: string, cfg?: AuthProviderConfig): Promise<boolean> {
   const clean = normalizeEmail(email);
-  const admins = (cfg?.adminEmails?.length ? cfg.adminEmails : [DEFAULT_ADMIN_EMAIL]).map(
-    normalizeEmail
-  );
-  return admins.includes(clean);
+  if (!clean) return false;
+  if (cfg?.adminEmails?.length) {
+    if (cfg.adminEmails.map(normalizeEmail).includes(clean)) return true;
+  }
+  const hash = await sha256Hex(clean);
+  const hashes = (
+    cfg?.adminEmailHashes?.length ? cfg.adminEmailHashes : [DEFAULT_ADMIN_EMAIL_HASH]
+  ).map((h) => h.trim().toLowerCase());
+  return hashes.includes(hash);
 }
 
-export function createDirectAdminSession(email: string = DEFAULT_ADMIN_EMAIL): UserSession {
+export function createDirectAdminSession(email: string): UserSession {
   const clean = normalizeEmail(email);
   const userKey = deriveUserKey(clean);
+  const existing = findRegisteredUser(clean);
   const session: UserSession = {
     email: clean,
     userKey,
-    displayName: 'Thierry Marteau',
-    serviceUnit: 'Administrateur Noctua IE',
+    displayName: existing?.displayName || 'Administrateur Noctua IE',
+    serviceUnit: existing?.serviceUnit || 'Administration Noctua IE',
     isAdmin: true,
     authenticatedAt: new Date().toISOString(),
     providerUsed: 'admin_direct'
@@ -93,9 +101,9 @@ export function createDirectAdminSession(email: string = DEFAULT_ADMIN_EMAIL): U
   upsertRegisteredUser({
     email: clean,
     userKey,
-    displayName: 'Thierry Marteau',
-    serviceUnit: 'Administrateur Noctua IE',
-    registeredAt: new Date().toISOString()
+    displayName: session.displayName || 'Administrateur Noctua IE',
+    serviceUnit: session.serviceUnit || 'Administration Noctua IE',
+    registeredAt: existing?.registeredAt || new Date().toISOString()
   });
   saveActiveSession(session);
   return session;

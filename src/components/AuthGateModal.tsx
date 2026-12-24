@@ -10,14 +10,12 @@ import {
   UserPlus,
   LogIn,
   Building2,
-  User,
-  Crown
+  User
 } from 'lucide-react';
 import {
   AuthIntent,
   AuthProviderConfig,
   createDirectAdminSession,
-  DEFAULT_ADMIN_EMAIL,
   isAdminEmail,
   loadRegisteredUsers,
   requestEmailOtpCode,
@@ -61,8 +59,8 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
   const handleRequestCode = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Dispense totale d'authentification OTP pour l'adresse administrateur
-    if (isAdminEmail(email, authConfig)) {
+    // Dispense discrète de code OTP pour l'adresse administrateur (vérifiée par empreinte SHA-256)
+    if (await isAdminEmail(email, authConfig)) {
       const adminSession = createDirectAdminSession(email);
       onAuthenticated(adminSession);
       return;
@@ -323,18 +321,6 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({ authConfig, onAuth
                 )}
                 <ArrowRight className="w-4 h-4" />
               </button>
-
-              {/* Accès direct 1 clic Administrateur (dispensé de code OTP) */}
-              <div className="border-t border-slate-700 pt-3">
-                <button
-                  type="button"
-                  onClick={() => onAuthenticated(createDirectAdminSession(DEFAULT_ADMIN_EMAIL))}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-amber-400/90 bg-amber-950/45 px-4 py-2.5 text-xs font-extrabold text-amber-100 hover:bg-amber-900/60 hover:border-amber-300 transition-all cursor-pointer"
-                >
-                  <Crown className="w-4 h-4 text-amber-300" />
-                  Accès direct Administrateur ({DEFAULT_ADMIN_EMAIL} — sans code)
-                </button>
-              </div>
             </form>
           ) : (
             <form onSubmit={handleVerifyCode} className="space-y-4">
