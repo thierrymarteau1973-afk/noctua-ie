@@ -1,5 +1,400 @@
 [
   {
+    "id": "INC-RSS-1798177619901-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-24",
+    "detectedAt": "2026-12-24T17:30:44.000Z",
+    "title": "Messagerie du ministère de l’Intérieur piratée : moins d’une vingtaine de comptes ont été touchés, une ingérence étrangère soupçonnée",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Messagerie du ministère de l’Intérieur piratée : moins d’une vingtaine de comptes ont été touchés, une ingérence étrangère soupçonnée »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/24/messagerie-du-ministere-de-linterieur-attaquee-moins-de-20-comptes-touches-soupcon-dune-ingerence-etrangere-un-an-apres-le-piratage-de-2025-13719104.php",
+      "publishedAt": "2026-12-24T17:30:44.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798177626489-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-24",
+    "detectedAt": "2026-12-24T20:10:33.000Z",
+    "title": "Clap de fin pour le BHV : les portes ferment dès dimanche soir après l’échec des reprises, la liquidation judiciaire scelle le sort de l’enseigne",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Clap de fin pour le BHV : les portes ferment dès dimanche soir après l’échec des reprises, la liquidation judiciaire scelle le sort de l’enseigne »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Paris (75) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Paris",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 48.8589,
+      "lng": 2.347,
+      "departmentCode": "75",
+      "departmentName": "Paris (75 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/24/clap-de-fin-pour-le-bhv-les-portes-ferment-des-dimanche-soir-apres-lechec-des-reprises-la-liquidation-judiciaire-scelle-le-sort-de-lenseigne-13719157.php",
+      "publishedAt": "2026-12-24T20:10:33.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798177626678-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-24",
+    "detectedAt": "2026-12-24T18:34:26.000Z",
+    "title": "Emmanuel Macron hausse le ton : pourquoi le Président a demandé à son homologue iranien de cesser les \"actions hostiles\" contre la France",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Emmanuel Macron hausse le ton : pourquoi le Président a demandé à son homologue iranien de cesser les \"actions hostiles\" contre la France »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Paris (75) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Paris",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 48.8589,
+      "lng": 2.347,
+      "departmentCode": "75",
+      "departmentName": "Paris (75 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/24/emmanuel-macron-hausse-le-ton-pourquoi-le-president-a-demande-a-son-homologue-iranien-de-cesser-les-actions-hostiles-contre-la-france-13719036.php",
+      "publishedAt": "2026-12-24T18:34:26.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798177626678-4",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-24",
+    "detectedAt": "2026-12-24T15:37:20.000Z",
+    "title": "\"Je n&#039;ai de l&#039;argent liquide que dans ma tirelire... et encore\" : face au risque de cyberattaques et de paralysie des moyens de paiement électroniques, ces Audois vont-ils renouer avec les espèces ?",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« \"Je n&#039;ai de l&#039;argent liquide que dans ma tirelire... et encore\" : face au risque de cyberattaques et de paralysie des moyens de paiement électroniques, ces Audois vont-ils renouer avec les espèces ? »",
+    "targetCompany": "Fait OSINT (L'Indépendant) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "L'Indépendant",
+      "url": "https://www.lindependant.fr/2026/12/24/je-nai-de-largent-liquide-que-dans-ma-tirelire-et-encore-face-au-risque-de-cyberattaques-et-de-paralysie-des-moyens-de-paiement-electroniques-ces-13718934.php",
+      "publishedAt": "2026-12-24T15:37:20.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798177626678-5",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-24",
+    "detectedAt": "2026-12-24T12:40:10.000Z",
+    "title": "Guerre en Ukraine : Moscou accuse Kyiv d&#039;avoir violé la trêve de Noël avec des attaques de drones et d&#039;artillerie",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Guerre en Ukraine : Moscou accuse Kyiv d&#039;avoir violé la trêve de Noël avec des attaques de drones et d&#039;artillerie »",
+    "targetCompany": "Fait OSINT (L'Indépendant) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "uav_drone"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "L'Indépendant",
+      "url": "https://www.lindependant.fr/2026/12/24/guerre-en-ukraine-moscou-accuse-kyiv-davoir-viole-la-treve-de-noel-avec-des-attaques-de-drones-et-dartillerie-13718700.php",
+      "publishedAt": "2026-12-24T12:40:10.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798177626678-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-24",
+    "detectedAt": "2026-12-24T14:30:03.000Z",
+    "title": "Guerre au Moyen-Orient : Emmanuel Macron demande à l&#039;Iran de cesser ses \"actions hostiles\" contre la France après les cyberattaques ayant visé des frigos de supermarché",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Guerre au Moyen-Orient : Emmanuel Macron demande à l&#039;Iran de cesser ses \"actions hostiles\" contre la France après les cyberattaques ayant visé des frigos de supermarché »",
+    "targetCompany": "Fait OSINT (L'Indépendant) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "L'Indépendant",
+      "url": "https://www.lindependant.fr/2026/12/24/guerre-au-moyen-orient-emmanuel-macron-demande-a-liran-de-cesser-ses-actions-hostiles-contre-la-france-apres-les-cyberattaques-ayant-vise-des-frigos-13718941.php",
+      "publishedAt": "2026-12-24T14:30:03.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798177626862-7",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-24",
+    "detectedAt": "2026-12-24T19:45:00.000Z",
+    "title": "Paris. Le BHV fermera définitivement ses portes dimanche 27 décembre",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Paris. Le BHV fermera définitivement ses portes dimanche 27 décembre »",
+    "targetCompany": "Fait OSINT (L'Est Républicain) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Paris (75) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Paris",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 48.8589,
+      "lng": 2.347,
+      "departmentCode": "75",
+      "departmentName": "Paris (75 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "L'Est Républicain",
+      "url": "https://www.estrepublicain.fr/economie/2026/12/24/le-bhv-fermera-definitivement-ses-portes-dimanche-27-decembre",
+      "publishedAt": "2026-12-24T19:45:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Le Républicain Lorrain",
+      "Vosges Matin",
+      "Le Progrès"
+    ]
+  },
+  {
     "id": "INC-RSS-1798091087311-1",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-24",
