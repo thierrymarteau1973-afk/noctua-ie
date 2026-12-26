@@ -1,5 +1,117 @@
 [
   {
+    "id": "INC-RSS-1798263251940-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-25",
+    "detectedAt": "2026-12-25T20:13:42.000Z",
+    "title": "La France condamne \"la violation de l’espace aérien finlandais\" et \"les actions irresponsables de la Russie\"",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« La France condamne \"la violation de l’espace aérien finlandais\" et \"les actions irresponsables de la Russie\" »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/25/la-france-condamne-la-violation-de-lespace-aerien-finlandais-et-les-actions-irresponsables-de-la-russie-13720001.php",
+      "publishedAt": "2026-12-25T20:13:42.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798263251940-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-26",
+    "detectedAt": "2026-12-26T05:04:02.000Z",
+    "title": "Guerre en Ukraine : Les frappes ukrainiennes sur ses raffineries menacent la Russie d&#039;une pénurie de carburant en 2027",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Guerre en Ukraine : Les frappes ukrainiennes sur ses raffineries menacent la Russie d&#039;une pénurie de carburant en 2027 »",
+    "targetCompany": "Fait OSINT (L'Indépendant) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "L'Indépendant",
+      "url": "https://www.lindependant.fr/2026/12/26/guerre-en-ukraine-les-frappes-ukrainiennes-sur-ses-raffineries-menacent-la-russie-dune-penurie-de-carburant-en-2027-13719931.php",
+      "publishedAt": "2026-12-26T05:04:02.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798177619901-1",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-24",
