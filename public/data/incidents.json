@@ -1,5 +1,455 @@
 [
   {
+    "id": "INC-RSS-1798349900456-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-27",
+    "detectedAt": "2026-12-27T04:32:23.000Z",
+    "title": "Guerre en Ukraine : drone en Pologne, 3 000 immeubles privés de chauffage à Kiev, appel à la « désescalade »… Le point sur la nuit",
+    "summary": "Un drone « très probablement russe » s’est écrasé dans le sud-est de la Pologne. Le président ukrainien Volodymyr Zelensky appelle à la « désescalade » après des frappes russes suite à la fin de la trêve de Noël. 3 000 immeubles résidentiels sont privés de chauffage à Kiev. On vous résume les dernières informations de ",
+    "excerptProof": "« Guerre en Ukraine : drone en Pologne, 3 000 immeubles privés de chauffage à Kiev, appel à la « désescalade »… Le point sur la nuit »",
+    "targetCompany": "Fait OSINT (Ouest-France) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "uav_drone"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Ouest-France",
+      "url": "https://www.ouest-france.fr/europe/ukraine/guerre-en-ukraine-un-drone-en-pologne-3-000-immeubles-prives-de-chauffage-a-kiev-appel-a-la-desescalade-le-point-sur-la-nuit-3cfefd9e-01a6-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+      "publishedAt": "2026-12-27T04:32:23.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798349900457-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-26",
+    "detectedAt": "2026-12-26T22:56:38.000Z",
+    "title": "Un grand cabinet d’avocats parisien spécialisé dans le droit des affaires victime d’une cyberattaque",
+    "summary": "Le cabinet d’avocats Darrois Villey Maillot Brochier, spécialisé dans le droit des affaires et qui comptent parmi ses clients Nicolas Sarkozy et de grandes entreprises cotées, a confirmé samedi 26 décembre avoir été victime d’une cyberattaque. Les cybercriminels menacent de publier 991 Go de données d’ici au 29 décembr",
+    "excerptProof": "« Un grand cabinet d’avocats parisien spécialisé dans le droit des affaires victime d’une cyberattaque »",
+    "targetCompany": "Fait OSINT (Ouest-France) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Ouest-France",
+      "url": "https://www.ouest-france.fr/societe/cyberattaque/un-grand-cabinet-davocats-parisien-specialise-dans-le-droit-des-affaires-victime-dune-cyberattaque-909c3a3a-017d-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+      "publishedAt": "2026-12-26T22:56:38.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798349900457-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-26",
+    "detectedAt": "2026-12-26T18:00:00.000Z",
+    "title": "Réchauffement climatique. « Parce que les traditions aussi doivent s’adapter » : le feu de la Saint-Jean du FC Giro-Lepuix tirera sa révérence en 2027",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Réchauffement climatique. « Parce que les traditions aussi doivent s’adapter » : le feu de la Saint-Jean du FC Giro-Lepuix tirera sa révérence en 2027 »",
+    "targetCompany": "Fait OSINT (L'Est Républicain) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "L'Est Républicain",
+      "url": "https://www.estrepublicain.fr/culture-loisirs/2026/12/26/parce-que-les-traditions-aussi-doivent-s-adapter-le-feu-de-la-saint-jean-du-fc-giro-lepuix-tirera-sa-reverence-en-2027-en-raison-du-rechauffement-climatique",
+      "publishedAt": "2026-12-26T18:00:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798349900457-4",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-26",
+    "detectedAt": "2026-12-26T21:43:00.000Z",
+    "title": "Pologne. Un drone « très probablement russe » s'écrase dans un champ, proche de la frontière ukrainienne",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Pologne. Un drone « très probablement russe » s'écrase dans un champ, proche de la frontière ukrainienne »",
+    "targetCompany": "Fait OSINT (L'Alsace) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "uav_drone"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "L'Alsace",
+      "url": "https://www.lalsace.fr/defense-guerre-conflit/2026/12/26/un-drone-tres-probablement-russe-s-ecrase-dans-un-champ-proche-de-la-frontiere-ukrainienne",
+      "publishedAt": "2026-12-26T21:43:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Le Dauphiné Libéré",
+      "Le Bien Public",
+      "Le Journal de Saône-et-Loire"
+    ]
+  },
+  {
+    "id": "INC-RSS-1798349901191-5",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-27",
+    "detectedAt": "2026-12-27T05:00:00.000Z",
+    "title": "Parachutisme. Après avoir survolé la Statue de la Liberté, ces champions du monde visent une éclipse à Louxor",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Parachutisme. Après avoir survolé la Statue de la Liberté, ces champions du monde visent une éclipse à Louxor »",
+    "targetCompany": "Fait OSINT (Le Progrès) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Lyon (69) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Lyon",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 45.758,
+      "lng": 4.8351,
+      "departmentCode": "69",
+      "departmentName": "Lyon (69 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Progrès",
+      "url": "https://www.leprogres.fr/jeux-olympiques/2026/12/27/apres-avoir-survole-la-statue-de-la-liberte-ces-champions-du-monde-visent-une-eclipse-a-louxor",
+      "publishedAt": "2026-12-27T05:00:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798349901429-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-23",
+    "detectedAt": "2026-12-23T11:13:00.000Z",
+    "title": "Fibre à Mayotte : le recours d’Orange rejeté par la cour d&#039;appel de Paris",
+    "summary": "La cour d’appel de Paris a rejeté la demande de sursis à exécution d’Orange contre les mesures conservatoires prononcées par l’Autorité de la concurrence concernant le déploiement de la fibre optique à Mayotte.",
+    "excerptProof": "« Fibre à Mayotte : le recours d’Orange rejeté par la cour d&#039;appel de Paris »",
+    "targetCompany": "Fait OSINT (Le Journal de Mayotte) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Paris (75) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Paris",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 48.8589,
+      "lng": 2.347,
+      "departmentCode": "75",
+      "departmentName": "Paris (75 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Journal de Mayotte",
+      "url": "https://lejournaldemayotte.yt/articles/fibre-a-mayotte-le-recours-dorange-rejete-par-la-cour-dappel-de-paris",
+      "publishedAt": "2026-12-23T11:13:00.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798349901429-7",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-22",
+    "detectedAt": "2026-12-22T10:13:00.000Z",
+    "title": "Petite-Terre : un appel à projets pour le Contrat de Ville 2027 est lancé",
+    "summary": "La Communauté de Communes de Petite-Terre ouvre la sélection de projets pour le Contrat de Ville 2027. Les candidatures doivent être déposées avant le 22 février 2027 à midi.",
+    "excerptProof": "« Petite-Terre : un appel à projets pour le Contrat de Ville 2027 est lancé »",
+    "targetCompany": "Fait OSINT (Le Journal de Mayotte) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Journal de Mayotte",
+      "url": "https://lejournaldemayotte.yt/articles/petite-terre-un-appel-a-projets-pour-le-contrat-de-ville-2027-est-lance",
+      "publishedAt": "2026-12-22T10:13:00.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798349901429-8",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-26",
+    "detectedAt": "2026-12-26T09:17:40.000Z",
+    "title": "Fuite de données personnelles : les bons réflexes à adopter après une cyberattaque",
+    "summary": "Alors que les cyberattaques se multiplient ces dernières semaines, la CNIL et le gouvernement publient une fiche pratique destinée aux personnes dont les informations ont pu être compromises.",
+    "excerptProof": "« Fuite de données personnelles : les bons réflexes à adopter après une cyberattaque »",
+    "targetCompany": "Fait OSINT (ICI (France Bleu — Réseau local)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "ICI (France Bleu — Réseau local)",
+      "url": "https://www.ici.fr/infos/societe/fuite-de-donnees-personnelles-les-bons-reflexes-a-adopter-apres-une-cyberattaque-1143291?at_medium=lien_RSS&at_locale=56",
+      "publishedAt": "2026-12-26T09:17:40.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798263251940-1",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-25",

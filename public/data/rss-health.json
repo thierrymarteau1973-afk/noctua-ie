@@ -7,10 +7,10 @@
     "url": "https://www.sudouest.fr/essentiel/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.853Z",
+    "lastCollectedAt": "2026-12-27T05:38:19.458Z",
     "articles24h": 0,
-    "latencyMs": 8002,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 7076,
+    "errorMessage": "Collecte indisponible (fetch failed)"
   },
   {
     "id": "rss-larepubliquedespyrenees",
@@ -20,10 +20,10 @@
     "url": "https://www.larepubliquedespyrenees.fr/essentiel/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.895Z",
+    "lastCollectedAt": "2026-12-27T05:38:19.453Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 7032,
+    "errorMessage": "Collecte indisponible (fetch failed)"
   },
   {
     "id": "rss-charentelibre",
@@ -33,10 +33,10 @@
     "url": "https://www.charentelibre.fr/essentiel/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.896Z",
+    "lastCollectedAt": "2026-12-27T05:38:19.493Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 7070,
+    "errorMessage": "Collecte indisponible (fetch failed)"
   },
   {
     "id": "rss-lamontagne",
@@ -46,9 +46,9 @@
     "url": "https://www.lamontagne.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:05.347Z",
+    "lastCollectedAt": "2026-12-27T05:38:13.091Z",
     "articles24h": 0,
-    "latencyMs": 1449,
+    "latencyMs": 667,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -59,9 +59,9 @@
     "url": "https://www.lepopulaire.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:05.502Z",
+    "lastCollectedAt": "2026-12-27T05:38:13.607Z",
     "articles24h": 0,
-    "latencyMs": 1603,
+    "latencyMs": 1183,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -72,9 +72,9 @@
     "url": "https://www.ladepeche.fr/rss.xml",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-25T21:24:47.000Z",
+    "lastCollectedAt": "2026-12-27T05:25:54.000Z",
     "articles24h": 25,
-    "latencyMs": 1866
+    "latencyMs": 1040
   },
   {
     "id": "rss-midilibre",
@@ -84,9 +84,9 @@
     "url": "https://www.midilibre.fr/rss.xml",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-26T05:01:05.000Z",
+    "lastCollectedAt": "2026-12-27T05:01:02.000Z",
     "articles24h": 25,
-    "latencyMs": 2194
+    "latencyMs": 1093
   },
   {
     "id": "rss-lindependant",
@@ -96,9 +96,9 @@
     "url": "https://www.lindependant.fr/rss.xml",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-26T05:02:02.000Z",
+    "lastCollectedAt": "2026-12-26T16:52:00.000Z",
     "articles24h": 25,
-    "latencyMs": 2486
+    "latencyMs": 1592
   },
   {
     "id": "rss-ouestfrance",
@@ -108,9 +108,9 @@
     "url": "https://www.ouest-france.fr/rss/une",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-26T05:30:10.000Z",
+    "lastCollectedAt": "2026-12-27T05:00:07.000Z",
     "articles24h": 10,
-    "latencyMs": 2075
+    "latencyMs": 840
   },
   {
     "id": "rss-letelegramme",
@@ -120,9 +120,9 @@
     "url": "https://www.letelegramme.fr/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:05.959Z",
+    "lastCollectedAt": "2026-12-27T05:38:13.162Z",
     "articles24h": 0,
-    "latencyMs": 2057,
+    "latencyMs": 734,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -133,9 +133,9 @@
     "url": "https://www.ouest-france.fr/pays-de-la-loire/nantes-44000/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:05.911Z",
+    "lastCollectedAt": "2026-12-27T05:38:13.180Z",
     "articles24h": 0,
-    "latencyMs": 2008,
+    "latencyMs": 752,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -146,9 +146,9 @@
     "url": "https://www.ouest-france.fr/pays-de-la-loire/angers-49000/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:05.880Z",
+    "lastCollectedAt": "2026-12-27T05:38:13.198Z",
     "articles24h": 0,
-    "latencyMs": 1976,
+    "latencyMs": 769,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -159,9 +159,9 @@
     "url": "https://www.paris-normandie.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:06.259Z",
+    "lastCollectedAt": "2026-12-27T05:38:13.415Z",
     "articles24h": 0,
-    "latencyMs": 2355,
+    "latencyMs": 985,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -172,10 +172,10 @@
     "url": "https://www.lamanchelibre.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.905Z",
+    "lastCollectedAt": "2026-12-27T05:38:19.252Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 6822,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-lavoixdunord",
@@ -185,9 +185,9 @@
     "url": "https://www.lavoixdunord.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:06.451Z",
+    "lastCollectedAt": "2026-12-27T05:38:13.566Z",
     "articles24h": 0,
-    "latencyMs": 2545,
+    "latencyMs": 1135,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -198,9 +198,9 @@
     "url": "https://www.courrier-picard.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:06.403Z",
+    "lastCollectedAt": "2026-12-27T05:38:13.533Z",
     "articles24h": 0,
-    "latencyMs": 2497,
+    "latencyMs": 1101,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -211,9 +211,9 @@
     "url": "https://www.lunion.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:06.847Z",
+    "lastCollectedAt": "2026-12-27T05:38:13.805Z",
     "articles24h": 0,
-    "latencyMs": 2940,
+    "latencyMs": 1373,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -224,9 +224,9 @@
     "url": "https://www.estrepublicain.fr/rss",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-26T05:30:00.000Z",
+    "lastCollectedAt": "2026-12-27T05:00:00.000Z",
     "articles24h": 20,
-    "latencyMs": 5064
+    "latencyMs": 2769
   },
   {
     "id": "rss-republicainlorrain",
@@ -236,9 +236,9 @@
     "url": "https://www.republicain-lorrain.fr/rss",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-26T05:30:00.000Z",
+    "lastCollectedAt": "2026-12-27T05:00:00.000Z",
     "articles24h": 20,
-    "latencyMs": 4724
+    "latencyMs": 2890
   },
   {
     "id": "rss-dna",
@@ -247,11 +247,10 @@
     "tierLabel": "Niveau 1 — Presse départementale, régionale & Outre-mer",
     "url": "https://www.dna.fr/rss",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:09.602Z",
-    "articles24h": 0,
-    "latencyMs": 5693,
-    "errorMessage": "Collecte indisponible (fetch failed)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T05:30:00.000Z",
+    "articles24h": 20,
+    "latencyMs": 3664
   },
   {
     "id": "rss-lalsace",
@@ -261,9 +260,9 @@
     "url": "https://www.lalsace.fr/rss",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-25T11:06:00.000Z",
+    "lastCollectedAt": "2026-12-27T05:30:00.000Z",
     "articles24h": 20,
-    "latencyMs": 6747
+    "latencyMs": 3597
   },
   {
     "id": "rss-vosgesmatin",
@@ -273,9 +272,9 @@
     "url": "https://www.vosgesmatin.fr/rss",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-26T05:30:00.000Z",
+    "lastCollectedAt": "2026-12-27T05:00:00.000Z",
     "articles24h": 20,
-    "latencyMs": 7384
+    "latencyMs": 3504
   },
   {
     "id": "rss-leprogres",
@@ -285,9 +284,9 @@
     "url": "https://www.leprogres.fr/rss",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-25T16:02:00.000Z",
+    "lastCollectedAt": "2026-12-27T05:00:00.000Z",
     "articles24h": 20,
-    "latencyMs": 7707
+    "latencyMs": 3698
   },
   {
     "id": "rss-ledauphine",
@@ -296,11 +295,10 @@
     "tierLabel": "Niveau 1 — Presse départementale, régionale & Outre-mer",
     "url": "https://www.ledauphine.com/rss",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.911Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T05:30:00.000Z",
+    "articles24h": 20,
+    "latencyMs": 4020
   },
   {
     "id": "rss-bienpublic",
@@ -309,11 +307,10 @@
     "tierLabel": "Niveau 1 — Presse départementale, régionale & Outre-mer",
     "url": "https://www.bienpublic.com/rss",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.911Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T05:30:00.000Z",
+    "articles24h": 20,
+    "latencyMs": 4026
   },
   {
     "id": "rss-jsl",
@@ -322,11 +319,10 @@
     "tierLabel": "Niveau 1 — Presse départementale, régionale & Outre-mer",
     "url": "https://www.lejsl.com/rss",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.912Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T17:45:00.000Z",
+    "articles24h": 20,
+    "latencyMs": 4392
   },
   {
     "id": "rss-laprovence",
@@ -336,10 +332,10 @@
     "url": "https://www.laprovence.com/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.912Z",
+    "lastCollectedAt": "2026-12-27T05:38:16.190Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 3753,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-nicematin",
@@ -348,11 +344,10 @@
     "tierLabel": "Niveau 1 — Presse départementale, régionale & Outre-mer",
     "url": "https://www.nicematin.com/rss",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.914Z",
-    "articles24h": 0,
-    "latencyMs": 8001,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T22:09:42.000Z",
+    "articles24h": 25,
+    "latencyMs": 3786
   },
   {
     "id": "rss-varmatin",
@@ -361,11 +356,10 @@
     "tierLabel": "Niveau 1 — Presse départementale, régionale & Outre-mer",
     "url": "https://www.varmatin.com/rss",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.914Z",
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T05:38:18.795Z",
     "articles24h": 0,
-    "latencyMs": 8001,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 6347
   },
   {
     "id": "rss-corsematin",
@@ -375,10 +369,10 @@
     "url": "https://www.corsematin.com/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.914Z",
+    "lastCollectedAt": "2026-12-27T05:38:16.667Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 4228,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-leparisien",
@@ -387,11 +381,10 @@
     "tierLabel": "Niveau 1 — Presse départementale, régionale & Outre-mer",
     "url": "https://feeds.leparisien.fr/leparisien/rss/economie",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.915Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T05:38:16.911Z",
+    "articles24h": 25,
+    "latencyMs": 4470
   },
   {
     "id": "rss-lanouvellerepublique",
@@ -401,10 +394,10 @@
     "url": "https://www.lanouvellerepublique.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.915Z",
+    "lastCollectedAt": "2026-12-27T05:38:16.457Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 4017,
+    "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
     "id": "rss-larep",
@@ -414,10 +407,10 @@
     "url": "https://www.larep.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.915Z",
+    "lastCollectedAt": "2026-12-27T05:38:17.275Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 4835,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-lechorepublicain",
@@ -427,10 +420,10 @@
     "url": "https://www.lechorepublicain.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.916Z",
+    "lastCollectedAt": "2026-12-27T05:38:17.432Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 4991,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-outremer1ere",
@@ -439,11 +432,10 @@
     "tierLabel": "Niveau 1 — Presse départementale, régionale & Outre-mer",
     "url": "https://la1ere.francetvinfo.fr/rss",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.916Z",
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T05:38:19.705Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 7250
   },
   {
     "id": "rss-franceantilles-gua",
@@ -453,10 +445,10 @@
     "url": "https://www.guadeloupe.franceantilles.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.917Z",
+    "lastCollectedAt": "2026-12-27T05:38:17.453Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5011,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-franceantilles-mtq",
@@ -466,10 +458,10 @@
     "url": "https://www.martinique.franceantilles.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.917Z",
+    "lastCollectedAt": "2026-12-27T05:38:17.475Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5033,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-franceguyane",
@@ -479,10 +471,10 @@
     "url": "https://www.franceguyane.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.918Z",
+    "lastCollectedAt": "2026-12-27T05:38:17.617Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5175,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-imazpress",
@@ -492,10 +484,10 @@
     "url": "https://imazpress.com/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.918Z",
+    "lastCollectedAt": "2026-12-27T05:38:17.325Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 4882,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-jdm-mayotte",
@@ -504,11 +496,10 @@
     "tierLabel": "Niveau 1 — Presse départementale, régionale & Outre-mer",
     "url": "https://lejournaldemayotte.yt/feed/",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.919Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T10:36:00.000Z",
+    "articles24h": 25,
+    "latencyMs": 5398
   },
   {
     "id": "rss-francebleu",
@@ -517,11 +508,10 @@
     "tierLabel": "Niveau 1 — Presse départementale, régionale & Outre-mer",
     "url": "https://www.francebleu.fr/rss/a-la-une.xml",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.919Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T19:42:59.000Z",
+    "articles24h": 25,
+    "latencyMs": 6765
   },
   {
     "id": "rss-france3",
@@ -531,10 +521,10 @@
     "url": "https://france3-regions.francetvinfo.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.919Z",
+    "lastCollectedAt": "2026-12-27T05:38:19.364Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 6920,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-lemonde",
@@ -543,11 +533,10 @@
     "tierLabel": "Niveau 2 — Presse nationale généraliste",
     "url": "https://www.lemonde.fr/economie/rss_full.xml",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.921Z",
-    "articles24h": 0,
-    "latencyMs": 8001,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T05:27:48.000Z",
+    "articles24h": 20,
+    "latencyMs": 4813
   },
   {
     "id": "rss-lefigaro",
@@ -556,11 +545,10 @@
     "tierLabel": "Niveau 2 — Presse nationale généraliste",
     "url": "https://www.lefigaro.fr/rss/figaro_economie.xml",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.921Z",
-    "articles24h": 0,
-    "latencyMs": 8001,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T10:45:00.000Z",
+    "articles24h": 20,
+    "latencyMs": 4885
   },
   {
     "id": "rss-france24",
@@ -569,11 +557,10 @@
     "tierLabel": "Niveau 2 — Presse nationale généraliste",
     "url": "https://www.france24.com/fr/economie/rss",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.921Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-25T13:34:32.000Z",
+    "articles24h": 25,
+    "latencyMs": 6434
   },
   {
     "id": "rss-rfi",
@@ -582,11 +569,10 @@
     "tierLabel": "Niveau 2 — Presse nationale généraliste",
     "url": "https://www.rfi.fr/fr/economie/rss",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.921Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T22:29:37.000Z",
+    "articles24h": 25,
+    "latencyMs": 6434
   },
   {
     "id": "rss-liberation",
@@ -595,11 +581,10 @@
     "tierLabel": "Niveau 2 — Presse nationale généraliste",
     "url": "https://www.liberation.fr/arc/outboundfeeds/rss-all/",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.922Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T19:45:08.000Z",
+    "articles24h": 25,
+    "latencyMs": 5933
   },
   {
     "id": "rss-franceinfo",
@@ -608,11 +593,10 @@
     "tierLabel": "Niveau 2 — Presse nationale généraliste",
     "url": "https://www.francetvinfo.fr/economie.rss",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.923Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T22:48:02.000Z",
+    "articles24h": 20,
+    "latencyMs": 6560
   },
   {
     "id": "rss-lacroix",
@@ -622,10 +606,10 @@
     "url": "https://www.la-croix.com/RSS/UNIVERS_ECO",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.923Z",
+    "lastCollectedAt": "2026-12-27T05:38:17.492Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5044,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-certfr",
@@ -634,11 +618,10 @@
     "tierLabel": "Niveau 3 — Éco, industrie, cyber & officiels",
     "url": "https://www.cert.ssi.gouv.fr/feed/",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.924Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-11-25T00:00:00.000Z",
+    "articles24h": 25,
+    "latencyMs": 6761
   },
   {
     "id": "rss-enisa",
@@ -648,10 +631,10 @@
     "url": "https://www.enisa.europa.eu/news/enisa-news/RSS",
     "language": "EN",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.924Z",
+    "lastCollectedAt": "2026-12-27T05:38:17.855Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5407,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-cisa",
@@ -660,11 +643,10 @@
     "tierLabel": "Niveau 3 — Éco, industrie, cyber & officiels",
     "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
     "language": "EN",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.925Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-23T12:00:00.000Z",
+    "articles24h": 25,
+    "latencyMs": 5029
   },
   {
     "id": "rss-bodacc",
@@ -673,11 +655,10 @@
     "tierLabel": "Niveau 3 — Éco, industrie, cyber & officiels",
     "url": "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?limit=20",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.925Z",
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T05:38:18.353Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5903
   },
   {
     "id": "rss-lesechos",
@@ -687,10 +668,10 @@
     "url": "https://syndication.lesechos.fr/rss/rss_industrie.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.925Z",
+    "lastCollectedAt": "2026-12-27T05:38:18.141Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5691,
+    "errorMessage": "Collecte indisponible (HTTP 503)"
   },
   {
     "id": "rss-latribune",
@@ -700,10 +681,10 @@
     "url": "https://www.latribune.fr/rss/rubriques/entreprises-finance.html",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.926Z",
+    "lastCollectedAt": "2026-12-27T05:38:17.860Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5410,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-usinenouvelle",
@@ -713,10 +694,10 @@
     "url": "https://www.usinenouvelle.com/rss/",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.926Z",
+    "lastCollectedAt": "2026-12-27T05:38:19.045Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 6595,
+    "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
     "id": "rss-challenges",
@@ -726,10 +707,10 @@
     "url": "https://www.challenges.fr/entreprise/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.926Z",
+    "lastCollectedAt": "2026-12-27T05:38:18.123Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5672,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-bfmbusiness",
@@ -738,11 +719,10 @@
     "tierLabel": "Niveau 3 — Éco, industrie, cyber & officiels",
     "url": "https://www.bfmtv.com/rss/economie/",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.927Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T04:42:00.000Z",
+    "articles24h": 25,
+    "latencyMs": 5207
   },
   {
     "id": "rss-linforme",
@@ -752,10 +732,10 @@
     "url": "https://www.linforme.com/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.927Z",
+    "lastCollectedAt": "2026-12-27T05:38:18.441Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5990,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-aircosmos",
@@ -765,7 +745,7 @@
     "url": "https://air-cosmos.com/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.929Z",
+    "lastCollectedAt": "2026-12-27T05:38:20.453Z",
     "articles24h": 0,
     "latencyMs": 8001,
     "errorMessage": "Collecte indisponible (This operation was aborted)"
@@ -778,10 +758,10 @@
     "url": "https://www.meretmarine.com/fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.929Z",
+    "lastCollectedAt": "2026-12-27T05:38:18.023Z",
     "articles24h": 0,
-    "latencyMs": 8001,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5571,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-actuenv",
@@ -791,7 +771,7 @@
     "url": "https://www.actu-environnement.com/flux/rss/actualites.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.929Z",
+    "lastCollectedAt": "2026-12-27T05:38:20.453Z",
     "articles24h": 0,
     "latencyMs": 8001,
     "errorMessage": "Collecte indisponible (This operation was aborted)"
@@ -803,11 +783,10 @@
     "tierLabel": "Niveau 3 — Éco, industrie, cyber & officiels",
     "url": "https://www.lemagit.fr/rss/ContentSyndication.xml",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.929Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-24T11:20:00.000Z",
+    "articles24h": 20,
+    "latencyMs": 5323
   },
   {
     "id": "rss-zataz",
@@ -816,11 +795,10 @@
     "tierLabel": "Niveau 3 — Éco, industrie, cyber & officiels",
     "url": "https://www.zataz.com/feed/",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.929Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-24T16:33:58.000Z",
+    "articles24h": 10,
+    "latencyMs": 5897
   },
   {
     "id": "rss-next",
@@ -829,11 +807,10 @@
     "tierLabel": "Niveau 3 — Éco, industrie, cyber & officiels",
     "url": "https://next.ink/feed/",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.930Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T12:37:00.000Z",
+    "articles24h": 25,
+    "latencyMs": 6638
   },
   {
     "id": "rss-thn",
@@ -842,11 +819,10 @@
     "tierLabel": "Niveau 3 — Éco, industrie, cyber & officiels",
     "url": "https://feeds.feedburner.com/TheHackersNews",
     "language": "EN",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.930Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T08:47:44.000Z",
+    "articles24h": 25,
+    "latencyMs": 5686
   },
   {
     "id": "rss-bleeping",
@@ -855,11 +831,10 @@
     "tierLabel": "Niveau 3 — Éco, industrie, cyber & officiels",
     "url": "https://www.bleepingcomputer.com/feed/",
     "language": "EN",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.930Z",
-    "articles24h": 0,
-    "latencyMs": 7999,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T16:49:38.000Z",
+    "articles24h": 15,
+    "latencyMs": 5406
   },
   {
     "id": "rss-reuters",
@@ -868,11 +843,10 @@
     "tierLabel": "Niveau 4 — Internationale, UE & Frontaliers",
     "url": "https://news.google.com/rss/search?q=site:reuters.com+cyber+OR+defense+OR+aerospace&hl=en",
     "language": "EN",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.931Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T18:10:03.000Z",
+    "articles24h": 25,
+    "latencyMs": 6943
   },
   {
     "id": "rss-politico",
@@ -882,10 +856,10 @@
     "url": "https://www.politico.eu/feed/",
     "language": "EN",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.931Z",
+    "lastCollectedAt": "2026-12-27T05:38:17.899Z",
     "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 5444,
+    "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
     "id": "rss-euractiv",
@@ -894,11 +868,10 @@
     "tierLabel": "Niveau 4 — Internationale, UE & Frontaliers",
     "url": "https://www.euractiv.com/feed/",
     "language": "EN",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.932Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T03:00:33.000Z",
+    "articles24h": 25,
+    "latencyMs": 6804
   },
   {
     "id": "rss-euronews",
@@ -907,11 +880,10 @@
     "tierLabel": "Niveau 4 — Internationale, UE & Frontaliers",
     "url": "https://fr.euronews.com/rss",
     "language": "FR",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.932Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T18:06:06.000Z",
+    "articles24h": 25,
+    "latencyMs": 5646
   },
   {
     "id": "rss-elpais",
@@ -920,11 +892,10 @@
     "tierLabel": "Niveau 4 — Internationale, UE & Frontaliers",
     "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada",
     "language": "ES",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.934Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T04:45:00.000Z",
+    "articles24h": 25,
+    "latencyMs": 5522
   },
   {
     "id": "rss-lavanguardia",
@@ -933,11 +904,10 @@
     "tierLabel": "Niveau 4 — Internationale, UE & Frontaliers",
     "url": "https://www.lavanguardia.com/rss/economia.xml",
     "language": "ES",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.934Z",
-    "articles24h": 0,
-    "latencyMs": 7999,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T05:00:00.000Z",
+    "articles24h": 25,
+    "latencyMs": 5578
   },
   {
     "id": "rss-corriere",
@@ -946,11 +916,10 @@
     "tierLabel": "Niveau 4 — Internationale, UE & Frontaliers",
     "url": "https://xml2.corriereobjects.it/rss/economia.xml",
     "language": "IT",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.934Z",
-    "articles24h": 0,
-    "latencyMs": 7999,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2024-01-30T09:55:06.000Z",
+    "articles24h": 23,
+    "latencyMs": 6151
   },
   {
     "id": "rss-ansa",
@@ -959,11 +928,10 @@
     "tierLabel": "Niveau 4 — Internationale, UE & Frontaliers",
     "url": "https://www.ansa.it/sito/notizie/economia/economia_rss.xml",
     "language": "IT",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.936Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T15:19:15.000Z",
+    "articles24h": 9,
+    "latencyMs": 6813
   },
   {
     "id": "rss-spiegel",
@@ -972,11 +940,10 @@
     "tierLabel": "Niveau 4 — Internationale, UE & Frontaliers",
     "url": "https://www.spiegel.de/wirtschaft/index.rss",
     "language": "DE",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.936Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-26T20:12:00.000Z",
+    "articles24h": 20,
+    "latencyMs": 6201
   },
   {
     "id": "rss-handelsblatt",
@@ -985,11 +952,10 @@
     "tierLabel": "Niveau 4 — Internationale, UE & Frontaliers",
     "url": "https://www.handelsblatt.com/contentexport/feed/wirtschaft",
     "language": "DE",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.936Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-27T00:32:21.000Z",
+    "articles24h": 20,
+    "latencyMs": 6510
   },
   {
     "id": "rss-lesoir",
@@ -999,10 +965,10 @@
     "url": "https://www.lesoir.be/rss2/2/cible_principale",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.938Z",
+    "lastCollectedAt": "2026-12-27T05:38:18.517Z",
     "articles24h": 0,
-    "latencyMs": 8001,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 6057,
+    "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
     "id": "rss-rtbf",
@@ -1012,10 +978,10 @@
     "url": "https://rss.rtbf.be/article/rss/highlight_rtbfinfo_info-accueil.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.938Z",
+    "lastCollectedAt": "2026-12-27T05:38:19.839Z",
     "articles24h": 0,
-    "latencyMs": 8001,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 7378,
+    "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
     "id": "rss-rts",
@@ -1025,10 +991,10 @@
     "url": "https://www.rts.ch/info/economie/?format=rss/news",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.938Z",
+    "lastCollectedAt": "2026-12-27T05:38:18.630Z",
     "articles24h": 0,
-    "latencyMs": 8001,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "latencyMs": 6169,
+    "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
     "id": "rss-nos",
@@ -1037,10 +1003,9 @@
     "tierLabel": "Niveau 4 — Internationale, UE & Frontaliers",
     "url": "https://feeds.nos.nl/nosnieuwseconomie",
     "language": "NL",
-    "status": "error",
-    "lastCollectedAt": "2026-12-26T05:34:11.938Z",
-    "articles24h": 0,
-    "latencyMs": 8000,
-    "errorMessage": "Collecte indisponible (This operation was aborted)"
+    "status": "active",
+    "lastCollectedAt": "2026-12-25T19:30:01.000Z",
+    "articles24h": 20,
+    "latencyMs": 6562
   }
 ]
