@@ -1,5 +1,453 @@
 [
   {
+    "id": "INC-RSS-1798437253363-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-27",
+    "detectedAt": "2026-12-27T19:48:04.000Z",
+    "title": "\"C&#039;est une page qui se tourne\" : après 170 ans d&#039;existence, le BHV Marais a officiellement fermé ses portes",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« \"C&#039;est une page qui se tourne\" : après 170 ans d&#039;existence, le BHV Marais a officiellement fermé ses portes »",
+    "targetCompany": "Fait OSINT (L'Indépendant) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "L'Indépendant",
+      "url": "https://www.lindependant.fr/2026/12/27/cest-une-page-qui-se-tourne-apres-170-ans-dexistence-le-bhv-marais-a-officiellement-ferme-ses-portes-13721900.php",
+      "publishedAt": "2026-12-27T19:48:04.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798437257099-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-27",
+    "detectedAt": "2026-12-27T17:31:00.000Z",
+    "title": "Moselle-Est. Les nouveaux TER transfrontaliers circuleront à l’été 2027 entre Metz, Forbach et Sarrebruck",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Moselle-Est. Les nouveaux TER transfrontaliers circuleront à l’été 2027 entre Metz, Forbach et Sarrebruck »",
+    "targetCompany": "Fait OSINT (Le Républicain Lorrain) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Metz (57) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Metz",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 49.1048,
+      "lng": 6.1962,
+      "departmentCode": "57",
+      "departmentName": "Metz (57 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Républicain Lorrain",
+      "url": "https://www.republicain-lorrain.fr/transport/2026/12/27/les-nouveaux-ter-transfrontaliers-circuleront-a-l-ete-2027-entre-metz-forbach-et-sarrebruck",
+      "publishedAt": "2026-12-27T17:31:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798437257099-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-27",
+    "detectedAt": "2026-12-27T17:00:00.000Z",
+    "title": "Hautes-Alpes. « Dès qu’il y a un aléa, ça prend trois heures » : dans ce village de montagne, les parents doivent composer avec la distance",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Hautes-Alpes. « Dès qu’il y a un aléa, ça prend trois heures » : dans ce village de montagne, les parents doivent composer avec la distance »",
+    "targetCompany": "Fait OSINT (Le Dauphiné Libéré) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Dauphiné Libéré",
+      "url": "https://www.ledauphine.com/societe/2026/12/27/des-qu-il-y-a-un-alea-ca-prend-trois-heures-dans-ce-village-de-montagne-les-parents-composent-avec-la-distance",
+      "publishedAt": "2026-12-27T17:00:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798437257099-4",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-27",
+    "detectedAt": "2026-12-27T17:10:00.000Z",
+    "title": "Isère. « On est en train de détruire notre rêve » : cette famille est contrainte de démolir sa propre maison truffée de malfaçons",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Isère. « On est en train de détruire notre rêve » : cette famille est contrainte de démolir sa propre maison truffée de malfaçons »",
+    "targetCompany": "Fait OSINT (Le Dauphiné Libéré) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Dauphiné Libéré",
+      "url": "https://www.ledauphine.com/societe/2026/12/27/on-est-en-train-de-detruire-notre-reve-cette-famille-est-contrainte-de-demolir-sa-propre-maison-truffee-de-malfacons",
+      "publishedAt": "2026-12-27T17:10:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798437257099-5",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-28",
+    "detectedAt": "2026-12-28T05:54:11.864Z",
+    "title": "« Pas sûr que nos comportements puissent vraiment les empêcher » : que faire alors que les cyberattaques se multiplient en France ?",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« « Pas sûr que nos comportements puissent vraiment les empêcher » : que faire alors que les cyberattaques se multiplient en France ? »",
+    "targetCompany": "Fait OSINT (Le Parisien) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Parisien",
+      "url": "https://www.leparisien.fr/societe/pas-sur-que-nos-comportements-puissent-vraiment-les-empecher-que-faire-alors-que-les-cyberattaques-se-multiplient-en-france-27-12-2026-IOYKCXJ7HJFENDM5FPWZPZ6RDU.php",
+      "publishedAt": "2026-12-28T05:54:11.864Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798437257099-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-24",
+    "detectedAt": "2026-12-24T19:51:50.000Z",
+    "title": "Le BHV fermera définitivement ses portes le 27 décembre au soir",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Le BHV fermera définitivement ses portes le 27 décembre au soir »",
+    "targetCompany": "Fait OSINT (Le Figaro) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Figaro",
+      "url": "https://www.lefigaro.fr/societes/le-bhv-fermera-definitivement-ses-portes-le-27-decembre-au-soir-20261224",
+      "publishedAt": "2026-12-24T19:51:50.000Z",
+      "isPaywalled": true,
+      "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798437257100-7",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-23",
+    "detectedAt": "2026-12-23T12:00:00.000Z",
+    "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+    "summary": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.&nbsp; CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability&nbsp; CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability&nbsp; CVE-2026-156441",
+    "excerptProof": "« CISA Adds Four Known Exploited Vulnerabilities to Catalog »",
+    "targetCompany": "Fait OSINT (CISA Alerts (Vulnérabilités KEV)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-12-23T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798437257100-8",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T12:00:00.000Z",
+    "title": "Crebri Technologies ERP",
+    "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. The following versions of Crebri Technologies ERP are affected: ERP vers:all/* (CVE-2026-147536) CVSS Vendor Equipment v3 9.8 Crebri Technologies ERP 1 Vulnerability Weak Password Recovery",
+    "excerptProof": "« Crebri Technologies ERP »",
+    "targetCompany": "Fait OSINT (CISA Alerts (Vulnérabilités KEV)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 70,
+    "sensitivityJustification": "Alerte détectée automatiquement par la passe quotidienne RSS.",
+    "modusOperandi": [
+      "Signal média OSINT à qualifier"
+    ],
+    "normalizedConcepts": [
+      "ransomware",
+      "vulnerability_exploit"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798349900456-1",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-27",
