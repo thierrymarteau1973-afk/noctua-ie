@@ -28,8 +28,10 @@ import {
   getIncidentTimestamp,
   getParisMapRefreshSchedule
 } from '../../services/customWatchService';
+import { SireneLookupResult } from '../../services/sireneService';
 
 interface WatchMapTabProps {
+  userKey: string;
   incidents: Incident[];
   territory: TerritorySelection;
   onChangeTerritory: (next: TerritorySelection) => void;
@@ -43,6 +45,7 @@ interface WatchMapTabProps {
   dossiers: Dossier[];
   onAddToDossier: (dossierId: string, incidentId: string) => void;
   onOpenAssignDossier: (incident: Incident) => void;
+  onQualifyIncident: (incidentId: string, candidate: SireneLookupResult) => void;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   geojson: any;
   // Temps réel, veille URL et rafraîchissement Maps dimanche 23h FR
@@ -58,6 +61,7 @@ interface WatchMapTabProps {
 }
 
 export const WatchMapTab: React.FC<WatchMapTabProps> = ({
+  userKey,
   incidents,
   territory,
   onChangeTerritory,
@@ -71,6 +75,7 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
   dossiers,
   onAddToDossier,
   onOpenAssignDossier,
+  onQualifyIncident,
   geojson,
   lastLiveSyncAt,
   isLiveSyncing,
@@ -137,6 +142,7 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
 
       {/* 2. Barre multi-critères à cases à cocher (Pays/Mouvances, Menaces/Drones, Filières/Défense, Gravité + Période Du/Au) */}
       <MultiCriteriaFilterBar
+        userKey={userKey}
         filters={multiFilters}
         onChange={onChangeMultiFilters}
         resultCount={scopedIncidents.length}
@@ -408,6 +414,7 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
           }}
           onAddToDossier={onAddToDossier}
           onOpenAssignModal={onOpenAssignDossier}
+          onQualifyIncident={onQualifyIncident}
         />
       )}
     </div>

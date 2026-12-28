@@ -9,6 +9,7 @@ import {
 } from '../types';
 import { getConceptLabelFr, normalizeTextToConcepts } from '../data/bilingualLexicon';
 import { INTERFERENCE_OPTIONS } from '../data/interferenceSources';
+import { extractFactualEntities } from './entityCorrelationService';
 
 function normalizeStr(s: string): string {
   return s
@@ -59,7 +60,8 @@ export function correlateIncident(
   source: Incident,
   allIncidents: Incident[]
 ): CorrelationMatch[] {
-  const srcNafPrefix = source.sirene.nafCode.slice(0, 2);
+  const srcEntities = extractFactualEntities(source);
+  const srcNafPrefix = /^\d{2}/.test(source.sirene.nafCode) ? source.sirene.nafCode.slice(0, 2) : '';
   const srcConcepts = new Set([
     ...source.normalizedConcepts,
     ...normalizeTextToConcepts(`${source.title} ${source.modusOperandi.join(' ')}`)
@@ -67,6 +69,7 @@ export function correlateIncident(
   const srcActorNorm = normalizeStr(source.suspectedActor);
   const genericActor =
     srcActorNorm.includes('non identifi') ||
+    srcActorNorm.includes('non attribu') ||
     srcActorNorm.includes('inconnu') ||
     srcActorNorm.includes('opportuniste');
 
@@ -76,22 +79,38 @@ export function correlateIncident(
     if (candidate.id === source.id) continue;
 
     const reasons: string[] = [];
+    const candEntities = extractFactualEntities(candidate);
 
-    // 1. Critère NAF / Filière stratégique
-    const candNafPrefix = candidate.sirene.nafCode.slice(0, 2);
+    const sharedCves = srcEntities.cves.filter((c) => candEntities.cves.includes(c));
+    const sharedOrgs = srcEntities.organizations.filter(
+      (o) =>
+        o !== 'CERT-FR / ANSSI' &&
+        o !== 'CISA' &&
+        o !== 'ENISA' &&
+        candEntities.organizations.includes(o)
+    );
+    const sharedGroups = srcEntities.cyberGroups.filter((g) =>
+      candEntities.cyberGroups.includes(g)
+    );
+    const sharedAssets = srcEntities.assets.filter((a) => candEntities.assets.includes(a));
+
+    // 1. Critère NAF / Filière stratégique ou Entité / Organisme commun factuel
+    const candNafPrefix = /^\d{2}/.test(candidate.sirene.nafCode)
+      ? candidate.sirene.nafCode.slice(0, 2)
+      : '';
     const sameNaf =
-      candidate.sirene.nafCode === source.sirene.nafCode ||
       (srcNafPrefix.length === 2 && srcNafPrefix === candNafPrefix) ||
-      normalizeStr(candidate.sirene.filiereStrategique).slice(0, 10) ===
-        normalizeStr(source.sirene.filiereStrategique).slice(0, 10);
+      sharedOrgs.length > 0;
 
     if (sameNaf) {
       reasons.push(
-        `Filière / NAF concordant (${candidate.sirene.nafCode} — ${candidate.sirene.filiereStrategique})`
+        sharedOrgs.length > 0
+          ? `Entité / organisme commun cité dans les sources : ${sharedOrgs.join(', ')}`
+          : `Filière / NAF concordant (${candidate.sirene.nafCode} — ${candidate.sirene.filiereStrategique})`
       );
     }
 
-    // 2. Critère Mode opératoire (normalisation multilingue FR/EN incluse)
+    // 2. Critère Mode opératoire / CVE / Actif (normalisation multilingue FR/EN incluse)
     const candConcepts = new Set([
       ...candidate.normalizedConcepts,
       ...normalizeTextToConcepts(`${candidate.title} ${candidate.modusOperandi.join(' ')}`)
@@ -102,18 +121,25 @@ export function correlateIncident(
         !['aerospace_defense', 'energy_oiv', 'health_biotech', 'agro_food'].includes(c)
     );
     const sameThreat = candidate.threatType === source.threatType;
-    const modusMatch = sharedConcepts.length > 0 || sameThreat;
+    const modusMatch =
+      sharedCves.length > 0 || sharedAssets.length > 0 || sharedConcepts.length > 0 || sameThreat;
 
     if (modusMatch) {
-      const labels = sharedConcepts.map(getConceptLabelFr);
-      reasons.push(
-        labels.length > 0
-          ? `Mode opératoire concordant (FR/EN) : ${labels.join(', ')}`
-          : `Catégorie de menace identique : ${candidate.threatType}`
-      );
+      if (sharedCves.length > 0) {
+        reasons.push(`Faille technique CVE identique : ${sharedCves.join(', ')}`);
+      } else if (sharedAssets.length > 0) {
+        reasons.push(`Actif / cible technique similaire : ${sharedAssets.join(', ')}`);
+      } else {
+        const labels = sharedConcepts.map(getConceptLabelFr);
+        reasons.push(
+          labels.length > 0
+            ? `Mode opératoire concordant (FR/EN) : ${labels.join(', ')}`
+            : `Catégorie de menace identique : ${candidate.threatType}`
+        );
+      }
     }
 
-    // 3. Critère Acteur / Campagne suspectée (règle D : formulation prudente)
+    // 3. Critère Acteur / Groupe cyber / Campagne suspectée (règle D : formulation prudente)
     const candActorNorm = normalizeStr(candidate.suspectedActor);
     const sameCampaign = Boolean(source.campaignTag && source.campaignTag === candidate.campaignTag);
     const sameSpecificActor =
@@ -121,11 +147,13 @@ export function correlateIncident(
       candActorNorm.length > 8 &&
       (candActorNorm.includes(srcActorNorm.slice(0, 18)) ||
         srcActorNorm.includes(candActorNorm.slice(0, 18)));
-    const actorMatch = sameCampaign || sameSpecificActor;
+    const actorMatch = sameCampaign || sameSpecificActor || sharedGroups.length > 0;
 
     if (actorMatch) {
       reasons.push(
-        sameCampaign
+        sharedGroups.length > 0
+          ? `Groupe cyber cité dans les deux sources : ${sharedGroups.join(', ')} (à recouper)`
+          : sameCampaign
           ? `Concordance technique de campagne observée (${source.campaignTag}, à recouper)`
           : `Hypothèse d'acteur convergente (${candidate.suspectedActor})`
       );

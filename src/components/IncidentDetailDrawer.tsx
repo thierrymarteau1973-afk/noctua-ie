@@ -11,11 +11,17 @@ import {
   AlertTriangle,
   Lock,
   CheckCircle2,
-  Crosshair
+  Crosshair,
+  Search,
+  Scale
 } from 'lucide-react';
-import { Dossier, Incident } from '../types';
+import { BodaccSignal, Dossier, Incident } from '../types';
 import { auditIncidentSource } from '../services/factGuard';
 import { SpeakButton } from './SpeakButton';
+import { formatIncidentDateTime } from '../services/customWatchService';
+import { searchSireneCandidates, SireneLookupResult } from '../services/sireneService';
+import { fetchBodaccWeakSignals } from '../services/bodaccService';
+import { extractFactualEntities } from '../services/entityCorrelationService';
 
 interface IncidentDetailDrawerProps {
   incident: Incident;
@@ -24,6 +30,7 @@ interface IncidentDetailDrawerProps {
   onScreenIncident: (incident: Incident) => void;
   onAddToDossier: (dossierId: string, incidentId: string) => void;
   onOpenAssignModal: (incident: Incident) => void;
+  onQualifyIncident?: (incidentId: string, candidate: SireneLookupResult) => void;
 }
 
 export const IncidentDetailDrawer: React.FC<IncidentDetailDrawerProps> = ({
@@ -32,11 +39,76 @@ export const IncidentDetailDrawer: React.FC<IncidentDetailDrawerProps> = ({
   onClose,
   onScreenIncident,
   onAddToDossier,
-  onOpenAssignModal
+  onOpenAssignModal,
+  onQualifyIncident
 }) => {
   const [selectedDossierId, setSelectedDossierId] = useState<string>(dossiers[0]?.id ?? '');
   const [addedFeedback, setAddedFeedback] = useState<string | null>(null);
   const sourceAudit = auditIncidentSource(incident);
+  const extracted = extractFactualEntities(incident);
+
+  // Qualification officielle en 1 clic Sirene/INSEE + Recoupement BODACC
+  const initialQuery =
+    incident.sirene.siren && /^\d{9}$/.test(incident.sirene.siren)
+      ? incident.sirene.denomination
+      : extracted.organizations[0] &&
+        !['CERT-FR / ANSSI', 'CISA', 'ENISA'].includes(extracted.organizations[0])
+      ? extracted.organizations[0]
+      : '';
+  const [sireneQuery, setSireneQuery] = useState<string>(initialQuery);
+  const [sireneDept, setSireneDept] = useState<string>(
+    /^\d{2,3}|2[AB]$/.test(incident.location.departmentCode) ? incident.location.departmentCode : ''
+  );
+  const [sireneLoading, setSireneLoading] = useState(false);
+  const [sireneCandidates, setSireneCandidates] = useState<SireneLookupResult[]>([]);
+  const [sireneStatus, setSireneStatus] = useState<string | null>(null);
+  const [bodaccLoading, setBodaccLoading] = useState(false);
+  const [bodaccSignals, setBodaccSignals] = useState<BodaccSignal[]>([]);
+  const [bodaccStatus, setBodaccStatus] = useState<string | null>(null);
+  const [qualifiedUrl, setQualifiedUrl] = useState<string | null>(
+    incident.sirene.siren && /^\d{9}$/.test(incident.sirene.siren)
+      ? `https://annuaire-entreprises.data.gouv.fr/entreprise/${incident.sirene.siren}`
+      : null
+  );
+
+  const handleSearchSireneBodacc = async () => {
+    if (sireneQuery.trim().length < 2) {
+      setSireneStatus('Saisissez un nom d’entreprise, un SIREN ou un SIRET.');
+      return;
+    }
+    setSireneLoading(true);
+    setSireneStatus(null);
+    const res = await searchSireneCandidates(sireneQuery, sireneDept);
+    setSireneLoading(false);
+    setSireneCandidates(res.candidates);
+    setSireneStatus(res.message);
+
+    // Lancer en parallèle le recoupement BODACC sur la requête / premier SIREN
+    setBodaccLoading(true);
+    const bod = await fetchBodaccWeakSignals({
+      queryText: res.candidates[0]?.siren || sireneQuery,
+      departmentCode: sireneDept || undefined,
+      limit: 6
+    });
+    setBodaccLoading(false);
+    setBodaccSignals(bod.signals);
+    setBodaccStatus(bod.message ?? null);
+  };
+
+  const handleApplyCandidate = async (cand: SireneLookupResult) => {
+    if (onQualifyIncident) {
+      onQualifyIncident(incident.id, cand);
+    }
+    setQualifiedUrl(cand.officialUrl);
+    setSireneStatus(`Cible qualifiée et géolocalisée : ${cand.denomination} (SIREN ${cand.siren}).`);
+    setSireneCandidates([]);
+
+    setBodaccLoading(true);
+    const bod = await fetchBodaccWeakSignals({ queryText: cand.siren, limit: 8 });
+    setBodaccLoading(false);
+    setBodaccSignals(bod.signals);
+    setBodaccStatus(bod.message ?? null);
+  };
 
   const handleAttach = () => {
     if (!selectedDossierId) return;
@@ -90,7 +162,8 @@ export const IncidentDetailDrawer: React.FC<IncidentDetailDrawerProps> = ({
               {incident.targetCompany}
             </h3>
             <p className="mt-0.5 text-xs font-semibold text-cyan-electric">
-              {incident.date} · {incident.threatType} · {incident.location.departmentName}
+              {formatIncidentDateTime(incident)} · {incident.threatType} ·{' '}
+              {incident.location.departmentName}
             </p>
           </div>
 
@@ -201,6 +274,140 @@ export const IncidentDetailDrawer: React.FC<IncidentDetailDrawerProps> = ({
                 </div>
                 <div className="text-[11px]">{incident.sirene.homonymyNote}</div>
               </div>
+            </div>
+          )}
+
+          {qualifiedUrl && (
+            <div className="mt-1 border-t border-slate-700/80 pt-2">
+              <a
+                href={qualifiedUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-extrabold text-emerald-300 underline hover:text-emerald-200"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                Fiche officielle Annuaire des Entreprises (INSEE / data.gouv.fr)
+              </a>
+            </div>
+          )}
+        </div>
+
+        {/* Proposition 3 : Qualification & Recoupement officiel Sirene/INSEE + BODACC en 1 clic */}
+        <div className="rounded-xl border-2 border-emerald-500/70 bg-emerald-950/20 p-3 text-xs space-y-2.5">
+          <div className="flex items-center gap-1.5 font-extrabold uppercase tracking-wider text-emerald-200">
+            <Scale className="w-4 h-4 text-emerald-400" />
+            Qualifier &amp; Recouper via Sirene/INSEE + BODACC (officiel)
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            <input
+              type="text"
+              value={sireneQuery}
+              onChange={(e) => setSireneQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleSearchSireneBodacc();
+                }
+              }}
+              placeholder="Nom société, organisme ou SIREN/SIRET..."
+              className="stitch-input flex-1 py-1.5 text-xs"
+            />
+            <input
+              type="text"
+              value={sireneDept}
+              onChange={(e) => setSireneDept(e.target.value)}
+              placeholder="Dép. (ex. 64)"
+              className="stitch-input w-24 py-1.5 font-mono text-xs"
+            />
+            <button
+              type="button"
+              disabled={sireneLoading || bodaccLoading}
+              onClick={handleSearchSireneBodacc}
+              className="inline-flex items-center gap-1 rounded-lg border-2 border-emerald-400 bg-emerald-600/35 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-emerald-600/55 cursor-pointer disabled:opacity-50"
+            >
+              <Search className="w-3.5 h-3.5" />
+              {sireneLoading ? 'Recherche...' : 'Vérifier'}
+            </button>
+          </div>
+
+          {sireneStatus && <div className="text-[11px] font-bold text-cyan-200">{sireneStatus}</div>}
+
+          {/* Liste anti-homonymie des candidats Sirene officiels */}
+          {sireneCandidates.length > 0 && (
+            <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+              {sireneCandidates.map((cand) => (
+                <div
+                  key={`${cand.siren}-${cand.siret}`}
+                  className="rounded-lg border border-slate-600 bg-obsidian-950 p-2 space-y-1"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="font-extrabold text-white">{cand.denomination}</div>
+                      <div className="font-mono text-[10px] text-cyan-300">
+                        SIRET {cand.siret} · NAF {cand.nafCode} · {cand.etablissementsCount} étab.
+                      </div>
+                      <div className="text-[10px] text-slate-300">{cand.adressePostale}</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleApplyCandidate(cand)}
+                      className="shrink-0 rounded-md border border-emerald-400 bg-emerald-600/35 px-2 py-1 text-[10px] font-extrabold text-white hover:bg-emerald-600/60 cursor-pointer"
+                    >
+                      Valider cible
+                    </button>
+                  </div>
+                  <a
+                    href={cand.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[10px] font-bold text-cyan-electric underline"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    Vérifier sur annuaire-entreprises.data.gouv.fr
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Résultats recoupement BODACC (procédures collectives, cessions, dirigeants) */}
+          {(bodaccLoading || bodaccStatus || bodaccSignals.length > 0) && (
+            <div className="border-t border-emerald-500/40 pt-2 space-y-1.5">
+              <div className="font-extrabold text-amber-200">
+                Recoupement BODACC (fragilité financière / cessions / dirigeants) :
+              </div>
+              {bodaccLoading ? (
+                <div className="text-[11px] text-slate-300">Interrogation BODACC officielle...</div>
+              ) : bodaccSignals.length === 0 ? (
+                <div className="text-[11px] text-slate-300">
+                  {bodaccStatus || 'Aucune annonce BODACC trouvée pour cette entité.'}
+                </div>
+              ) : (
+                <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+                  {bodaccSignals.map((sig) => (
+                    <div
+                      key={sig.id}
+                      className="rounded-lg border border-amber-400/70 bg-amber-950/35 p-2 text-[11px]"
+                    >
+                      <div className="flex items-center justify-between gap-2 font-bold text-white">
+                        <span>{sig.companyName}</span>
+                        <span className="font-mono text-amber-200">{sig.date}</span>
+                      </div>
+                      <div className="text-slate-200">{sig.summary}</div>
+                      <a
+                        href={sig.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-0.5 inline-flex items-center gap-1 font-bold text-cyan-electric underline"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                        Consulter l&apos;annonce officielle bodacc.fr
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>

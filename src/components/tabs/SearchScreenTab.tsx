@@ -11,7 +11,8 @@ import {
   CheckCircle2,
   AlertTriangle,
   FolderPlus,
-  Globe
+  Globe,
+  GitCompareArrows
 } from 'lucide-react';
 import {
   AdHocQuery,
@@ -24,7 +25,9 @@ import {
 import { TerritorySelector } from '../TerritorySelector';
 import { MultiCriteriaFilterBar } from '../MultiCriteriaFilterBar';
 import { CorrelationGraph } from '../CorrelationGraph';
+import { CorrelationMatrixPanel } from '../CorrelationMatrixPanel';
 import { SpeakButton } from '../SpeakButton';
+import { formatIncidentDateTime } from '../../services/customWatchService';
 import {
   correlateAdHocQuery,
   correlateIncident,
@@ -47,6 +50,7 @@ import {
 } from '../../data/multiFilters';
 
 interface SearchScreenTabProps {
+  userKey: string;
   incidents: Incident[];
   territory: TerritorySelection;
   onChangeTerritory: (next: TerritorySelection) => void;
@@ -79,6 +83,7 @@ const EMPTY_ADHOC: AdHocQuery = {
 };
 
 export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
+  userKey,
   incidents,
   territory,
   onChangeTerritory,
@@ -107,6 +112,15 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
 
   const [aiResult, setAiResult] = useState<AiRelayResult | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
+  const [matrixSelectedIds, setMatrixSelectedIds] = useState<string[]>([]);
+
+  const toggleMatrixSelect = (id: string) => {
+    setMatrixSelectedIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 5) return [...prev.slice(1), id];
+      return [...prev, id];
+    });
+  };
 
   const multiFilteredIncidents = useMemo(
     () => applyMultiCriteriaFilters(incidents, multiFilters),
@@ -321,14 +335,25 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
         incidentCount={scopedIncidents.length}
       />
 
-      {/* 2. Barre multi-critères à cases à cocher + Grilles calendaires + Rapport PDF précis */}
+      {/* 2. Barre multi-critères à cases à cocher + Filtres experts + Grilles calendaires + Rapport PDF précis */}
       <MultiCriteriaFilterBar
+        userKey={userKey}
         filters={multiFilters}
         onChange={onChangeMultiFilters}
         resultCount={matchingKnownIncidents.length}
         totalCount={incidents.length}
         onLaunchScreening={handleScreenFromCheckedFilters}
         onExportPrecisionPdf={onExportPrecisionPdf}
+      />
+
+      {/* 2bis. Grappes sérielles automatiques & Matrice de recoupement comparatif (Proposition 1) */}
+      <CorrelationMatrixPanel
+        incidents={multiFilteredIncidents}
+        selectedIds={matrixSelectedIds}
+        onToggleSelect={toggleMatrixSelect}
+        onSetSelectedIds={setMatrixSelectedIds}
+        onCreateDossierFromCluster={onCreateDossierFromScreening}
+        onInspectIncident={onInspectIncidentOnMap}
       />
 
       {/* 3. Moteurs de recherche OSINT multi-sources (Google, Yandex, Baidu, DuckDuckGo, GDELT) */}
@@ -478,29 +503,43 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
               ) : (
                 matchingKnownIncidents.map((inc) => {
                   const isCurrent = activeScreenedIncident?.id === inc.id;
+                  const inMatrix = matrixSelectedIds.includes(inc.id);
+                  const isCustom = Boolean(inc.isCustomWatchedSource);
                   return (
                     <div
                       key={inc.id}
                       className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 p-3 transition-colors ${
-                        isCurrent
+                        isCustom
+                          ? 'border-red-500 bg-red-950/35'
+                          : isCurrent
                           ? 'border-cyan-electric bg-cyan-950/35'
+                          : inMatrix
+                          ? 'border-emerald-400 bg-emerald-950/25'
                           : 'border-slate-700 bg-obsidian-900 hover:border-slate-500'
                       }`}
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2 text-xs">
-                          <span className="font-extrabold text-white">{inc.targetCompany}</span>
+                          <span className={`font-extrabold ${isCustom ? 'text-red-200' : 'text-white'}`}>
+                            {inc.targetCompany}
+                          </span>
                           <span className="font-mono text-cyan-300">NAF {inc.sirene.nafCode}</span>
-                          <span className="text-slate-400">
-                            {inc.location.departmentName} · {inc.date}
+                          <span className="text-slate-300">
+                            {inc.location.departmentName} · {formatIncidentDateTime(inc)}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-xs text-slate-200">{inc.title}</p>
+                        <p className={`mt-0.5 text-xs ${isCustom ? 'font-bold text-red-100' : 'text-slate-200'}`}>
+                          {inc.title}
+                        </p>
                         <a
                           href={inc.primarySource.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-cyan-electric underline hover:text-cyan-200 break-all"
+                          className={`mt-1 inline-flex items-center gap-1 text-[11px] font-bold underline break-all ${
+                            isCustom
+                              ? 'text-red-200 hover:text-white'
+                              : 'text-cyan-electric hover:text-cyan-200'
+                          }`}
                         >
                           <ExternalLink className="w-3 h-3 shrink-0" />
                           <span>
@@ -511,6 +550,19 @@ export const SearchScreenTab: React.FC<SearchScreenTabProps> = ({
 
                       <div className="flex shrink-0 flex-wrap items-center gap-2">
                         <SpeakButton speechId={`search-${inc.id}`} incident={inc} compact />
+                        <button
+                          type="button"
+                          onClick={() => toggleMatrixSelect(inc.id)}
+                          className={`inline-flex items-center gap-1 rounded-lg border-2 px-2.5 py-1.5 text-xs font-extrabold cursor-pointer ${
+                            inMatrix
+                              ? 'border-emerald-400 bg-emerald-600/35 text-white'
+                              : 'border-slate-500 bg-obsidian-950 text-slate-200 hover:border-cyan-electric'
+                          }`}
+                          title="Ajouter ou retirer ce fait de la matrice de recoupement (2 à 5 faits)"
+                        >
+                          <GitCompareArrows className="w-3.5 h-3.5" />
+                          {inMatrix ? 'Dans matrice ✓' : 'Matrice'}
+                        </button>
                         <button
                           type="button"
                           onClick={() => onOpenAssignDossier(inc)}

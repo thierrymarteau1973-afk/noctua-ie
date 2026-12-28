@@ -7,23 +7,33 @@ import {
   RotateCcw,
   Radar,
   FileDown,
-  Check
+  Check,
+  Search,
+  Ban,
+  Crosshair,
+  Bookmark,
+  Trash2
 } from 'lucide-react';
 import { INTERFERENCE_OPTIONS } from '../data/interferenceSources';
 import {
   countActiveMultiFilters,
   EMPTY_MULTI_FILTERS,
   MultiCriteriaFilters,
+  SavedFilterView,
+  STRATEGIC_GPS_PRESETS,
   STRATEGIC_SECTOR_OPTIONS,
   THREAT_TYPE_OPTIONS
 } from '../data/multiFilters';
 import { SeverityLevel, ThreatCategory } from '../types';
+import { geocodeFrenchCommune } from '../services/sireneService';
+import { scopedStorageKey } from '../services/localAuthService';
 
 interface MultiCriteriaFilterBarProps {
   filters: MultiCriteriaFilters;
   onChange: (next: MultiCriteriaFilters) => void;
   resultCount: number;
   totalCount: number;
+  userKey?: string;
   onLaunchScreening?: () => void;
   onExportPrecisionPdf?: () => void;
 }
@@ -39,12 +49,77 @@ export const MultiCriteriaFilterBar: React.FC<MultiCriteriaFilterBarProps> = ({
   onChange,
   resultCount,
   totalCount,
+  userKey = 'default',
   onLaunchScreening,
   onExportPrecisionPdf
 }) => {
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
   const [activePreset, setActivePreset] = useState<string>('week_sunday');
+  const [showPrecisionRow, setShowPrecisionRow] = useState(false);
+  const [communeQuery, setCommuneQuery] = useState('');
+  const [geocoding, setGeocoding] = useState(false);
+  const [geoFeedback, setGeoFeedback] = useState<string | null>(null);
+  const [viewNameInput, setViewNameInput] = useState('');
+  const [savedViews, setSavedViews] = useState<SavedFilterView[]>(() => {
+    try {
+      const raw = localStorage.getItem(scopedStorageKey(userKey, 'saved_filter_views_v1'));
+      return raw ? (JSON.parse(raw) as SavedFilterView[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(scopedStorageKey(userKey, 'saved_filter_views_v1'));
+      setSavedViews(raw ? (JSON.parse(raw) as SavedFilterView[]) : []);
+    } catch {
+      setSavedViews([]);
+    }
+  }, [userKey]);
+
+  const persistViews = (next: SavedFilterView[]) => {
+    setSavedViews(next);
+    try {
+      localStorage.setItem(scopedStorageKey(userKey, 'saved_filter_views_v1'), JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleSaveCurrentView = () => {
+    const clean = viewNameInput.trim();
+    if (!clean) return;
+    const nextView: SavedFilterView = {
+      id: `view-${Date.now()}`,
+      name: clean,
+      filters: { ...filters },
+      createdAt: new Date().toISOString()
+    };
+    persistViews([nextView, ...savedViews].slice(0, 12));
+    setViewNameInput('');
+  };
+
+  const handleGeocodeCommune = async () => {
+    if (communeQuery.trim().length < 2) return;
+    setGeocoding(true);
+    setGeoFeedback(null);
+    const res = await geocodeFrenchCommune(communeQuery);
+    setGeocoding(false);
+    if (!res) {
+      setGeoFeedback('Commune introuvable — précisez le nom (ex. Pau, Brest, Toulon).');
+      return;
+    }
+    onChange({
+      ...filters,
+      radiusCenterLabel: res.label,
+      radiusCenterLat: res.lat,
+      radiusCenterLng: res.lng,
+      radiusKm: filters.radiusKm > 0 ? filters.radiusKm : 50
+    });
+    setCommuneQuery('');
+  };
 
   // Fermeture propre des menus au clic extérieur ou Échap
   useEffect(() => {
@@ -592,6 +667,272 @@ export const MultiCriteriaFilterBar: React.FC<MultiCriteriaFilterBarProps> = ({
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Ligne 2bis : Filtres de haute précision (Mots-clés, SAUF, ET/OU, Sources, Rayon GPS & Mes Vues) */}
+      <div className="border-t border-slate-800 pt-2.5 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setShowPrecisionRow((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-2.5 py-1 text-xs font-extrabold cursor-pointer transition-all ${
+                showPrecisionRow ||
+                filters.includeKeywords ||
+                filters.excludeKeywords ||
+                filters.radiusKm > 0 ||
+                filters.customWatchedOnly ||
+                filters.officialOnly ||
+                filters.freeSourcesOnly
+                  ? 'border-cyan-electric bg-cyan-500/20 text-white'
+                  : 'border-slate-600 bg-obsidian-950 text-slate-200 hover:border-cyan-400'
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-cyan-electric" />
+              Filtres experts (SAUF, ET/OU, Rayon GPS, Mes Vues)
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${showPrecisionRow ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {/* Raccourcis rapides d'origine de source toujours accessibles */}
+            <button
+              type="button"
+              onClick={() => onChange({ ...filters, customWatchedOnly: !filters.customWatchedOnly })}
+              className={`rounded-md border px-2 py-1 text-[11px] font-extrabold cursor-pointer ${
+                filters.customWatchedOnly
+                  ? 'border-red-400 bg-red-600/40 text-white'
+                  : 'border-slate-600 bg-obsidian-950 text-red-200 hover:border-red-400'
+              }`}
+            >
+              Sources veillées (rouge)
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onChange({ ...filters, officialOnly: !filters.officialOnly })}
+              className={`rounded-md border px-2 py-1 text-[11px] font-extrabold cursor-pointer ${
+                filters.officialOnly
+                  ? 'border-emerald-400 bg-emerald-600/35 text-white'
+                  : 'border-slate-600 bg-obsidian-950 text-emerald-200 hover:border-emerald-400'
+              }`}
+            >
+              Officiels (CERT-FR / CISA)
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onChange({ ...filters, freeSourcesOnly: !filters.freeSourcesOnly })}
+              className={`rounded-md border px-2 py-1 text-[11px] font-extrabold cursor-pointer ${
+                filters.freeSourcesOnly
+                  ? 'border-cyan-electric bg-cyan-500/25 text-white'
+                  : 'border-slate-600 bg-obsidian-950 text-slate-200 hover:border-cyan-400'
+              }`}
+            >
+              Sans paywall
+            </button>
+          </div>
+
+          {/* Bascule logique ET strict / OU large */}
+          <div className="flex items-center gap-1 text-[11px]">
+            <span className="font-bold text-slate-300">Logique :</span>
+            <button
+              type="button"
+              onClick={() => onChange({ ...filters, filterLogic: 'AND' })}
+              className={`rounded-md border px-2 py-0.5 font-extrabold cursor-pointer ${
+                filters.filterLogic === 'AND'
+                  ? 'border-cyan-electric bg-cyan-500/25 text-white'
+                  : 'border-slate-600 bg-obsidian-950 text-slate-300 hover:border-cyan-400'
+              }`}
+              title="Tous les critères cochés doivent correspondre (précision maximale)"
+            >
+              ET strict
+            </button>
+            <button
+              type="button"
+              onClick={() => onChange({ ...filters, filterLogic: 'OR' })}
+              className={`rounded-md border px-2 py-0.5 font-extrabold cursor-pointer ${
+                filters.filterLogic === 'OR'
+                  ? 'border-amber-400 bg-amber-500/25 text-white'
+                  : 'border-slate-600 bg-obsidian-950 text-slate-300 hover:border-amber-400'
+              }`}
+              title="Au moins un des groupes de critères correspond (criblage élargi)"
+            >
+              OU large
+            </button>
+          </div>
+        </div>
+
+        {/* Panneau dépliable Filtres experts : Inclure, Exclure SAUF, Rayon GPS & Mes Vues */}
+        {showPrecisionRow && (
+          <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-700 bg-obsidian-950/90 p-3.5 lg:grid-cols-12">
+            {/* Mots-clés inclus & exclus (SAUF) */}
+            <div className="space-y-2 lg:col-span-4">
+              <div>
+                <label className="mb-1 flex items-center gap-1 text-[11px] font-extrabold text-cyan-200">
+                  <Search className="w-3.5 h-3.5 text-cyan-electric" />
+                  Mots-clés à INCLURE (séparés par virgule)
+                </label>
+                <input
+                  type="text"
+                  value={filters.includeKeywords}
+                  onChange={(e) => onChange({ ...filters, includeKeywords: e.target.value })}
+                  placeholder="Ex. bercy, suez, hôpital, CVE-2026"
+                  className="stitch-input py-1.5 text-xs"
+                />
+              </div>
+              <div>
+                <label className="mb-1 flex items-center gap-1 text-[11px] font-extrabold text-red-200">
+                  <Ban className="w-3.5 h-3.5 text-red-400" />
+                  Mots-clés à EXCLURE — SAUF (séparés par virgule)
+                </label>
+                <input
+                  type="text"
+                  value={filters.excludeKeywords}
+                  onChange={(e) => onChange({ ...filters, excludeKeywords: e.target.value })}
+                  placeholder="Ex. sport, étranger, démo..."
+                  className="stitch-input py-1.5 text-xs border-red-500/60"
+                />
+              </div>
+            </div>
+
+            {/* Rayon kilométrique GPS */}
+            <div className="space-y-2 lg:col-span-4">
+              <div className="flex items-center gap-1 text-[11px] font-extrabold text-cyan-200">
+                <Crosshair className="w-3.5 h-3.5 text-cyan-electric" />
+                Rayon kilométrique autour d&apos;un site / commune
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                <select
+                  value={filters.radiusCenterLabel}
+                  onChange={(e) => {
+                    const found = STRATEGIC_GPS_PRESETS.find((p) => p.label === e.target.value);
+                    if (!found) {
+                      onChange({
+                        ...filters,
+                        radiusCenterLabel: '',
+                        radiusCenterLat: null,
+                        radiusCenterLng: null,
+                        radiusKm: 0
+                      });
+                    } else {
+                      onChange({
+                        ...filters,
+                        radiusCenterLabel: found.label,
+                        radiusCenterLat: found.lat,
+                        radiusCenterLng: found.lng,
+                        radiusKm: filters.radiusKm > 0 ? filters.radiusKm : 50
+                      });
+                    }
+                  }}
+                  className="stitch-input flex-1 py-1.5 text-xs"
+                >
+                  <option value="" className="bg-obsidian-900 text-slate-300">
+                    Choisir un pôle stratégique...
+                  </option>
+                  {STRATEGIC_GPS_PRESETS.map((p) => (
+                    <option key={p.label} value={p.label} className="bg-obsidian-900 text-white">
+                      {p.label}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  value={filters.radiusKm}
+                  onChange={(e) => onChange({ ...filters, radiusKm: Number(e.target.value) })}
+                  className="stitch-input w-24 py-1.5 text-xs font-bold"
+                >
+                  <option value={0} className="bg-obsidian-900">Off</option>
+                  <option value={20} className="bg-obsidian-900">20 km</option>
+                  <option value={50} className="bg-obsidian-900">50 km</option>
+                  <option value={100} className="bg-obsidian-900">100 km</option>
+                  <option value={200} className="bg-obsidian-900">200 km</option>
+                </select>
+              </div>
+
+              <div className="flex gap-1.5">
+                <input
+                  type="text"
+                  value={communeQuery}
+                  onChange={(e) => setCommuneQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleGeocodeCommune();
+                    }
+                  }}
+                  placeholder="Ou saisir une commune (ex. Bayonne, Cherbourg)"
+                  className="stitch-input flex-1 py-1.5 text-xs"
+                />
+                <button
+                  type="button"
+                  disabled={geocoding}
+                  onClick={handleGeocodeCommune}
+                  className="stitch-btn py-1 px-2.5 text-xs"
+                >
+                  {geocoding ? '...' : 'Centrer'}
+                </button>
+              </div>
+              {geoFeedback && <div className="text-[11px] text-amber-300">{geoFeedback}</div>}
+            </div>
+
+            {/* Mes Vues sauvegardées (profils de filtres) */}
+            <div className="space-y-2 lg:col-span-4">
+              <div className="flex items-center gap-1 text-[11px] font-extrabold text-emerald-200">
+                <Bookmark className="w-3.5 h-3.5 text-emerald-400" />
+                Mes Vues de filtres sauvegardées ({savedViews.length})
+              </div>
+              <div className="flex gap-1.5">
+                <input
+                  type="text"
+                  value={viewNameInput}
+                  onChange={(e) => setViewNameInput(e.target.value)}
+                  placeholder="Nom de la vue (ex. Cyber Santé 30j)"
+                  className="stitch-input flex-1 py-1.5 text-xs"
+                />
+                <button
+                  type="button"
+                  onClick={handleSaveCurrentView}
+                  className="stitch-btn border-emerald-400 py-1 px-2.5 text-xs text-emerald-100 hover:bg-emerald-600/30"
+                >
+                  Enregistrer
+                </button>
+              </div>
+
+              {savedViews.length === 0 ? (
+                <div className="text-[11px] text-slate-400">
+                  Enregistrez vos filtres fréquents pour les rappeler en 1 clic.
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {savedViews.map((v) => (
+                    <span
+                      key={v.id}
+                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/70 bg-emerald-950/50 px-2 py-0.5 text-[11px] font-bold text-emerald-100"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => onChange({ ...EMPTY_MULTI_FILTERS, ...v.filters })}
+                        className="hover:underline cursor-pointer"
+                      >
+                        {v.name}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => persistViews(savedViews.filter((x) => x.id !== v.id))}
+                        className="text-slate-300 hover:text-red-300 cursor-pointer"
+                        title="Supprimer cette vue"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Ligne 3 : Pastilles des critères actifs supprimables en 1 clic */}

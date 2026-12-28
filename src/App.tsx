@@ -36,6 +36,7 @@ import {
   saveWatchedIncidents,
   saveWatchedSources
 } from './services/customWatchService';
+import { SireneLookupResult } from './services/sireneService';
 import {
   clearActiveSession,
   loadActiveSession,
@@ -132,6 +133,15 @@ export function App() {
   const [watchedIncidents, setWatchedIncidents] = useState<Incident[]>(() =>
     session ? loadWatchedIncidents(session.userKey) : []
   );
+  const [incidentOverrides, setIncidentOverrides] = useState<Record<string, Partial<Incident>>>(() => {
+    if (!session) return {};
+    try {
+      const raw = localStorage.getItem(scopedStorageKey(session.userKey, 'incident_overrides_v1'));
+      return raw ? (JSON.parse(raw) as Record<string, Partial<Incident>>) : {};
+    } catch {
+      return {};
+    }
+  });
   const [showWatchedSourcesModal, setShowWatchedSourcesModal] = useState(false);
   const [isLiveSyncing, setIsLiveSyncing] = useState(false);
   const [lastLiveSyncAt, setLastLiveSyncAt] = useState<string | null>(null);
@@ -160,10 +170,20 @@ export function App() {
       const key = item.primarySource?.url?.trim().toLowerCase();
       if (!key || seenUrls.has(key)) continue;
       seenUrls.add(key);
-      merged.push(item);
+      const ov = incidentOverrides[item.id];
+      merged.push(
+        ov
+          ? {
+              ...item,
+              ...ov,
+              sirene: ov.sirene ? { ...item.sirene, ...ov.sirene } : item.sirene,
+              location: ov.location ? { ...item.location, ...ov.location } : item.location
+            }
+          : item
+      );
     }
     return merged.sort((a, b) => getIncidentTimestamp(b) - getIncidentTimestamp(a));
-  }, [watchedSources, watchedIncidents, baseIncidents]);
+  }, [watchedSources, watchedIncidents, baseIncidents, incidentOverrides]);
 
   const [rssHealth, setRssHealth] = useState<RssFeedHealth[]>([]);
   const [trends, setTrends] = useState<TrendsData | null>(null);
@@ -238,6 +258,12 @@ export function App() {
     );
     setWatchedSources(loadWatchedSources(session.userKey));
     setWatchedIncidents(loadWatchedIncidents(session.userKey));
+    try {
+      const rawOv = localStorage.getItem(scopedStorageKey(session.userKey, 'incident_overrides_v1'));
+      setIncidentOverrides(rawOv ? (JSON.parse(rawOv) as Record<string, Partial<Incident>>) : {});
+    } catch {
+      setIncidentOverrides({});
+    }
     setSelectedIncident(null);
     setScreenedIncident(null);
     setAssigningIncident(null);
@@ -414,6 +440,62 @@ export function App() {
   const handleDeleteWatchedSource = (id: string) => {
     setWatchedSources((prev) => prev.filter((s) => s.id !== id));
     setWatchedIncidents((prev) => prev.filter((i) => i.watchedSourceId !== id));
+  };
+
+  // Qualification officielle Sirene/INSEE + GPS (Proposition 3)
+  const handleQualifyIncident = (incidentId: string, cand: SireneLookupResult) => {
+    const target = incidents.find((i) => i.id === incidentId);
+    if (!target) return;
+
+    const patch: Partial<Incident> = {
+      targetCompany: cand.denomination,
+      sirene: {
+        ...target.sirene,
+        siren: cand.siren,
+        siret: cand.siret,
+        denomination: cand.denomination,
+        nafCode: cand.nafCode,
+        nafLabel: cand.nafLabel,
+        adressePostale: cand.adressePostale,
+        commune: cand.commune || target.sirene.commune,
+        codePostal: cand.codePostal || target.sirene.codePostal,
+        homonymyWarning: false,
+        homonymyNote: undefined
+      },
+      location: {
+        ...target.location,
+        lat: cand.lat ?? target.location.lat,
+        lng: cand.lng ?? target.location.lng,
+        departmentCode: cand.departmentCode || target.location.departmentCode,
+        departmentName: cand.commune
+          ? `${cand.commune} (${cand.departmentCode || target.location.departmentCode} — Sirene vérifié)`
+          : target.location.departmentName
+      }
+    };
+
+    setIncidentOverrides((prev) => {
+      const next = { ...prev, [incidentId]: patch };
+      if (session) {
+        try {
+          localStorage.setItem(
+            scopedStorageKey(session.userKey, 'incident_overrides_v1'),
+            JSON.stringify(next)
+          );
+        } catch {
+          // ignore
+        }
+      }
+      return next;
+    });
+
+    if (selectedIncident?.id === incidentId) {
+      setSelectedIncident({
+        ...target,
+        ...patch,
+        sirene: patch.sirene ?? target.sirene,
+        location: patch.location ?? target.location
+      });
+    }
   };
 
   // Capture de l'événement d'installation PWA Windows (Chrome / Edge)
@@ -705,6 +787,7 @@ export function App() {
 
         {activeTab === 'veille' && (
           <WatchMapTab
+            userKey={session.userKey}
             incidents={incidents}
             territory={territory}
             onChangeTerritory={setTerritory}
@@ -718,6 +801,7 @@ export function App() {
             dossiers={dossiers}
             onAddToDossier={handleAttachIncident}
             onOpenAssignDossier={setAssigningIncident}
+            onQualifyIncident={handleQualifyIncident}
             geojson={geojson}
             lastLiveSyncAt={lastLiveSyncAt}
             isLiveSyncing={isLiveSyncing}
@@ -733,6 +817,7 @@ export function App() {
 
         {activeTab === 'criblage' && (
           <SearchScreenTab
+            userKey={session.userKey}
             incidents={incidents}
             territory={territory}
             onChangeTerritory={setTerritory}
