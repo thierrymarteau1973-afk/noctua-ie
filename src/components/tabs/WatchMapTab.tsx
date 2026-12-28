@@ -25,7 +25,8 @@ import { applyMultiCriteriaFilters, MultiCriteriaFilters } from '../../data/mult
 import {
   formatIncidentDateTime,
   formatParisTime,
-  getIncidentTimestamp
+  getIncidentTimestamp,
+  getParisMapRefreshSchedule
 } from '../../services/customWatchService';
 
 interface WatchMapTabProps {
@@ -82,6 +83,29 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
   onManualMapRefresh
 }) => {
   const multiFilteredIncidents = applyMultiCriteriaFilters(incidents, multiFilters);
+
+  // Fenêtre anti-surcharge de la carte : par défaut, seuls les faits publiés/détectés
+  // depuis le dernier dimanche 23h00 (heure française) sont tracés sur la carte en temps réel.
+  // Dès que l'utilisateur choisit un créneau (Du / Au ou Tout l'historique), la carte réaffiche la période demandée.
+  const hasCustomPeriod = Boolean(
+    multiFilters.dateFrom || multiFilters.dateTo || multiFilters.includeAllHistory
+  );
+  const parisSchedule = getParisMapRefreshSchedule();
+
+  const mapIncidents = hasCustomPeriod
+    ? multiFilteredIncidents
+    : multiFilteredIncidents.filter((inc) => {
+        const ts = getIncidentTimestamp(inc);
+        return ts >= parisSchedule.lastSlotTimestampMs;
+      });
+
+  const archivedFromMapCount = Math.max(0, multiFilteredIncidents.length - mapIncidents.length);
+  const mapWindowBadge = hasCustomPeriod
+    ? multiFilters.dateFrom || multiFilters.dateTo
+      ? `Période choisie (${multiFilters.dateFrom || '...'} → ${multiFilters.dateTo || "aujourd'hui"})`
+      : 'Historique complet'
+    : `Semaine en cours (depuis ${parisSchedule.lastSlotLabel}) · Temps réel`;
+
   const rawScoped = filterIncidentsByTerritory(multiFilteredIncidents, territory);
   // Toujours inclure les nouvelles publications des URLs personnalisées en tête (triées par date/heure décroissante)
   const customWatched = multiFilteredIncidents.filter((i) => i.isCustomWatchedSource);
@@ -90,7 +114,6 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
     ...customWatched.filter((i) => !scopedIds.has(i.id)),
     ...rawScoped
   ].sort((a, b) => {
-    // Priorité visuelle : sources veillées récentes ou tri chronologique strict du plus récent au plus ancien
     const diff = getIncidentTimestamp(b) - getIncidentTimestamp(a);
     if (diff !== 0) return diff;
     return (b.isCustomWatchedSource ? 1 : 0) - (a.isCustomWatchedSource ? 1 : 0);
@@ -126,7 +149,7 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         <div className="xl:col-span-7 2xl:col-span-8 space-y-2.5">
           <TacticalMap
-            incidents={multiFilteredIncidents}
+            incidents={mapIncidents}
             territory={territory}
             selectedIncidentId={selectedIncident?.id ?? null}
             onSelectIncident={(inc) => onSelectIncident(inc)}
@@ -135,6 +158,11 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
             mapRefreshNonce={mapRefreshNonce}
             mapLastRefreshedAt={mapLastRefreshedAt}
             nextMapRefreshLabel={nextMapRefreshLabel}
+            mapWindowBadge={mapWindowBadge}
+            archivedCount={archivedFromMapCount}
+            onShowAllHistory={() =>
+              onChangeMultiFilters({ ...multiFilters, includeAllHistory: true })
+            }
             onManualMapRefresh={onManualMapRefresh}
           />
         </div>

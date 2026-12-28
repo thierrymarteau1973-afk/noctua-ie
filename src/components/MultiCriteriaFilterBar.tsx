@@ -43,7 +43,7 @@ export const MultiCriteriaFilterBar: React.FC<MultiCriteriaFilterBarProps> = ({
   onExportPrecisionPdf
 }) => {
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
-  const [activePreset, setActivePreset] = useState<string>('all');
+  const [activePreset, setActivePreset] = useState<string>('week_sunday');
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   // Fermeture propre des menus au clic extérieur ou Échap
@@ -85,13 +85,17 @@ export const MultiCriteriaFilterBar: React.FC<MultiCriteriaFilterBarProps> = ({
     });
   };
 
-  const applyDatePreset = (preset: '24h' | '7j' | '30j' | '3m' | '1a' | 'all') => {
+  const applyDatePreset = (preset: 'week_sunday' | '24h' | '7j' | '30j' | '3m' | '1a' | 'all') => {
     setActivePreset(preset);
-    if (preset === 'all') {
-      onChange({ ...filters, dateFrom: '', dateTo: '' });
+    if (preset === 'week_sunday') {
+      onChange({ ...filters, dateFrom: '', dateTo: '', includeAllHistory: false });
       return;
     }
-    const refDate = new Date('2026-12-23T12:00:00Z');
+    if (preset === 'all') {
+      onChange({ ...filters, dateFrom: '', dateTo: '', includeAllHistory: true });
+      return;
+    }
+    const refDate = new Date();
     const start = new Date(refDate);
     if (preset === '24h') start.setDate(start.getDate() - 1);
     else if (preset === '7j') start.setDate(start.getDate() - 7);
@@ -102,7 +106,8 @@ export const MultiCriteriaFilterBar: React.FC<MultiCriteriaFilterBarProps> = ({
     onChange({
       ...filters,
       dateFrom: formatIsoDate(start),
-      dateTo: formatIsoDate(refDate)
+      dateTo: formatIsoDate(refDate),
+      includeAllHistory: true
     });
   };
 
@@ -527,8 +532,12 @@ export const MultiCriteriaFilterBar: React.FC<MultiCriteriaFilterBarProps> = ({
               type="date"
               value={filters.dateFrom}
               onChange={(e) => {
-                setActivePreset('custom');
-                onChange({ ...filters, dateFrom: e.target.value });
+                setActivePreset(e.target.value || filters.dateTo ? 'custom' : 'week_sunday');
+                onChange({
+                  ...filters,
+                  dateFrom: e.target.value,
+                  includeAllHistory: Boolean(e.target.value || filters.dateTo)
+                });
               }}
               style={{ colorScheme: 'dark' }}
               className="rounded-lg border-2 border-slate-600 bg-obsidian-950 px-2.5 py-1 font-mono text-xs text-white focus:border-cyan-electric focus:outline-none"
@@ -544,8 +553,12 @@ export const MultiCriteriaFilterBar: React.FC<MultiCriteriaFilterBarProps> = ({
               type="date"
               value={filters.dateTo}
               onChange={(e) => {
-                setActivePreset('custom');
-                onChange({ ...filters, dateTo: e.target.value });
+                setActivePreset(filters.dateFrom || e.target.value ? 'custom' : 'week_sunday');
+                onChange({
+                  ...filters,
+                  dateTo: e.target.value,
+                  includeAllHistory: Boolean(filters.dateFrom || e.target.value)
+                });
               }}
               style={{ colorScheme: 'dark' }}
               className="rounded-lg border-2 border-slate-600 bg-obsidian-950 px-2.5 py-1 font-mono text-xs text-white focus:border-cyan-electric focus:outline-none"
@@ -556,12 +569,13 @@ export const MultiCriteriaFilterBar: React.FC<MultiCriteriaFilterBarProps> = ({
         <div className="flex flex-wrap items-center gap-1">
           {(
             [
+              { id: 'week_sunday', label: 'Depuis dim. 23h' },
               { id: '24h', label: '24h' },
               { id: '7j', label: '7 jours' },
               { id: '30j', label: '30 jours' },
               { id: '3m', label: '3 mois' },
               { id: '1a', label: '1 an' },
-              { id: 'all', label: 'Toute période' }
+              { id: 'all', label: 'Tout l’historique' }
             ] as const
           ).map((p) => (
             <button

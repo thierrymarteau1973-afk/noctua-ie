@@ -76,6 +76,8 @@ export function formatParisTime(isoOrDate: string | Date): string {
 
 export interface ParisMapRefreshInfo {
   currentSlotKey: string;
+  lastSlotTimestampMs: number;
+  lastSlotLabel: string;
   lastRefreshIso: string | null;
   nextRefreshLabel: string;
   shouldAutoRefreshNow: boolean;
@@ -123,6 +125,20 @@ function getParisDateParts(now: Date): {
   };
 }
 
+/**
+ * Convertit une date murale Europe/Paris (YYYY-MM-DD HH:00) en timestamp UTC exact (été CEST ou hiver CET).
+ */
+function parisWallTimeToUtcMs(year: number, month: number, day: number, hour: number): number {
+  const guessUtc = Date.UTC(year, month - 1, day, hour, 0, 0);
+  const parts = getParisDateParts(new Date(guessUtc));
+  const diffHours = parts.hour - hour;
+  // Ajustement simple ±1h ou ±2h selon heure d'hiver (UTC+1) ou d'été (UTC+2)
+  let offsetHours = diffHours;
+  if (offsetHours > 12) offsetHours -= 24;
+  if (offsetHours < -12) offsetHours += 24;
+  return guessUtc - offsetHours * 3600 * 1000;
+}
+
 export function getParisMapRefreshSchedule(now: Date = new Date()): ParisMapRefreshInfo {
   const p = getParisDateParts(now);
 
@@ -133,9 +149,19 @@ export function getParisMapRefreshSchedule(now: Date = new Date()): ParisMapRefr
   }
 
   const lastSlotDate = new Date(Date.UTC(p.year, p.month - 1, p.day - daysSinceLastSlot));
-  const lastSlotKey = `${lastSlotDate.getUTCFullYear()}-${String(
-    lastSlotDate.getUTCMonth() + 1
-  ).padStart(2, '0')}-${String(lastSlotDate.getUTCDate()).padStart(2, '0')}_23h_FR`;
+  const lastYear = lastSlotDate.getUTCFullYear();
+  const lastMonth = lastSlotDate.getUTCMonth() + 1;
+  const lastDay = lastSlotDate.getUTCDate();
+
+  const lastSlotKey = `${lastYear}-${String(lastMonth).padStart(2, '0')}-${String(lastDay).padStart(
+    2,
+    '0'
+  )}_23h_FR`;
+  const lastSlotTimestampMs = parisWallTimeToUtcMs(lastYear, lastMonth, lastDay, 23);
+  const lastSlotLabel = `Dim. ${String(lastDay).padStart(2, '0')}/${String(lastMonth).padStart(
+    2,
+    '0'
+  )} à 23h00 (FR)`;
 
   // Calcul du prochain dimanche 23h00 heure de Paris
   const daysUntilNextSlot = p.weekdayIndex === 0 && p.hour < 23 ? 0 : 7 - p.weekdayIndex;
@@ -162,6 +188,8 @@ export function getParisMapRefreshSchedule(now: Date = new Date()): ParisMapRefr
 
   return {
     currentSlotKey: lastSlotKey,
+    lastSlotTimestampMs,
+    lastSlotLabel,
     lastRefreshIso: storedIso,
     nextRefreshLabel,
     shouldAutoRefreshNow

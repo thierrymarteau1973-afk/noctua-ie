@@ -31,6 +31,9 @@ interface TacticalMapProps {
   mapRefreshNonce?: number;
   mapLastRefreshedAt?: string | null;
   nextMapRefreshLabel?: string;
+  mapWindowBadge?: string;
+  archivedCount?: number;
+  onShowAllHistory?: () => void;
   onManualMapRefresh?: () => void;
 }
 
@@ -80,6 +83,9 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
   mapRefreshNonce = 0,
   mapLastRefreshedAt = null,
   nextMapRefreshLabel = 'Dimanche à 23h00 (FR)',
+  mapWindowBadge,
+  archivedCount = 0,
+  onShowAllHistory,
   onManualMapRefresh
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -304,6 +310,27 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
     <div className="relative isolate z-0 overflow-hidden rounded-xl border-2 border-slate-700 bg-obsidian-950">
       <div ref={containerRef} className={`w-full ${heightClass}`} />
 
+      {/* Bandeau supérieur gauche : fenêtre temporelle active sur la carte (anti-surcharge dim. 23h FR) */}
+      {mapWindowBadge && (
+        <div className="absolute left-12 top-3 z-[400] flex flex-wrap items-center gap-2 rounded-lg border-2 border-cyan-electric/70 bg-obsidian-900/95 px-2.5 py-1 text-[11px] font-bold text-slate-100 shadow-lg backdrop-blur-sm">
+          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span>{mapWindowBadge}</span>
+          <span className="rounded bg-cyan-500/20 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-cyan-200">
+            {incidents.length} signet(s)
+          </span>
+          {archivedCount > 0 && onShowAllHistory && (
+            <button
+              type="button"
+              onClick={onShowAllHistory}
+              className="rounded border border-amber-400/80 bg-amber-950/60 px-2 py-0.5 text-[10px] font-extrabold text-amber-200 hover:bg-amber-800/60 cursor-pointer"
+              title="Réafficher aussi les faits antérieurs au dernier dimanche 23h (ou utilisez la barre Période Du/Au)"
+            >
+              +{archivedCount} archivé(s) · Voir
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Sélecteur de fond Google Maps (Plan Sombre / Plan Standard / Satellite Hybride) */}
       <div className="absolute right-3 top-3 z-[400] flex items-center gap-1 rounded-lg border-2 border-slate-600 bg-obsidian-900/95 p-1 shadow-lg backdrop-blur-sm">
         {(
@@ -348,8 +375,8 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
         <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-lg border border-cyan-electric/60 bg-obsidian-900/95 px-2.5 py-1 text-[11px] font-bold text-slate-100 backdrop-blur-sm">
           <CalendarClock className="w-3.5 h-3.5 text-cyan-electric shrink-0" />
           <span>
-            Maps MAJ auto : <strong className="text-cyan-electric">{nextMapRefreshLabel}</strong>
-            {mapLastRefreshedAt ? ` · Dernière : ${formatParisTime(mapLastRefreshedAt)}` : ''}
+            Purge visuelle auto : <strong className="text-cyan-electric">{nextMapRefreshLabel}</strong>
+            {mapLastRefreshedAt ? ` · Sync : ${formatParisTime(mapLastRefreshedAt)}` : ''}
           </span>
           {onManualMapRefresh && (
             <button

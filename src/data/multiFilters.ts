@@ -11,6 +11,7 @@ export interface MultiCriteriaFilters {
   realOsintOnly: boolean;
   dateFrom: string; // YYYY-MM-DD
   dateTo: string; // YYYY-MM-DD
+  includeAllHistory?: boolean; // Si true, affiche aussi sur la carte les faits antérieurs au dernier dimanche 23h FR
 }
 
 export const EMPTY_MULTI_FILTERS: MultiCriteriaFilters = {
@@ -22,7 +23,8 @@ export const EMPTY_MULTI_FILTERS: MultiCriteriaFilters = {
   highSensitivityOnly: false,
   realOsintOnly: false,
   dateFrom: '',
-  dateTo: ''
+  dateTo: '',
+  includeAllHistory: false
 };
 
 export interface StrategicSectorOption {

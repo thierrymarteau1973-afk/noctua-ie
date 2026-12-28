@@ -78,7 +78,7 @@ function parseRssItems(xml) {
       (raw.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i) ||
         raw.match(/<updated[^>]*>([\s\S]*?)<\/updated>/i) || [])[1] || ''
     );
-    if (title && linkTag) {
+    if (title && linkTag && !/\$content\.|TitleNoTags/i.test(title)) {
       try {
         const parsed = new URL(linkTag.trim());
         if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
@@ -99,9 +99,103 @@ function parseRssItems(xml) {
   return items;
 }
 
-function isRelevantArticle(item) {
-  const blob = `${item.title} ${item.description}`.toLowerCase();
-  return RELEVANT_KEYWORDS.some((kw) => blob.includes(kw));
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+const KEYWORD_PATTERNS = RELEVANT_KEYWORDS.map((kw) => ({
+  kw,
+  regex: new RegExp(`(?<![a-z0-9à-öø-ÿ])${escapeRegex(kw)}(?![a-z0-9à-öø-ÿ])`, 'i')
+}));
+
+// Sources officielles cyber/IE : tous leurs avis/alertes sont intrinsèquement pertinents
+const ALWAYS_RELEVANT_SOURCE_IDS = new Set(['rss-certfr', 'rss-enisa', 'rss-cisa']);
+
+function getMatchedKeywords(item) {
+  const blob = `${item.title} ${item.description}`;
+  return KEYWORD_PATTERNS.filter((p) => p.regex.test(blob)).map((p) => p.kw);
+}
+
+function isRelevantArticle(item, source) {
+  if (source && ALWAYS_RELEVANT_SOURCE_IDS.has(source.id)) return true;
+  const matched = getMatchedKeywords(item);
+  // Exclure le mot "liquidation" seul s'il s'agit d'un magasin grand public sans dimension industrielle/judiciaire
+  if (matched.length === 1 && matched[0] === 'liquidation') {
+    return /liquidation judiciaire|tribunal de commerce|redressement|usine|industrie|sous-traitant/i.test(
+      `${item.title} ${item.description}`
+    );
+  }
+  return matched.length > 0;
+}
+
+function classifyThreatFactual(title, description, sourceId) {
+  const text = `${title} ${description}`.toLowerCase();
+  if (ALWAYS_RELEVANT_SOURCE_IDS.has(sourceId)) {
+    return {
+      threatType: 'Rançongiciel / Cyberattaque',
+      concepts: ['vulnerability_exploit', 'official_advisory'],
+      modus: 'Bulletin officiel cyber (CERT-FR / CISA / ENISA)'
+    };
+  }
+  // Priorité 1 : signaux explicitement cyber (évite qu'une "intrusion informatique" soit classée en "Survol drone")
+  if (
+    /(cyberattaque|rançongiciel|rancongiciel|ransomware|vol de données|fuite de données|piratage|exfiltration|vulnérabilité|cve-|malware|ddos|déni de service|intrusion informatique|intrusion sur le site)/i.test(
+      text
+    )
+  ) {
+    return {
+      threatType: 'Rançongiciel / Cyberattaque',
+      concepts: ['cyberattack', 'data_breach'],
+      modus: 'Cyberattaque / intrusion SI (source média)'
+    };
+  }
+  if (/(?<![a-z])(drone|uav|survol)(?![a-z])|intrusion physique|effraction/i.test(text)) {
+    return {
+      threatType: 'Survol drone / Intrusion site',
+      concepts: ['uav_drone', 'physical_intrusion'],
+      modus: 'Signalement survol / intrusion physique (source média)'
+    };
+  }
+  if (/(espionnage|espionage|propriété intellectuelle|ingérence|ingerence|secret industriel)/i.test(text)) {
+    return {
+      threatType: 'Espionnage industriel / Captation PI',
+      concepts: ['industrial_espionage', 'interference'],
+      modus: 'Signalement espionnage / ingérence (source média)'
+    };
+  }
+  if (/(sabotage|câble sous-marin|pylône|fibre optique|ultra-gauche|ultra-droite|infrastructure critique|seveso)/i.test(text)) {
+    return {
+      threatType: 'Sabotage / Dégradation infrastructure',
+      concepts: ['infrastructure_sabotage'],
+      modus: 'Atteinte ou menace sur infrastructure (source média)'
+    };
+  }
+  if (/(rachat hostile|redressement judiciaire|liquidation judiciaire|bodacc|prise de contrôle)/i.test(text)) {
+    return {
+      threatType: 'Prise de contrôle / Ingérence capitalistique',
+      concepts: ['economic_vulnerability', 'hostile_takeover'],
+      modus: 'Signalement vulnérabilité financière / capitalistique'
+    };
+  }
+  if (/(supply chain|chaîne logistique|sous-traitant|airbus|dassault|naval group|safran|thales|aéronautique)/i.test(text)) {
+    return {
+      threatType: 'Compromission chaîne logistique',
+      concepts: ['supply_chain', 'strategic_industry'],
+      modus: 'Fait concernant une filière stratégique / sous-traitance'
+    };
+  }
+  if (/(hameçonnage|phishing|fraude)/i.test(text)) {
+    return {
+      threatType: 'Hameçonnage ciblé / Fraude dirigeant',
+      concepts: ['phishing_fraud'],
+      modus: 'Signalement fraude / hameçonnage'
+    };
+  }
+  return {
+    threatType: 'Rançongiciel / Cyberattaque',
+    concepts: ['cyberattack', 'osint_signal'],
+    modus: 'Signalement OSINT à qualifier (source média)'
+  };
 }
 
 function normalizeHeadlineKey(title) {
@@ -120,12 +214,18 @@ function normalizeHeadlineKey(title) {
 async function fetchFeed(source) {
   const start = Date.now();
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const timer = setTimeout(() => controller.abort(), 15000);
 
   try {
     const res = await fetch(source.url, {
       signal: controller.signal,
-      headers: { 'User-Agent': 'NoctuaIE-OSINT-Bot/1.0 (+https://github.com)' }
+      redirect: 'follow',
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (compatible; NoctuaIE-OSINT/1.0; +https://thierrymarteau1973-afk.github.io/noctua-ie/)',
+        Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8',
+        'Accept-Language': 'fr-FR,fr;q=0.9,en;q=0.8'
+      }
     });
     clearTimeout(timer);
     const latencyMs = Date.now() - start;
@@ -142,6 +242,7 @@ async function fetchFeed(source) {
         name: source.name,
         tier: source.tier,
         tierLabel: source.tierLabel,
+        regionHint: source.regionHint,
         url: source.url,
         language: source.language,
         status: 'active',
@@ -149,7 +250,9 @@ async function fetchFeed(source) {
         articles24h: items.length,
         latencyMs
       },
-      relevantItems: items.filter(isRelevantArticle).map((it) => ({ ...it, source }))
+      relevantItems: items
+        .filter((it) => isRelevantArticle(it, source))
+        .map((it) => ({ ...it, source }))
     };
   } catch (err) {
     clearTimeout(timer);
@@ -159,6 +262,7 @@ async function fetchFeed(source) {
         name: source.name,
         tier: source.tier,
         tierLabel: source.tierLabel,
+        regionHint: source.regionHint,
         url: source.url,
         language: source.language,
         status: 'error',
@@ -172,9 +276,21 @@ async function fetchFeed(source) {
   }
 }
 
+async function fetchFeedsInBatches(sources, batchSize = 10) {
+  const allResults = [];
+  for (let i = 0; i < sources.length; i += batchSize) {
+    const batch = sources.slice(i, i + batchSize);
+    const batchRes = await Promise.all(batch.map(fetchFeed));
+    allResults.push(...batchRes);
+  }
+  return allResults;
+}
+
 async function main() {
-  console.log('[Noctua IE] Démarrage de la passe quotidienne OSINT (27 flux RSS + CERT-FR)...');
-  const results = await Promise.all(RSS_SOURCES.map(fetchFeed));
+  console.log(
+    `[Noctua IE] Démarrage de la passe temps réel OSINT (${RSS_SOURCES.length} flux RSS + CERT-FR / CISA / ENISA par lots)...`
+  );
+  const results = await fetchFeedsInBatches(RSS_SOURCES, 10);
 
   const healthList = results.map((r) => r.health);
   const allRelevant = results.flatMap((r) => r.relevantItems);
@@ -190,7 +306,24 @@ async function main() {
   }
 
   const existingIncidentsPath = path.join(DATA_DIR, 'incidents.json');
-  const existingIncidents = JSON.parse(await fs.readFile(existingIncidentsPath, 'utf-8'));
+  const rawExisting = JSON.parse(await fs.readFile(existingIncidentsPath, 'utf-8'));
+  // Zéro fiction & zéro faux positif : ne conserver que les fiches OSINT réelles vérifiées et pertinentes
+  const existingIncidents = rawExisting
+    .filter((i) => {
+      if (i.dataOrigin === 'DEMO_ILLUSTRATION' || !i.primarySource?.url) return false;
+      if (/\$content\.|TitleNoTags/i.test(i.title || '')) return false;
+      if (/CERT-FR|CISA|ENISA/i.test(i.primarySource.mediaName || '')) return true;
+      return isRelevantArticle({ title: i.title || '', description: i.summary || '' }, null);
+    })
+    .map((i) => {
+      const cls = classifyThreatFactual(i.title || '', i.summary || '', '');
+      return {
+        ...i,
+        threatType: /CERT-FR|CISA|ENISA/i.test(i.primarySource?.mediaName || '')
+          ? 'Rançongiciel / Cyberattaque'
+          : cls.threatType
+      };
+    });
   const knownUrls = new Set(existingIncidents.map((i) => i.primarySource?.url));
 
   const addedIncidents = [];
@@ -204,7 +337,8 @@ async function main() {
       new Set(entries.slice(1).map((e) => e.source.name).filter((n) => n !== best.source.name))
     );
     const today = best.publishedAt.slice(0, 10);
-    const isCert = best.source.id === 'rss-certfr';
+    const isOfficial = ALWAYS_RELEVANT_SOURCE_IDS.has(best.source.id);
+    const classification = classifyThreatFactual(best.title, best.description, best.source.id);
     const geoMatch =
       best.source.tier !== 4 ? await geocodeFrenchText(`${best.title} ${best.description}`) : null;
 
@@ -218,22 +352,28 @@ async function main() {
         ? 'Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).'
         : best.description || 'Extrait verbatim non disponible dans le flux RSS — consulter le lien source vérifié.',
       excerptProof: `« ${best.title} »`,
-      targetCompany: isCert ? 'Bulletin officiel CERT-FR (cibles multiples)' : `Fait OSINT (${best.source.name}) — entité à confirmer`,
+      targetCompany: isOfficial
+        ? `Bulletin officiel ${best.source.name}`
+        : `Fait OSINT (${best.source.name}) — entité à confirmer`,
       sirene: {
         siret: 'Non qualifié — vérification Sirene requise',
         siren: 'Non qualifié',
-        denomination: isCert ? 'BULLETIN OFFICIEL CERT-FR' : 'Entité à identifier manuellement',
+        denomination: isOfficial
+          ? `BULLETIN OFFICIEL ${best.source.name.toUpperCase()}`
+          : 'Entité à identifier manuellement',
         nafCode: 'Non qualifié',
         nafLabel: 'Secteur à confirmer via Sirene/INSEE',
-        filiereStrategique: isCert ? 'Cybersécurité & Entreprises (CERT-FR)' : 'Veille OSINT à qualifier',
+        filiereStrategique: isOfficial
+          ? 'Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)'
+          : 'Veille OSINT à qualifier',
         adressePostale: geoMatch
           ? `${geoMatch.commune} (${geoMatch.departmentCode}) — localisation auto geo.api.gouv.fr à confirmer`
           : 'Non communiquée dans le flux RSS — à vérifier via source primaire',
         commune: geoMatch ? geoMatch.commune : 'Non précisée',
         codePostal: '',
         contactPublic: 'Non communiqué en source ouverte',
-        homonymyWarning: !isCert,
-        homonymyNote: !isCert
+        homonymyWarning: !isOfficial,
+        homonymyNote: !isOfficial
           ? 'Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion.'
           : undefined
       },
@@ -251,19 +391,15 @@ async function main() {
         countryCode: best.source.tier === 4 ? 'EU' : 'FR',
         countryName: best.source.tier === 4 ? 'Union européenne' : 'France'
       },
-      threatType: best.title.toLowerCase().includes('drone')
-        ? 'Survol drone / Intrusion site'
-        : 'Rançongiciel / Cyberattaque',
-      severity: isCert ? 'critique' : 'vigilance',
-      sensitivityScore: isCert ? 85 : 70,
-      sensitivityJustification: 'Alerte détectée automatiquement par la passe quotidienne RSS.',
-      modusOperandi: [isCert ? 'Alerte vulnérabilité / CERT-FR' : 'Signal média OSINT à qualifier'],
-      normalizedConcepts: best.title.toLowerCase().includes('drone')
-        ? ['uav_drone']
-        : ['ransomware', 'vulnerability_exploit'],
+      threatType: classification.threatType,
+      severity: isOfficial ? 'critique' : 'vigilance',
+      sensitivityScore: isOfficial ? 85 : 72,
+      sensitivityJustification: 'Alerte factuelle collectée automatiquement (filtrage strict mot entier).',
+      modusOperandi: [classification.modus],
+      normalizedConcepts: classification.concepts,
       suspectedActor: 'Non attribué (source ouverte à recouper)',
       suspectedOrigin: 'Indéterminé',
-      reliability: isCert || secondaryMedia.length >= 1 ? 'CONFIRMÉ / OFFICIEL' : 'À RECOUPER',
+      reliability: isOfficial || secondaryMedia.length >= 1 ? 'CONFIRMÉ / OFFICIEL' : 'À RECOUPER',
       primarySource: {
         mediaName: best.source.name,
         url: best.url,
@@ -274,10 +410,12 @@ async function main() {
       secondaryMedia
     });
 
-    if (addedIncidents.length >= 8) break;
+    if (addedIncidents.length >= 15) break;
   }
 
-  const mergedIncidents = [...addedIncidents, ...existingIncidents].slice(0, 60);
+  const mergedIncidents = [...addedIncidents, ...existingIncidents]
+    .sort((a, b) => Date.parse(b.detectedAt || b.date) - Date.parse(a.detectedAt || a.date))
+    .slice(0, 200);
   await fs.writeFile(path.join(DATA_DIR, 'rss-health.json'), JSON.stringify(healthList, null, 2));
   await fs.writeFile(existingIncidentsPath, JSON.stringify(mergedIncidents, null, 2));
 
