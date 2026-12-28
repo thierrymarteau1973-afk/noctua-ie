@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+  workflow_run:
+    workflows:
+      - "Passe Temps Réel OSINT (RSS 4 niveaux + CERT-FR)"
+      - "Rafraîchissement Hebdomadaire Cartographie Maps & OSINT (Dimanche 23h FR)"
+    types:
+      - completed
   workflow_dispatch:
 
 permissions:

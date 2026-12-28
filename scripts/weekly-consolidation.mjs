@@ -160,8 +160,10 @@ async function main() {
     nafCounts.set(key, cur);
   }
 
-  trends.lastWeeklyPass = new Date().toISOString();
-  trends.generatedAt = new Date().toISOString();
+  const nowIso = new Date().toISOString();
+  trends.lastWeeklyPass = nowIso;
+  trends.mapLastRefreshedAt = nowIso;
+  trends.generatedAt = nowIso;
   trends.totalAnalyzedSources = (trends.totalAnalyzedSources || 600) + gdeltArticles.length;
   trends.topNafSectors = Array.from(nafCounts.values())
     .sort((a, b) => b.count - a.count)

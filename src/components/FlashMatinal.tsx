@@ -1,8 +1,9 @@
 import React from 'react';
-import { Zap, Radar, MapPin, ShieldAlert, FolderPlus, ExternalLink } from 'lucide-react';
+import { Zap, Radar, MapPin, ShieldAlert, FolderPlus, ExternalLink, Calendar } from 'lucide-react';
 import { Incident, TerritorySelection } from '../types';
 import { SpeakButton } from './SpeakButton';
 import { formatFlashMatinalForSpeech } from '../services/speechService';
+import { formatIncidentDateTime } from '../services/customWatchService';
 
 interface FlashMatinalProps {
   items: Incident[];
@@ -63,90 +64,122 @@ export const FlashMatinal: React.FC<FlashMatinalProps> = ({
         </div>
       ) : (
         <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
-          {items.map((inc, idx) => (
-            <div
-              key={inc.id}
-              className="flex flex-col justify-between rounded-xl border-2 border-slate-700 bg-obsidian-900/95 p-3 hover:border-cyan-electric/80 transition-colors"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-mono font-extrabold text-cyan-electric">
-                    FLASH #{idx + 1} · {inc.date}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <SpeakButton speechId={`flash-${inc.id}`} incident={inc} compact />
+          {items.map((inc, idx) => {
+            const isCustom = Boolean(inc.isCustomWatchedSource);
+            return (
+              <div
+                key={inc.id}
+                className={`flex flex-col justify-between rounded-xl border-2 p-3 transition-colors ${
+                  isCustom
+                    ? 'border-red-500 bg-red-950/45 shadow-[0_0_16px_rgba(239,68,68,0.28)]'
+                    : 'border-slate-700 bg-obsidian-900/95 hover:border-cyan-electric/80'
+                }`}
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span
-                      className={`rounded border px-2 py-0.5 text-[11px] font-extrabold uppercase ${
-                        inc.severity === 'critique'
-                          ? 'border-red-400 bg-red-950/80 text-red-100'
-                          : inc.severity === 'vigilance'
-                          ? 'border-amber-400 bg-amber-950/80 text-amber-100'
-                          : 'border-emerald-400 bg-emerald-950/80 text-emerald-100'
+                      className={`inline-flex items-center gap-1 font-mono font-extrabold ${
+                        isCustom ? 'text-red-200' : 'text-cyan-electric'
                       }`}
                     >
-                      {inc.severity}
+                      <Calendar className="w-3 h-3 shrink-0" />
+                      FLASH #{idx + 1} · {formatIncidentDateTime(inc)}
                     </span>
+                    <div className="flex items-center gap-1.5">
+                      <SpeakButton speechId={`flash-${inc.id}`} incident={inc} compact />
+                      {isCustom ? (
+                        <span className="rounded border-2 border-red-300 bg-red-600 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                          SOURCE VEILLÉE
+                        </span>
+                      ) : (
+                        <span
+                          className={`rounded border px-2 py-0.5 text-[11px] font-extrabold uppercase ${
+                            inc.severity === 'critique'
+                              ? 'border-red-400 bg-red-950/80 text-red-100'
+                              : inc.severity === 'vigilance'
+                              ? 'border-amber-400 bg-amber-950/80 text-amber-100'
+                              : 'border-emerald-400 bg-emerald-950/80 text-emerald-100'
+                          }`}
+                        >
+                          {inc.severity}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <h3
+                    className={`mt-1.5 text-sm font-extrabold line-clamp-2 ${
+                      isCustom ? 'text-red-100' : 'text-white'
+                    }`}
+                  >
+                    {inc.title}
+                  </h3>
+
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-300">
+                    <span className="inline-flex items-center gap-1 font-semibold text-slate-100">
+                      <MapPin className={`w-3 h-3 ${isCustom ? 'text-red-300' : 'text-cyan-electric'}`} />
+                      {inc.targetCompany} ({inc.location.departmentCode})
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <ShieldAlert className="w-3 h-3 text-amber-300" />
+                      Sensibilité {inc.sensitivityScore}/100
+                    </span>
+                  </div>
+
+                  <div
+                    className={`mt-2 rounded-lg border-2 px-2.5 py-1.5 text-[11px] ${
+                      isCustom
+                        ? 'border-red-400 bg-red-600/35'
+                        : 'border-slate-700/80 bg-obsidian-950'
+                    }`}
+                  >
+                    <a
+                      href={inc.primarySource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-1 font-extrabold underline break-all ${
+                        isCustom
+                          ? 'text-white hover:text-red-100'
+                          : 'text-cyan-electric hover:text-cyan-200'
+                      }`}
+                    >
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                      <span>
+                        {inc.primarySource.mediaName} — {inc.primarySource.url}
+                      </span>
+                    </a>
                   </div>
                 </div>
 
-                <h3 className="mt-1.5 text-sm font-extrabold text-white line-clamp-2">
-                  {inc.title}
-                </h3>
-
-                <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-300">
-                  <span className="inline-flex items-center gap-1 font-semibold text-slate-100">
-                    <MapPin className="w-3 h-3 text-cyan-electric" />
-                    {inc.targetCompany} ({inc.location.departmentCode})
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <ShieldAlert className="w-3 h-3 text-amber-300" />
-                    Sensibilité {inc.sensitivityScore}/100
-                  </span>
-                </div>
-
-                <div className="mt-2 rounded-lg border border-slate-700/80 bg-obsidian-950 px-2.5 py-1.5 text-[11px]">
-                  <a
-                    href={inc.primarySource.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-bold text-cyan-electric underline hover:text-cyan-200 break-all"
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onSelectIncident(inc)}
+                    className="stitch-btn flex-1 py-1.5 text-xs"
                   >
-                    <ExternalLink className="w-3 h-3 shrink-0" />
-                    <span>
-                      {inc.primarySource.mediaName} — {inc.primarySource.url}
-                    </span>
-                  </a>
+                    Ouvrir le signet
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onAssignToDossier(inc)}
+                    className="stitch-btn border-emerald-500/80 py-1.5 text-xs text-emerald-100 hover:border-emerald-300"
+                    title="Classer dans un dossier existant ou créer un nouveau dossier"
+                  >
+                    <FolderPlus className="w-3.5 h-3.5 text-emerald-300" />
+                    + Dossier
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onScreenIncident(inc)}
+                    className="stitch-btn-primary py-1.5 text-xs"
+                  >
+                    <Radar className="w-3.5 h-3.5 text-cyan-electric" />
+                    Cribler
+                  </button>
                 </div>
               </div>
-
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onSelectIncident(inc)}
-                  className="stitch-btn flex-1 py-1.5 text-xs"
-                >
-                  Ouvrir le signet
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onAssignToDossier(inc)}
-                  className="stitch-btn border-emerald-500/80 py-1.5 text-xs text-emerald-100 hover:border-emerald-300"
-                  title="Classer dans un dossier existant ou créer un nouveau dossier"
-                >
-                  <FolderPlus className="w-3.5 h-3.5 text-emerald-300" />
-                  + Dossier
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onScreenIncident(inc)}
-                  className="stitch-btn-primary py-1.5 text-xs"
-                >
-                  <Radar className="w-3.5 h-3.5 text-cyan-electric" />
-                  Cribler
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </section>

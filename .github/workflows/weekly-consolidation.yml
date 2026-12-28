@@ -1,37 +1,65 @@
-name: Passe Hebdomadaire OSINT (GDELT UE + Sirene INSEE + Tendances)
+name: Rafraîchissement Hebdomadaire Cartographie Maps & OSINT (Dimanche 23h FR)
 
 on:
   schedule:
-    # Exécution automatique chaque lundi matin à 04h00 UTC
-    - cron: '0 4 * * 1'
+    # Tous les dimanches à 23h00 heure française (21h UTC en heure d'été CEST, 22h UTC en heure d'hiver CET)
+    - cron: '0 21 * * 0'
+    - cron: '0 22 * * 0'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: weekly-map-refresh
+  cancel-in-progress: false
+
 jobs:
   weekly-consolidation:
     runs-on: ubuntu-latest
     steps:
+      - name: Vérifier l'heure exacte de Paris (Dimanche 23h00 heure française)
+        id: paris_gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Déclenchement manuel autorisé."
+            exit 0
+          fi
+          PARIS_HOUR=$(TZ='Europe/Paris' date +%H)
+          PARIS_DOW=$(TZ='Europe/Paris' date +%u)
+          echo "Heure de Paris actuelle : jour=$PARIS_DOW, heure=${PARIS_HOUR}h"
+          if [ "$PARIS_DOW" = "7" ] && [ "$PARIS_HOUR" = "23" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Créneau hors 23h00 heure française (changement heure été/hiver) — ignoré proprement."
+          fi
+
       - name: Récupérer le dépôt
+        if: steps.paris_gate.outputs.run == 'true'
         uses: actions/checkout@v4
 
       - name: Configurer Node.js 20
+        if: steps.paris_gate.outputs.run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Exécuter la consolidation hebdomadaire (GDELT + Sirene + Tendances)
+      - name: Exécuter le rafraîchissement cartographique & consolidation hebdomadaire (GDELT + Sirene + Maps)
+        if: steps.paris_gate.outputs.run == 'true'
         run: node scripts/weekly-consolidation.mjs
 
       - name: Enregistrer les fichiers JSON consolidés
+        if: steps.paris_gate.outputs.run == 'true'
         run: |
           git config user.name "Noctua IE Bot"
           git config user.email "noctua-ie-bot@users.noreply.github.com"
           git add public/data/incidents.json public/data/trends.json
           if git diff --staged --quiet; then
-            echo "Aucune modification lors de la consolidation hebdomadaire."
+            echo "Aucune modification lors du rafraîchissement hebdomadaire."
           else
-            git commit -m "chore(veille): consolidation hebdomadaire GDELT & Sirene"
+            git commit -m "chore(maps-veille): rafraîchissement cartographie Maps & OSINT (dimanche 23h FR)"
+            git pull --rebase origin main
             git push
           fi

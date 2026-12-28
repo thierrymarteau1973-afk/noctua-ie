@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { CalendarClock, BarChart3, Layers, Radar, MapPin, ShieldCheck, FolderPlus, ExternalLink } from 'lucide-react';
 import { Incident, TrendsData } from '../../types';
 import { SpeakButton } from '../SpeakButton';
+import { formatIncidentDateTime, formatParisTime, getIncidentTimestamp } from '../../services/customWatchService';
 
 interface TrendsTimelineTabProps {
   incidents: Incident[];
@@ -25,7 +26,7 @@ export const TrendsTimelineTab: React.FC<TrendsTimelineTabProps> = ({
       selectedCampaign === 'ALL'
         ? incidents
         : incidents.filter((inc) => inc.campaignTag === selectedCampaign);
-    return [...base].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    return [...base].sort((a, b) => getIncidentTimestamp(b) - getIncidentTimestamp(a));
   }, [incidents, selectedCampaign]);
 
   const maxWeeklyTotal = useMemo(() => {
@@ -70,12 +71,12 @@ export const TrendsTimelineTab: React.FC<TrendsTimelineTabProps> = ({
         </div>
 
         <div className="stitch-panel p-4">
-          <div className="text-xs font-bold uppercase text-slate-400">Dernières passes automatiques</div>
+          <div className="text-xs font-bold uppercase text-slate-400">Passes auto &amp; Maps (dim. 23h FR)</div>
           <div className="mt-1 text-xs font-mono font-bold text-white">
-            Quotidienne : {trends ? new Date(trends.lastDailyPass).toLocaleDateString('fr-FR') : '23/12/2026'}
+            Fil RSS : {trends ? formatParisTime(trends.lastDailyPass) : 'Temps réel'}
           </div>
           <div className="mt-0.5 text-xs font-mono text-cyan-electric">
-            Hebdo GDELT : {trends ? new Date(trends.lastWeeklyPass).toLocaleDateString('fr-FR') : '21/12/2026'}
+            Maps / Hebdo : {trends ? formatParisTime(trends.mapLastRefreshedAt || trends.lastWeeklyPass) : 'Dim. 23h00 FR'}
           </div>
         </div>
       </div>
@@ -214,89 +215,119 @@ export const TrendsTimelineTab: React.FC<TrendsTimelineTabProps> = ({
 
         {/* Frise chronologique verticale structurée */}
         <div className="relative mt-5 space-y-3 border-l-2 border-cyan-electric/60 pl-5">
-          {sortedTimeline.map((inc) => (
-            <div
-              key={inc.id}
-              className="relative rounded-xl border-2 border-slate-700 bg-obsidian-900 p-3.5 hover:border-cyan-electric/80 transition-colors"
-            >
-              <span
-                className={`absolute -left-[27px] top-4 h-3.5 w-3.5 rounded-full border-2 border-obsidian-950 ${
-                  inc.severity === 'critique'
-                    ? 'bg-red-500'
-                    : inc.severity === 'vigilance'
-                    ? 'bg-amber-400'
-                    : 'bg-emerald-400'
+          {sortedTimeline.map((inc) => {
+            const isCustom = Boolean(inc.isCustomWatchedSource);
+            return (
+              <div
+                key={inc.id}
+                className={`relative rounded-xl border-2 p-3.5 transition-colors ${
+                  isCustom
+                    ? 'border-red-500 bg-red-950/40'
+                    : 'border-slate-700 bg-obsidian-900 hover:border-cyan-electric/80'
                 }`}
-              />
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded border border-cyan-electric/60 bg-cyan-950/60 px-2 py-0.5 font-mono font-extrabold text-cyan-200">
-                    {inc.date}
-                  </span>
-                  <span className="font-extrabold text-white">{inc.targetCompany}</span>
-                  <span className="inline-flex items-center gap-1 text-slate-300">
-                    <MapPin className="w-3 h-3 text-cyan-electric" />
-                    {inc.location.departmentName}
-                  </span>
-                  {inc.campaignTag && (
-                    <span className="rounded border border-amber-400/70 bg-amber-950/50 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-200">
-                      {inc.campaignTag}
+              >
+                <span
+                  className={`absolute -left-[27px] top-4 h-3.5 w-3.5 rounded-full border-2 border-obsidian-950 ${
+                    isCustom || inc.severity === 'critique'
+                      ? 'bg-red-500'
+                      : inc.severity === 'vigilance'
+                      ? 'bg-amber-400'
+                      : 'bg-emerald-400'
+                  }`}
+                />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span
+                      className={`rounded border px-2 py-0.5 font-mono font-extrabold ${
+                        isCustom
+                          ? 'border-red-400 bg-red-600/35 text-red-100'
+                          : 'border-cyan-electric/60 bg-cyan-950/60 text-cyan-200'
+                      }`}
+                    >
+                      {formatIncidentDateTime(inc)}
+                    </span>
+                    {isCustom && (
+                      <span className="rounded border border-red-300 bg-red-600 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                        SOURCE VEILLÉE
+                      </span>
+                    )}
+                    <span className={`font-extrabold ${isCustom ? 'text-red-200' : 'text-white'}`}>
+                      {inc.targetCompany}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-slate-300">
+                      <MapPin className={`w-3 h-3 ${isCustom ? 'text-red-300' : 'text-cyan-electric'}`} />
+                      {inc.location.departmentName}
+                    </span>
+                    {inc.campaignTag && (
+                      <span className="rounded border border-amber-400/70 bg-amber-950/50 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-200">
+                        {inc.campaignTag}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <SpeakButton speechId={`timeline-${inc.id}`} incident={inc} compact />
+                    <button
+                      type="button"
+                      onClick={() => onOpenAssignDossier(inc)}
+                      className="stitch-btn border-emerald-500/80 py-1 px-2.5 text-xs text-emerald-100 hover:border-emerald-300"
+                    >
+                      <FolderPlus className="w-3.5 h-3.5 text-emerald-300" />
+                      + Dossier
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onInspectIncident(inc)}
+                      className="stitch-btn py-1 px-2.5 text-xs"
+                    >
+                      Ouvrir sur la carte
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onScreenIncident(inc)}
+                      className="stitch-btn-primary py-1 px-2.5 text-xs"
+                    >
+                      <Radar className="w-3.5 h-3.5 text-cyan-electric" />
+                      Cribler
+                    </button>
+                  </div>
+                </div>
+
+                <p className={`mt-1.5 text-xs font-bold ${isCustom ? 'text-red-100' : 'text-slate-100'}`}>
+                  {inc.title}
+                </p>
+                <p className="mt-0.5 text-[11px] text-slate-300">
+                  NAF {inc.sirene.nafCode} · {inc.threatType} · Sensibilité {inc.sensitivityScore}/100
+                </p>
+                <div
+                  className={`mt-1.5 flex flex-wrap items-center gap-2 text-[11px] ${
+                    isCustom ? 'rounded-lg border border-red-400 bg-red-600/35 px-2.5 py-1.5' : ''
+                  }`}
+                >
+                  <a
+                    href={inc.primarySource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1 font-extrabold underline break-all ${
+                      isCustom
+                        ? 'text-white hover:text-red-100'
+                        : 'text-cyan-electric hover:text-cyan-200'
+                    }`}
+                  >
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                    <span>
+                      Source : {inc.primarySource.mediaName} — {inc.primarySource.url}
+                    </span>
+                  </a>
+                  {inc.secondaryMedia.length > 0 && (
+                    <span className="text-[10px] text-slate-400">
+                      (information également reprise par {inc.secondaryMedia.join(', ')})
                     </span>
                   )}
                 </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <SpeakButton speechId={`timeline-${inc.id}`} incident={inc} compact />
-                  <button
-                    type="button"
-                    onClick={() => onOpenAssignDossier(inc)}
-                    className="stitch-btn border-emerald-500/80 py-1 px-2.5 text-xs text-emerald-100 hover:border-emerald-300"
-                  >
-                    <FolderPlus className="w-3.5 h-3.5 text-emerald-300" />
-                    + Dossier
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onInspectIncident(inc)}
-                    className="stitch-btn py-1 px-2.5 text-xs"
-                  >
-                    Ouvrir sur la carte
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onScreenIncident(inc)}
-                    className="stitch-btn-primary py-1 px-2.5 text-xs"
-                  >
-                    <Radar className="w-3.5 h-3.5 text-cyan-electric" />
-                    Cribler
-                  </button>
-                </div>
               </div>
-
-              <p className="mt-1.5 text-xs font-semibold text-slate-100">{inc.title}</p>
-              <p className="mt-0.5 text-[11px] text-slate-300">
-                NAF {inc.sirene.nafCode} · {inc.threatType} · Sensibilité {inc.sensitivityScore}/100
-              </p>
-              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px]">
-                <a
-                  href={inc.primarySource.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-bold text-cyan-electric underline hover:text-cyan-200 break-all"
-                >
-                  <ExternalLink className="w-3 h-3 shrink-0" />
-                  <span>
-                    Source : {inc.primarySource.mediaName} — {inc.primarySource.url}
-                  </span>
-                </a>
-                {inc.secondaryMedia.length > 0 && (
-                  <span className="text-[10px] text-slate-400">
-                    (information également reprise par {inc.secondaryMedia.join(', ')})
-                  </span>
-                )}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>

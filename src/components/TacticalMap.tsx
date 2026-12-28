@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { RefreshCw, CalendarClock } from 'lucide-react';
 import { Incident, TerritorySelection } from '../types';
 import { filterIncidentsByTerritory } from '../services/correlationEngine';
+import { formatIncidentDateTime, formatParisTime } from '../services/customWatchService';
 
 type GoogleMapStyle = 'dark' | 'roadmap' | 'hybrid';
 
@@ -26,6 +28,10 @@ interface TacticalMapProps {
   onSelectIncident: (incident: Incident) => void;
   geojson: GeoCollection | null;
   heightClass?: string;
+  mapRefreshNonce?: number;
+  mapLastRefreshedAt?: string | null;
+  nextMapRefreshLabel?: string;
+  onManualMapRefresh?: () => void;
 }
 
 const WORLD_RING: L.LatLngExpression[] = [
@@ -70,7 +76,11 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
   selectedIncidentId,
   onSelectIncident,
   geojson,
-  heightClass = 'h-[540px]'
+  heightClass = 'h-[540px]',
+  mapRefreshNonce = 0,
+  mapLastRefreshedAt = null,
+  nextMapRefreshLabel = 'Dimanche à 23h00 (FR)',
+  onManualMapRefresh
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -126,7 +136,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
 
     const lyrs = mapStyle === 'hybrid' ? 'y' : 'm';
     const tileLayer = L.tileLayer(
-      `https://mt{s}.google.com/vt/lyrs=${lyrs}&x={x}&y={y}&z={z}&hl=fr`,
+      `https://mt{s}.google.com/vt/lyrs=${lyrs}&x={x}&y={y}&z={z}&hl=fr&nc=${mapRefreshNonce}`,
       {
         subdomains: ['0', '1', '2', '3'],
         maxZoom: 20,
@@ -138,7 +148,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
     tileLayer.addTo(map);
     tileLayer.bringToBack();
     tileLayerRef.current = tileLayer;
-  }, [mapStyle]);
+  }, [mapStyle, mapRefreshNonce]);
 
   // Mise à jour du focus cartographique avec effet projecteur / mise en grisé hors périmètre
   useEffect(() => {
@@ -273,7 +283,8 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
 
       marker.bindTooltip(
         `<div style="min-width:190px;">
-          <div style="font-weight:800;color:#00E5FF;font-size:11px;">${inc.targetCompany}</div>
+          <div style="font-weight:800;color:${inc.isCustomWatchedSource ? '#FCA5A5' : '#00E5FF'};font-size:11px;">${inc.targetCompany}</div>
+          <div style="font-size:10px;color:#93C5FD;margin-top:1px;">${formatIncidentDateTime(inc)}</div>
           <div style="font-size:11px;color:#F8FAFC;margin-top:2px;">${inc.threatType}</div>
           <div style="font-size:10px;color:#CBD5E1;margin-top:2px;">${inc.location.departmentName} · Indice ${inc.sensitivityScore}/100</div>
           <div style="font-size:10px;color:#94A3B8;margin-top:3px;">Cliquer pour ouvrir le signet détaillé</div>
@@ -317,23 +328,41 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
         ))}
       </div>
 
-      {/* Légende tactique en surimpression */}
-      <div className="pointer-events-none absolute bottom-3 left-3 z-[400] flex flex-wrap items-center gap-3 rounded-lg border border-slate-600/90 bg-obsidian-900/92 px-3 py-1.5 text-[11px] font-semibold text-slate-100 backdrop-blur-sm">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-full border border-red-200 bg-red-500" />
-          Critique
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-full border border-amber-200 bg-amber-500" />
-          Vigilance
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-full border border-emerald-200 bg-emerald-500" />
-          Confirmé / Suivi
-        </span>
-        <span className="border-l border-slate-600 pl-3 text-cyan-electric">
-          Zone hors périmètre grisée automatiquement
-        </span>
+      {/* Légende tactique + Statut rafraîchissement automatique Dimanche 23h heure française */}
+      <div className="absolute bottom-3 left-3 right-3 z-[400] flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-3 rounded-lg border border-slate-600/90 bg-obsidian-900/92 px-3 py-1.5 text-[11px] font-semibold text-slate-100 backdrop-blur-sm">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-3 w-3 rounded-full border border-red-200 bg-red-500" />
+            Critique / Source veillée
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-3 w-3 rounded-full border border-amber-200 bg-amber-500" />
+            Vigilance
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-3 w-3 rounded-full border border-emerald-200 bg-emerald-500" />
+            Confirmé / Suivi
+          </span>
+        </div>
+
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-lg border border-cyan-electric/60 bg-obsidian-900/95 px-2.5 py-1 text-[11px] font-bold text-slate-100 backdrop-blur-sm">
+          <CalendarClock className="w-3.5 h-3.5 text-cyan-electric shrink-0" />
+          <span>
+            Maps MAJ auto : <strong className="text-cyan-electric">{nextMapRefreshLabel}</strong>
+            {mapLastRefreshedAt ? ` · Dernière : ${formatParisTime(mapLastRefreshedAt)}` : ''}
+          </span>
+          {onManualMapRefresh && (
+            <button
+              type="button"
+              onClick={onManualMapRefresh}
+              className="inline-flex items-center gap-1 rounded border border-cyan-electric/80 bg-cyan-500/20 px-2 py-0.5 text-[10px] font-extrabold text-white hover:bg-cyan-500/35 cursor-pointer"
+              title="Rafraîchir immédiatement les tuiles Google Maps et les marqueurs"
+            >
+              <RefreshCw className="w-3 h-3 text-cyan-electric" />
+              Rafraîchir Maps
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

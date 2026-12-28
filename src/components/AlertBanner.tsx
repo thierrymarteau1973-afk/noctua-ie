@@ -1,7 +1,8 @@
 import React from 'react';
-import { BellRing, CheckCircle2, XCircle, ExternalLink } from 'lucide-react';
+import { BellRing, CheckCircle2, XCircle, ExternalLink, Calendar } from 'lucide-react';
 import { DossierAlert } from '../types';
 import { SpeakButton } from './SpeakButton';
+import { formatIncidentDateTime } from '../services/customWatchService';
 
 interface AlertBannerProps {
   alerts: DossierAlert[];
@@ -42,6 +43,10 @@ export const AlertBanner: React.FC<AlertBannerProps> = ({
               )}
             </div>
             <p className="mt-0.5 text-xs sm:text-sm text-slate-100">
+              <span className="mr-1.5 inline-flex items-center gap-1 rounded border border-cyan-electric/50 bg-cyan-950/60 px-1.5 py-0.5 font-mono text-[11px] font-bold text-cyan-electric">
+                <Calendar className="w-3 h-3" />
+                {formatIncidentDateTime(top.incident)}
+              </span>
               <strong className="text-white">{top.incident.targetCompany}</strong> (
               {top.incident.location.departmentName}) — {top.incident.title}{' '}
               <a

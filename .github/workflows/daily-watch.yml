@@ -1,13 +1,17 @@
-name: Passe Quotidienne OSINT (RSS 4 niveaux + CERT-FR)
+name: Passe Temps Réel OSINT (RSS 4 niveaux + CERT-FR)
 
 on:
   schedule:
-    # Exécution automatique chaque matin à 05h00 UTC (06h00/07h00 heure de Paris)
-    - cron: '0 5 * * *'
+    # Exécution automatique toutes les 30 minutes pour un fil d'actualité en continu
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: osint-realtime-watch
+  cancel-in-progress: false
 
 jobs:
   daily-osint:
@@ -21,7 +25,7 @@ jobs:
         with:
           node-version: 20
 
-      - name: Exécuter la veille quotidienne (RSS 4 niveaux + CERT-FR + santé des flux)
+      - name: Exécuter la veille temps réel (RSS 4 niveaux + CERT-FR + santé des flux)
         run: node scripts/daily-watch.mjs
 
       - name: Enregistrer les fichiers JSON mis à jour
@@ -30,8 +34,9 @@ jobs:
           git config user.email "noctua-ie-bot@users.noreply.github.com"
           git add public/data/incidents.json public/data/rss-health.json public/data/trends.json
           if git diff --staged --quiet; then
-            echo "Aucune mise à jour JSON aujourd'hui."
+            echo "Aucune mise à jour JSON sur cette passe."
           else
-            git commit -m "chore(veille): mise à jour quotidienne RSS & CERT-FR"
+            git commit -m "chore(veille): actualisation temps réel RSS & CERT-FR"
+            git pull --rebase origin main
             git push
           fi

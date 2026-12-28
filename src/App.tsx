@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AiConfig,
   Dossier,
@@ -6,7 +6,8 @@ import {
   RssFeedHealth,
   TabId,
   TerritorySelection,
-  TrendsData
+  TrendsData,
+  WatchedUrlSource
 } from './types';
 import { Header } from './components/Header';
 import { AlertBanner } from './components/AlertBanner';
@@ -15,6 +16,7 @@ import { BriefingView } from './components/BriefingView';
 import { AssignToDossierModal } from './components/AssignToDossierModal';
 import { InstallShortcutModal } from './components/InstallShortcutModal';
 import { AuthGateModal } from './components/AuthGateModal';
+import { WatchedSourcesModal } from './components/WatchedSourcesModal';
 import { WatchMapTab } from './components/tabs/WatchMapTab';
 import { SearchScreenTab } from './components/tabs/SearchScreenTab';
 import { DossiersTab } from './components/tabs/DossiersTab';
@@ -23,7 +25,17 @@ import { ConfigAiTab } from './components/tabs/ConfigAiTab';
 import { computeDossierAlerts, correlateIncident } from './services/correlationEngine';
 import { DEFAULT_AI_CONFIG } from './services/aiRelay';
 import { exportDossierPdf } from './services/pdfExport';
-import { hasValidSourceUrl } from './services/factGuard';
+import {
+  fetchCustomWatchedSource,
+  fetchLiveOsintData,
+  getIncidentTimestamp,
+  getParisMapRefreshSchedule,
+  loadWatchedIncidents,
+  loadWatchedSources,
+  markParisMapRefreshed,
+  saveWatchedIncidents,
+  saveWatchedSources
+} from './services/customWatchService';
 import {
   clearActiveSession,
   loadActiveSession,
@@ -113,7 +125,46 @@ export function App() {
   });
   const [multiFilters, setMultiFilters] = useState<MultiCriteriaFilters>(EMPTY_MULTI_FILTERS);
 
-  const [incidents, setIncidents] = useState<Incident[]>([]);
+  const [baseIncidents, setBaseIncidents] = useState<Incident[]>([]);
+  const [watchedSources, setWatchedSources] = useState<WatchedUrlSource[]>(() =>
+    session ? loadWatchedSources(session.userKey) : []
+  );
+  const [watchedIncidents, setWatchedIncidents] = useState<Incident[]>(() =>
+    session ? loadWatchedIncidents(session.userKey) : []
+  );
+  const [showWatchedSourcesModal, setShowWatchedSourcesModal] = useState(false);
+  const [isLiveSyncing, setIsLiveSyncing] = useState(false);
+  const [lastLiveSyncAt, setLastLiveSyncAt] = useState<string | null>(null);
+
+  const initialMapSchedule = useMemo(() => getParisMapRefreshSchedule(), []);
+  const [mapRefreshNonce, setMapRefreshNonce] = useState<number>(1);
+  const [mapLastRefreshedAt, setMapLastRefreshedAt] = useState<string | null>(
+    initialMapSchedule.lastRefreshIso
+  );
+  const [nextMapRefreshLabel, setNextMapRefreshLabel] = useState<string>(
+    initialMapSchedule.nextRefreshLabel
+  );
+
+  const watchedSourcesRef = useRef<WatchedUrlSource[]>(watchedSources);
+  watchedSourcesRef.current = watchedSources;
+
+  // Fusion temps réel : publications des URLs veillées (mises en évidence en rouge) + flux OSINT
+  const incidents = useMemo(() => {
+    const enabledIds = new Set(watchedSources.filter((s) => s.enabled).map((s) => s.id));
+    const activeWatched = watchedIncidents.filter(
+      (i) => !i.watchedSourceId || enabledIds.has(i.watchedSourceId)
+    );
+    const seenUrls = new Set<string>();
+    const merged: Incident[] = [];
+    for (const item of [...activeWatched, ...baseIncidents]) {
+      const key = item.primarySource?.url?.trim().toLowerCase();
+      if (!key || seenUrls.has(key)) continue;
+      seenUrls.add(key);
+      merged.push(item);
+    }
+    return merged.sort((a, b) => getIncidentTimestamp(b) - getIncidentTimestamp(a));
+  }, [watchedSources, watchedIncidents, baseIncidents]);
+
   const [rssHealth, setRssHealth] = useState<RssFeedHealth[]>([]);
   const [trends, setTrends] = useState<TrendsData | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -178,54 +229,192 @@ export function App() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstallModal, setShowInstallModal] = useState(false);
 
-  // Rechargement isolé des dossiers et préférences à chaque changement de session email
+  // Rechargement isolé des dossiers, sources veillées et préférences à chaque changement de session
   useEffect(() => {
     if (!session) return;
     setDossiers(loadDossiersForUser(session.userKey));
     setAiConfig(
       loadAiConfigForUser(session.userKey, session.email, session.displayName, session.serviceUnit)
     );
+    setWatchedSources(loadWatchedSources(session.userKey));
+    setWatchedIncidents(loadWatchedIncidents(session.userKey));
     setSelectedIncident(null);
     setScreenedIncident(null);
     setAssigningIncident(null);
   }, [session?.userKey]);
 
-  // Chargement des données statiques JSON alimentées par GitHub Actions
+  // Sauvegarde locale isolée des sources URL veillées et de leurs publications
   useEffect(() => {
-    const loadAll = async () => {
-      try {
-        const [incRes, rssRes, trRes, geoRes] = await Promise.all([
-          fetch('./data/incidents.json'),
-          fetch('./data/rss-health.json'),
-          fetch('./data/trends.json'),
-          fetch('./data/territories.geojson.json')
-        ]);
+    if (!session) return;
+    saveWatchedSources(session.userKey, watchedSources);
+  }, [watchedSources, session]);
 
-        if (!incRes.ok || !rssRes.ok || !trRes.ok || !geoRes.ok) {
-          throw new Error('Impossible de charger les fichiers de veille JSON.');
+  useEffect(() => {
+    if (!session) return;
+    saveWatchedIncidents(session.userKey, watchedIncidents);
+  }, [watchedIncidents, session]);
+
+  // Collecte temps réel des URLs personnalisées (médias, sites, blogs, RSS)
+  const scanWatchedSources = useCallback(async (sourcesToScan: WatchedUrlSource[]) => {
+    const activeList = sourcesToScan.filter((s) => s.enabled);
+    if (activeList.length === 0) return;
+
+    const results = await Promise.all(
+      activeList.map(async (src) => {
+        const res = await fetchCustomWatchedSource(src);
+        return { srcId: src.id, res };
+      })
+    );
+
+    const nowIso = new Date().toISOString();
+    const resById = new Map(results.map((r) => [r.srcId, r.res]));
+
+    setWatchedSources((prev) =>
+      prev.map((s) => {
+        const r = resById.get(s.id);
+        if (!r) return s;
+        return {
+          ...s,
+          lastCheckedAt: nowIso,
+          lastStatus: r.ok ? 'ok' : 'error',
+          lastMessage: r.message,
+          articlesFound: r.ok ? r.incidents.length : s.articlesFound
+        };
+      })
+    );
+
+    const collected: Incident[] = [];
+    for (const r of results) {
+      if (r.res.ok && r.res.incidents.length > 0) {
+        collected.push(...r.res.incidents);
+      }
+    }
+
+    if (collected.length > 0) {
+      setWatchedIncidents((prev) => {
+        const byUrl = new Map<string, Incident>();
+        for (const inc of [...collected, ...prev]) {
+          const u = inc.primarySource.url.toLowerCase();
+          if (!byUrl.has(u)) byUrl.set(u, inc);
         }
+        return Array.from(byUrl.values())
+          .sort((a, b) => getIncidentTimestamp(b) - getIncidentTimestamp(a))
+          .slice(0, 150);
+      });
+    }
+  }, []);
 
-        const [incData, rssData, trData, geoData] = await Promise.all([
-          incRes.json(),
-          rssRes.json(),
-          trRes.json(),
-          geoRes.json()
-        ]);
+  // Synchronisation temps réel complète (OSINT GitHub + URLs veillées utilisateur)
+  const refreshAllLiveFeeds = useCallback(async () => {
+    setIsLiveSyncing(true);
+    try {
+      const live = await fetchLiveOsintData();
+      if (live.incidents.length > 0) {
+        setBaseIncidents(live.incidents);
+      }
+      if (live.rssHealth.length > 0) {
+        setRssHealth(live.rssHealth);
+      }
+      if (live.trends) {
+        setTrends(live.trends);
+        if (live.trends.mapLastRefreshedAt) {
+          setMapLastRefreshedAt((prev) => prev || live.trends?.mapLastRefreshedAt || null);
+        }
+      }
+      setLastLiveSyncAt(live.syncedAt);
+      setLoadingError(null);
 
-        // Règle non négociable : toute information sans URL source cliquable valide est écartée
-        const verifiedWithUrl = Array.isArray(incData)
-          ? (incData as Incident[]).filter(hasValidSourceUrl)
-          : [];
-        setIncidents(verifiedWithUrl);
-        setRssHealth(rssData);
-        setTrends(trData);
-        setGeojson(geoData);
-      } catch (err) {
-        setLoadingError((err as Error).message);
+      if (watchedSourcesRef.current.length > 0) {
+        await scanWatchedSources(watchedSourcesRef.current);
+      }
+    } catch (err) {
+      setLoadingError((err as Error).message);
+    } finally {
+      setIsLiveSyncing(false);
+    }
+  }, [scanWatchedSources]);
+
+  const reloadGeoJson = useCallback(async () => {
+    try {
+      const geoRes = await fetch(`./data/territories.geojson.json?t=${Date.now()}`, {
+        cache: 'no-store'
+      });
+      if (geoRes.ok) {
+        setGeojson(await geoRes.json());
+      }
+    } catch {
+      // ignore offline geojson error
+    }
+  }, []);
+
+  // Chargement initial + actualisation temps réel automatique toutes les 2 minutes
+  useEffect(() => {
+    reloadGeoJson();
+    refreshAllLiveFeeds();
+
+    const liveInterval = window.setInterval(() => {
+      refreshAllLiveFeeds();
+    }, 120_000);
+
+    return () => window.clearInterval(liveInterval);
+  }, [reloadGeoJson, refreshAllLiveFeeds]);
+
+  // Rafraîchissement automatique de la cartographie Google Maps tous les dimanches à 23h00 (heure française)
+  useEffect(() => {
+    const checkSunday23hParis = () => {
+      const sched = getParisMapRefreshSchedule();
+      setNextMapRefreshLabel(sched.nextRefreshLabel);
+      if (sched.shouldAutoRefreshNow) {
+        const refreshedIso = markParisMapRefreshed(sched.currentSlotKey);
+        setMapLastRefreshedAt(refreshedIso);
+        setMapRefreshNonce((n) => n + 1);
+        reloadGeoJson();
+        refreshAllLiveFeeds();
       }
     };
-    loadAll();
-  }, []);
+
+    checkSunday23hParis();
+    const timer = window.setInterval(checkSunday23hParis, 60_000);
+    return () => window.clearInterval(timer);
+  }, [reloadGeoJson, refreshAllLiveFeeds]);
+
+  const handleManualMapRefresh = useCallback(() => {
+    const refreshedIso = markParisMapRefreshed();
+    setMapLastRefreshedAt(refreshedIso);
+    setMapRefreshNonce((n) => n + 1);
+    reloadGeoJson();
+    refreshAllLiveFeeds();
+  }, [reloadGeoJson, refreshAllLiveFeeds]);
+
+  const handleAddWatchedSource = async (payload: {
+    name: string;
+    url: string;
+    kind: WatchedUrlSource['kind'];
+  }) => {
+    const newSource: WatchedUrlSource = {
+      id: `watch-${Date.now()}`,
+      name: payload.name,
+      url: payload.url,
+      kind: payload.kind,
+      addedAt: new Date().toISOString(),
+      lastStatus: 'pending',
+      articlesFound: 0,
+      enabled: true
+    };
+    setWatchedSources((prev) => [newSource, ...prev]);
+    await scanWatchedSources([newSource]);
+  };
+
+  const handleToggleWatchedSource = (id: string) => {
+    setWatchedSources((prev) =>
+      prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s))
+    );
+  };
+
+  const handleDeleteWatchedSource = (id: string) => {
+    setWatchedSources((prev) => prev.filter((s) => s.id !== id));
+    setWatchedIncidents((prev) => prev.filter((i) => i.watchedSourceId !== id));
+  };
 
   // Capture de l'événement d'installation PWA Windows (Chrome / Edge)
   useEffect(() => {
@@ -436,6 +625,18 @@ export function App() {
         />
       )}
 
+      {showWatchedSourcesModal && (
+        <WatchedSourcesModal
+          sources={watchedSources}
+          scanning={isLiveSyncing}
+          onAddSource={handleAddWatchedSource}
+          onToggleSource={handleToggleWatchedSource}
+          onDeleteSource={handleDeleteWatchedSource}
+          onScanNow={() => scanWatchedSources(watchedSources)}
+          onClose={() => setShowWatchedSourcesModal(false)}
+        />
+      )}
+
       {assigningIncident && (
         <AssignToDossierModal
           incident={assigningIncident}
@@ -473,6 +674,8 @@ export function App() {
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         alertCount={dossierAlerts.length}
+        watchedSourcesCount={watchedSources.filter((s) => s.enabled).length}
+        onOpenWatchedSources={() => setShowWatchedSourcesModal(true)}
         onOpenBriefing={() => setBriefingMode(true)}
         canInstallPwa={Boolean(deferredPrompt)}
         onInstallPwa={handleInstallButtonClick}
@@ -516,6 +719,15 @@ export function App() {
             onAddToDossier={handleAttachIncident}
             onOpenAssignDossier={setAssigningIncident}
             geojson={geojson}
+            lastLiveSyncAt={lastLiveSyncAt}
+            isLiveSyncing={isLiveSyncing}
+            onRefreshLiveFeed={refreshAllLiveFeeds}
+            watchedSourcesCount={watchedSources.filter((s) => s.enabled).length}
+            onOpenWatchedSources={() => setShowWatchedSourcesModal(true)}
+            mapRefreshNonce={mapRefreshNonce}
+            mapLastRefreshedAt={mapLastRefreshedAt}
+            nextMapRefreshLabel={nextMapRefreshLabel}
+            onManualMapRefresh={handleManualMapRefresh}
           />
         )}
 

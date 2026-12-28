@@ -8,7 +8,8 @@ import {
   Maximize2,
   MonitorDown,
   LogOut,
-  UserCheck
+  UserCheck,
+  Radar
 } from 'lucide-react';
 import { TabId } from '../types';
 import { NoctuaLogo } from './NoctuaLogo';
@@ -17,6 +18,8 @@ interface HeaderProps {
   activeTab: TabId;
   onSelectTab: (tab: TabId) => void;
   alertCount: number;
+  watchedSourcesCount: number;
+  onOpenWatchedSources: () => void;
   onOpenBriefing: () => void;
   canInstallPwa: boolean;
   onInstallPwa: () => void;
@@ -39,6 +42,8 @@ export const Header: React.FC<HeaderProps> = ({
   activeTab,
   onSelectTab,
   alertCount,
+  watchedSourcesCount,
+  onOpenWatchedSources,
   onOpenBriefing,
   canInstallPwa,
   onInstallPwa,
@@ -118,6 +123,21 @@ export const Header: React.FC<HeaderProps> = ({
               Ollama
             </span>
           )}
+
+          <button
+            type="button"
+            onClick={onOpenWatchedSources}
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border-2 border-red-400 bg-red-600/30 px-2.5 py-1.5 text-xs font-extrabold text-white hover:bg-red-600/50 transition-all cursor-pointer"
+            title="Enregistrer une URL de média, site web ou blog à veiller en temps réel (nouvelles publications en rouge)"
+          >
+            <Radar className="w-3.5 h-3.5 text-red-200" />
+            <span>Veiller URL</span>
+            {watchedSourcesCount > 0 && (
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-red-200 bg-red-500 px-1 text-[10px] font-extrabold text-white">
+                {watchedSourcesCount}
+              </span>
+            )}
+          </button>
 
           <button
             type="button"

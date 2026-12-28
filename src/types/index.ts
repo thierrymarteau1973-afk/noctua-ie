@@ -44,9 +44,25 @@ export interface SireneInfo {
 
 export type DataOrigin = 'VERIFIED_OSINT' | 'DEMO_ILLUSTRATION';
 
+export interface WatchedUrlSource {
+  id: string;
+  name: string;
+  url: string;
+  kind: 'media' | 'site' | 'blog' | 'rss';
+  addedAt: string;
+  lastCheckedAt?: string;
+  lastStatus?: 'ok' | 'error' | 'pending';
+  lastMessage?: string;
+  articlesFound: number;
+  enabled: boolean;
+}
+
 export interface Incident {
   id: string;
   dataOrigin?: DataOrigin; // Distinction stricte entre fait réel sourcé et jeu de démonstration
+  isCustomWatchedSource?: boolean; // Publication issue d'une URL média/site/blog veillée par l'utilisateur
+  watchedSourceId?: string;
+  watchedSourceName?: string;
   date: string; // ISO date string
   detectedAt: string; // ISO timestamp
   title: string;
@@ -211,6 +227,7 @@ export interface TrendsData {
   generatedAt: string;
   lastDailyPass: string;
   lastWeeklyPass: string;
+  mapLastRefreshedAt?: string;
   totalAnalyzedSources: number;
   deduplicatedRatio: number;
   weeklySeries: {
