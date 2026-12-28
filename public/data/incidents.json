@@ -168,7 +168,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798496929083-4",
+    "id": "INC-RSS-1798499352700-4",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T19:52:19.000Z",
@@ -224,7 +224,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798496929083-3",
+    "id": "INC-RSS-1798499352700-3",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T19:45:33.000Z",
@@ -280,7 +280,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798496929082-1",
+    "id": "INC-RSS-1798499352699-1",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T19:31:03.000Z",
@@ -448,7 +448,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798496929083-2",
+    "id": "INC-RSS-1798499352700-2",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T16:52:00.000Z",
@@ -668,6 +668,61 @@
       "publishedAt": "2026-12-28T15:39:07.000Z",
       "isPaywalled": false,
       "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798499352700-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-28",
+    "detectedAt": "2026-12-28T12:00:00.000Z",
+    "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+    "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerabilit",
+    "excerptProof": "« CISA Adds Three Known Exploited Vulnerabilities to Catalog »",
+    "targetCompany": "Bulletin officiel CISA Alerts (Vulnérabilités KEV)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CISA ALERTS (VULNÉRABILITÉS KEV)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
     },
     "secondaryMedia": []
   },
@@ -1517,6 +1572,501 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798499352701-7",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T12:00:00.000Z",
+    "title": "Inductive Automation Ignition",
+    "summary": "View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account's permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway >=8.3.0| CVSS Vendor Equipment v3 6.5 Inductive Automation Ignition Gateway 1 Vul",
+    "excerptProof": "« Inductive Automation Ignition »",
+    "targetCompany": "Bulletin officiel CISA Alerts (Vulnérabilités KEV)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CISA ALERTS (VULNÉRABILITÉS KEV)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798499352701-8",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T12:00:00.000Z",
+    "title": "Lantronix Inc. EDS5000",
+    "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. The following versions of Lantronix Inc. EDS5000 are affected: EDS5000 Device Server Firmware CVSS Vendor Equ",
+    "excerptProof": "« Lantronix Inc. EDS5000 »",
+    "targetCompany": "Bulletin officiel CISA Alerts (Vulnérabilités KEV)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CISA ALERTS (VULNÉRABILITÉS KEV)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798499352701-9",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T12:00:00.000Z",
+    "title": "DPS Telecom NetGuardian832-G5",
+    "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to take full control of the device. The following versions of DPS Telecom NetGuardian832-G5 are affected: NetGuardian832-G5 >=v5.0B| CVSS Vendor Equipment v3 9.8 DPS Telecom NetGuardian832-G5 12 Vulnerabilities Stack-based Buffer",
+    "excerptProof": "« DPS Telecom NetGuardian832-G5 »",
+    "targetCompany": "Bulletin officiel CISA Alerts (Vulnérabilités KEV)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CISA ALERTS (VULNÉRABILITÉS KEV)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798499352701-10",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T12:00:00.000Z",
+    "title": "Tenda Technology Co. HG15",
+    "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service. The following versions of Tenda Technology Co. HG15 are affected: Tenda HG15 AX1500 Wi-Fi VoIP XPON ONT CVSS Vendor E",
+    "excerptProof": "« Tenda Technology Co. HG15 »",
+    "targetCompany": "Bulletin officiel CISA Alerts (Vulnérabilités KEV)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CISA ALERTS (VULNÉRABILITÉS KEV)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798499352701-11",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T12:00:00.000Z",
+    "title": "Tozed Kangwei ZLT X300 5G CPE Router",
+    "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution. The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected: ZLT X300 / X300A 5G CPE Router CVSS Vendor Equipment v3 8.8 Tozed Kangwei ZLT X300 / X3",
+    "excerptProof": "« Tozed Kangwei ZLT X300 5G CPE Router »",
+    "targetCompany": "Bulletin officiel CISA Alerts (Vulnérabilités KEV)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CISA ALERTS (VULNÉRABILITÉS KEV)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798499352701-12",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T12:00:00.000Z",
+    "title": "Tycon Systems TPDIN-SC48-20",
+    "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code. The following versions of Tycon Systems TPDIN-SC48-20 are affected: TPDIN-SC48-",
+    "excerptProof": "« Tycon Systems TPDIN-SC48-20 »",
+    "targetCompany": "Bulletin officiel CISA Alerts (Vulnérabilités KEV)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CISA ALERTS (VULNÉRABILITÉS KEV)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798499352701-13",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T12:00:00.000Z",
+    "title": "OFFIS DCMTK",
+    "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition. The following versions of OFFIS DCMTK are affected: Toolkit CVSS Vendor Equipment v3 7.5 OFFIS DCMTK Toolkit 2 Vulnerabilities Out-of-bounds Read, Allocation of Res",
+    "excerptProof": "« OFFIS DCMTK »",
+    "targetCompany": "Bulletin officiel CISA Alerts (Vulnérabilités KEV)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CISA ALERTS (VULNÉRABILITÉS KEV)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798499352701-14",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T12:00:00.000Z",
+    "title": "Netis Systems MW5360",
+    "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. The following versions of Netis Systems MW5360 are affected: MW5360 Router CVSS Vendor Equipment v3 10 Netis Syst",
+    "excerptProof": "« Netis Systems MW5360 »",
+    "targetCompany": "Bulletin officiel CISA Alerts (Vulnérabilités KEV)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CISA ALERTS (VULNÉRABILITÉS KEV)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798499352701-15",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T12:00:00.000Z",
+    "title": "Oxford Instruments Imaris Viewer",
+    "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to disclosure information and execute arbitrary code. The following versions of Oxford Instruments Imaris Viewer are affected: Imaris Viewer CVSS Vendor Equipment v3 7.8 Oxford Instruments Imaris Viewer 2 Vulnerabilities Access o",
+    "excerptProof": "« Oxford Instruments Imaris Viewer »",
+    "targetCompany": "Bulletin officiel CISA Alerts (Vulnérabilités KEV)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CISA ALERTS (VULNÉRABILITÉS KEV)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798437257100-8",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-17",
@@ -1567,6 +2117,61 @@
       "mediaName": "CISA Alerts (Vulnérabilités KEV)",
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
       "publishedAt": "2026-12-17T12:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798499352700-5",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-17",
+    "detectedAt": "2026-12-17T00:00:00.000Z",
+    "title": "Vulnérabilité dans Cisco ASA et FTD (17 décembre 2026)",
+    "summary": "Le 16 décembre 2026, Cisco a publié un avis de sécurité concernant la vulnérabilité CVE-2026-131524. Celle-ci se trouve dans le serveur Web du VPN de Secure Firewall Adaptive Security Appliance (ASA) et de Secure Firewall Threat Defense (FTD). Elle permet à un attaquant non authentifié de...",
+    "excerptProof": "« Vulnérabilité dans Cisco ASA et FTD (17 décembre 2026) »",
+    "targetCompany": "Bulletin officiel CERT-FR / ANSSI (Alertes & Avis officiels)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CERT-FR / ANSSI (ALERTES & AVIS OFFICIELS)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
+      "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-023/",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
       "isPaywalled": false,
       "tier": 3
     },
