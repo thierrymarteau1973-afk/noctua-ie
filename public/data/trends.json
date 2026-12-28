@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-27T05:38:21.431Z",
+  "generatedAt": "2026-12-28T04:59:28.860Z",
   "lastDailyPass": "2026-12-27T05:38:21.431Z",
-  "lastWeeklyPass": "2026-12-21T05:18:44+01:00",
+  "lastWeeklyPass": "2026-12-28T04:59:28.860Z",
   "totalAnalyzedSources": 647,
   "deduplicatedRatio": 68,
   "weeklySeries": [
@@ -50,34 +50,34 @@
   ],
   "topNafSectors": [
     {
+      "naf": "Non qualifié",
+      "label": "Secteur à confirmer via Sirene/INSEE",
+      "count": 25,
+      "avgSensitivity": 70
+    },
+    {
       "naf": "30.30Z",
       "label": "Construction aéronautique et spatiale",
       "count": 6,
       "avgSensitivity": 89
     },
     {
-      "naf": "35.12Z / 20.14Z",
-      "label": "Énergie, transport électrique & chimie OIV",
-      "count": 3,
-      "avgSensitivity": 91
+      "naf": "20.14Z",
+      "label": "Fabrication d'autres produits chimiques organiques de base",
+      "count": 1,
+      "avgSensitivity": 88
     },
     {
-      "naf": "33.15Z / 71.12B",
-      "label": "Naval, ingénierie & systèmes défense",
-      "count": 2,
-      "avgSensitivity": 89
+      "naf": "33.15Z",
+      "label": "Réparation et maintenance navale",
+      "count": 1,
+      "avgSensitivity": 94
     },
     {
-      "naf": "21.20Z / 62.01Z",
-      "label": "Santé, biotech & éditeurs médicaux",
-      "count": 2,
-      "avgSensitivity": 82
-    },
-    {
-      "naf": "10.51A / 26.51B",
-      "label": "Agroalimentaire & optronique",
-      "count": 2,
-      "avgSensitivity": 79
+      "naf": "71.12B",
+      "label": "Ingénierie, études techniques",
+      "count": 1,
+      "avgSensitivity": 84
     }
   ],
   "serialCampaigns": [
