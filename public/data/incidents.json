@@ -1,5 +1,117 @@
 [
   {
+    "id": "INC-RSS-1798542912383-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T10:58:51.000Z",
+    "title": "Citrix alerte sur un piratage de son service de gestion des terminaux",
+    "summary": "Citrix informe avoir été victime d’un piratage le 24 décembre dernier. L’attaquant a réussi à accéder à des données client issues de Citrix Endpoint Management (CEM), son service de gestion des terminaux. L’entreprise indique avoir comblé la faille exploitée pour l’intrusion, mais appelle ses clients à renouveler l’ens",
+    "excerptProof": "« Citrix alerte sur un piratage de son service de gestion des terminaux »",
+    "targetCompany": "Fait OSINT (Next (ex-Next INpact)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Next (ex-Next INpact)",
+      "url": "https://next.ink/275892/citrix-alerte-sur-un-piratage-de-son-service-de-gestion-des-terminaux/",
+      "publishedAt": "2026-12-29T10:58:51.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798542912383-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T10:50:47.000Z",
+    "title": "Vous avez reçu une amende ? Un \"délai de tolérance\" va être accordé pour le paiement, après une suspicion de cyberattaque du site dédié",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Vous avez reçu une amende ? Un \"délai de tolérance\" va être accordé pour le paiement, après une suspicion de cyberattaque du site dédié »",
+    "targetCompany": "Fait OSINT (L'Indépendant) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "L'Indépendant",
+      "url": "https://www.lindependant.fr/2026/12/29/vous-avez-recu-une-amende-un-delai-de-tolerance-va-etre-accorde-pour-le-paiement-apres-une-suspicion-de-cyberattaque-du-site-dedie-13723806.php",
+      "publishedAt": "2026-12-29T10:50:47.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798536004314-1",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-29",
@@ -560,7 +672,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798539419243-1",
+    "id": "INC-RSS-1798542912383-2",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T19:52:19.000Z",
