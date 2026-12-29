@@ -1,5 +1,117 @@
 [
   {
+    "id": "INC-RSS-1798526847010-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T06:12:36.000Z",
+    "title": "Liaison, espionnage et puces NVIDIA : la justice singapourienne poursuit Megaspeed",
+    "summary": "À Singapour, la justice poursuit Megaspeed pour son rôle présumé dans la revente frauduleuse de 576 serveurs NVIDIA. L’entreprise était autrefois dirigée par Alice Huang, dont la liaison avec Jensen Huang lui a provoqué bien des problèmes. Megaspeed, l’entreprise au cœur du scandale Jensen Huang, fait l’objet de poursu",
+    "excerptProof": "« Liaison, espionnage et puces NVIDIA : la justice singapourienne poursuit Megaspeed »",
+    "targetCompany": "Fait OSINT (Next (ex-Next INpact)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Espionnage industriel / Captation PI",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement espionnage / ingérence (source média)"
+    ],
+    "normalizedConcepts": [
+      "industrial_espionage",
+      "interference"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Next (ex-Next INpact)",
+      "url": "https://next.ink/275867/liaison-espionnage-et-puces-nvidia-la-justice-singapourienne-poursuit-megaspeed/",
+      "publishedAt": "2026-12-29T06:12:36.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798526847010-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T05:38:36.000Z",
+    "title": "« Pour que les redevables ne soient pas pénalisés par cette situation » : un délai « de tolérance » sera accordée pour le paiement en ligne des contraventions après la cyberattaque du site",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« « Pour que les redevables ne soient pas pénalisés par cette situation » : un délai « de tolérance » sera accordée pour le paiement en ligne des contraventions après la cyberattaque du site »",
+    "targetCompany": "Fait OSINT (Nice-Matin) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Nice-Matin",
+      "url": "https://www.nicematin.com/societe/technologie/pour-que-les-redevables-ne-soient-pas-penalises-par-cette-situation-un-delai-de-tolerance-sera-accordee-pour-le-paiement-en-ligne-des-contraventions-apres-la-cyberattaque-du-site-10783496",
+      "publishedAt": "2026-12-29T05:38:36.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798506867434-5",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
@@ -224,7 +336,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798521730102-4",
+    "id": "INC-RSS-1798526847010-5",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T19:52:19.000Z",
@@ -280,7 +392,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798521730102-3",
+    "id": "INC-RSS-1798526847010-4",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T19:45:33.000Z",
@@ -336,7 +448,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798521730101-1",
+    "id": "INC-RSS-1798526847009-1",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T19:31:03.000Z",
@@ -504,7 +616,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798521730102-2",
+    "id": "INC-RSS-1798526847010-2",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T16:52:00.000Z",
