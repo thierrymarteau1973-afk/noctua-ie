@@ -1,5 +1,61 @@
 [
   {
+    "id": "INC-RSS-1798506867434-5",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-28",
+    "detectedAt": "2026-12-28T20:28:14.000Z",
+    "title": "☕️ Nouvelle fuite de données à Bercy, cette fois au service de consultation du plan cadastral",
+    "summary": "Arrêtez nous si vous avez déjà lu ou entendu ça quelque part : le ministère de l’Économie a de nouveau été la cible d’une intrusion qui a débouché sur un vol de données, rapporte l’AFP (via Le Monde). Bercy a révélé ce lundi 28 décembre qu’une attaque avait été perpétrée dans la nuit du 23 […]",
+    "excerptProof": "« ☕️ Nouvelle fuite de données à Bercy, cette fois au service de consultation du plan cadastral »",
+    "targetCompany": "Fait OSINT (Next (ex-Next INpact)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Next (ex-Next INpact)",
+      "url": "https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/",
+      "publishedAt": "2026-12-28T20:28:14.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798495070623-4",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
@@ -168,7 +224,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798502400702-4",
+    "id": "INC-RSS-1798506867434-4",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T19:52:19.000Z",
@@ -224,7 +280,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798502400702-3",
+    "id": "INC-RSS-1798506867434-3",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T19:45:33.000Z",
@@ -280,7 +336,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798502400701-1",
+    "id": "INC-RSS-1798506867433-1",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T19:31:03.000Z",
@@ -448,7 +504,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798502400702-2",
+    "id": "INC-RSS-1798506867434-2",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T16:52:00.000Z",
@@ -1796,6 +1852,62 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798506867434-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-21",
+    "detectedAt": "2026-12-21T10:20:02.000Z",
+    "title": "L'horloger Rolex victime d'une cyberattaque",
+    "summary": "L'horloger genevois Rolex a été victime d'une cyberattaque début décembre. Des données personnelles ont été dérobées.",
+    "excerptProof": "« L'horloger Rolex victime d'une cyberattaque »",
+    "targetCompany": "Fait OSINT (RTS Info (Suisse)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 50.85,
+      "lng": 4.35,
+      "departmentCode": "EU-INT",
+      "departmentName": "Union européenne",
+      "regionCode": "EU",
+      "regionName": "Union européenne",
+      "countryCode": "EU",
+      "countryName": "Union européenne"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "RTS Info (Suisse)",
+      "url": "https://www.rts.ch/info/economie/2026/article/rolex-des-donnees-clients-derobees-lors-d-une-cyberattaque-29455031.html?rts_source=rss_t",
+      "publishedAt": "2026-12-21T10:20:02.000Z",
+      "isPaywalled": false,
+      "tier": 4
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798499352701-7",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-17",
@@ -2618,6 +2730,62 @@
       "publishedAt": "2026-12-17T00:00:00.000Z",
       "isPaywalled": false,
       "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798506867434-7",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-16",
+    "detectedAt": "2026-12-16T17:58:04.000Z",
+    "title": "Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement",
+    "summary": "L'énergéticien Axpo, le plus grand du pays, fait partie d'un groupe de sociétés visées par une attaque informatique à travers plusieurs pays. L'entreprise argovienne assure mercredi que son réseau et ses centrales ne sont pas affectées par l'incident, ses opérations se déroulant toujours sans accroc.",
+    "excerptProof": "« Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement »",
+    "targetCompany": "Fait OSINT (RTS Info (Suisse)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 50.85,
+      "lng": 4.35,
+      "departmentCode": "EU-INT",
+      "departmentName": "Union européenne",
+      "regionCode": "EU",
+      "regionName": "Union européenne",
+      "countryCode": "EU",
+      "countryName": "Union européenne"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "RTS Info (Suisse)",
+      "url": "https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t",
+      "publishedAt": "2026-12-16T17:58:04.000Z",
+      "isPaywalled": false,
+      "tier": 4
     },
     "secondaryMedia": []
   },

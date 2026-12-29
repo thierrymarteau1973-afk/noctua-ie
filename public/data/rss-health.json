@@ -8,9 +8,9 @@
     "url": "https://www.sudouest.fr/essentiel/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:24.547Z",
+    "lastCollectedAt": "2026-12-29T01:13:56.232Z",
     "articles24h": 0,
-    "latencyMs": 2610,
+    "latencyMs": 2857,
     "errorMessage": "Collecte indisponible (fetch failed)"
   },
   {
@@ -22,9 +22,9 @@
     "url": "https://www.larepubliquedespyrenees.fr/essentiel/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:24.519Z",
+    "lastCollectedAt": "2026-12-29T01:13:56.264Z",
     "articles24h": 0,
-    "latencyMs": 2539,
+    "latencyMs": 2853,
     "errorMessage": "Collecte indisponible (fetch failed)"
   },
   {
@@ -36,9 +36,9 @@
     "url": "https://www.charentelibre.fr/essentiel/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:24.550Z",
+    "lastCollectedAt": "2026-12-29T01:13:56.261Z",
     "articles24h": 0,
-    "latencyMs": 2569,
+    "latencyMs": 2848,
     "errorMessage": "Collecte indisponible (fetch failed)"
   },
   {
@@ -50,9 +50,9 @@
     "url": "https://www.lamontagne.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:23.357Z",
+    "lastCollectedAt": "2026-12-29T01:13:54.539Z",
     "articles24h": 0,
-    "latencyMs": 1375,
+    "latencyMs": 1125,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -64,9 +64,9 @@
     "url": "https://www.lepopulaire.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:23.465Z",
+    "lastCollectedAt": "2026-12-29T01:13:54.937Z",
     "articles24h": 0,
-    "latencyMs": 1482,
+    "latencyMs": 1523,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -80,7 +80,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T19:12:47.000Z",
     "articles24h": 25,
-    "latencyMs": 1825
+    "latencyMs": 1640
   },
   {
     "id": "rss-midilibre",
@@ -93,7 +93,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T19:01:04.000Z",
     "articles24h": 25,
-    "latencyMs": 1848
+    "latencyMs": 1910
   },
   {
     "id": "rss-lindependant",
@@ -106,7 +106,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T19:54:34.000Z",
     "articles24h": 25,
-    "latencyMs": 2435
+    "latencyMs": 2028
   },
   {
     "id": "rss-ouestfrance",
@@ -117,9 +117,9 @@
     "url": "https://www.ouest-france.fr/rss/une",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-28T23:45:53.000Z",
+    "lastCollectedAt": "2026-12-29T00:51:02.000Z",
     "articles24h": 10,
-    "latencyMs": 1881
+    "latencyMs": 1879
   },
   {
     "id": "rss-letelegramme",
@@ -130,9 +130,9 @@
     "url": "https://www.letelegramme.fr/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:23.721Z",
+    "lastCollectedAt": "2026-12-29T01:13:55.140Z",
     "articles24h": 0,
-    "latencyMs": 1735,
+    "latencyMs": 1723,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -144,9 +144,9 @@
     "url": "https://www.ouest-france.fr/pays-de-la-loire/nantes-44000/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:24.695Z",
+    "lastCollectedAt": "2026-12-29T01:13:56.549Z",
     "articles24h": 0,
-    "latencyMs": 145,
+    "latencyMs": 285,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -158,9 +158,9 @@
     "url": "https://www.ouest-france.fr/pays-de-la-loire/angers-49000/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:24.653Z",
+    "lastCollectedAt": "2026-12-29T01:13:56.542Z",
     "articles24h": 0,
-    "latencyMs": 102,
+    "latencyMs": 278,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -172,9 +172,9 @@
     "url": "https://www.paris-normandie.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:24.986Z",
+    "lastCollectedAt": "2026-12-29T01:13:56.810Z",
     "articles24h": 0,
-    "latencyMs": 434,
+    "latencyMs": 545,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -186,9 +186,9 @@
     "url": "https://www.lamanchelibre.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:27.512Z",
+    "lastCollectedAt": "2026-12-29T01:13:59.136Z",
     "articles24h": 0,
-    "latencyMs": 2959,
+    "latencyMs": 2870,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -200,9 +200,9 @@
     "url": "https://www.lavoixdunord.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:25.156Z",
+    "lastCollectedAt": "2026-12-29T01:13:56.633Z",
     "articles24h": 0,
-    "latencyMs": 603,
+    "latencyMs": 367,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -214,9 +214,9 @@
     "url": "https://www.courrier-picard.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:25.176Z",
+    "lastCollectedAt": "2026-12-29T01:13:56.804Z",
     "articles24h": 0,
-    "latencyMs": 622,
+    "latencyMs": 537,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -228,9 +228,9 @@
     "url": "https://www.lunion.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:25.436Z",
+    "lastCollectedAt": "2026-12-29T01:13:57.242Z",
     "articles24h": 0,
-    "latencyMs": 881,
+    "latencyMs": 975,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -244,7 +244,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T12:17:00.000Z",
     "articles24h": 18,
-    "latencyMs": 3017
+    "latencyMs": 2640
   },
   {
     "id": "rss-republicainlorrain",
@@ -257,7 +257,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T22:51:00.000Z",
     "articles24h": 20,
-    "latencyMs": 3219
+    "latencyMs": 3096
   },
   {
     "id": "rss-dna",
@@ -268,9 +268,9 @@
     "url": "https://www.dna.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:28.442Z",
+    "lastCollectedAt": "2026-12-29T01:13:59.614Z",
     "articles24h": 0,
-    "latencyMs": 3886,
+    "latencyMs": 3346,
     "errorMessage": "Collecte indisponible (fetch failed)"
   },
   {
@@ -284,7 +284,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T18:45:00.000Z",
     "articles24h": 20,
-    "latencyMs": 2612
+    "latencyMs": 2186
   },
   {
     "id": "rss-vosgesmatin",
@@ -297,7 +297,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T22:51:00.000Z",
     "articles24h": 20,
-    "latencyMs": 2108
+    "latencyMs": 1373
   },
   {
     "id": "rss-leprogres",
@@ -310,7 +310,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T18:45:00.000Z",
     "articles24h": 19,
-    "latencyMs": 3507
+    "latencyMs": 2663
   },
   {
     "id": "rss-ledauphine",
@@ -323,7 +323,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T19:28:00.000Z",
     "articles24h": 19,
-    "latencyMs": 3389
+    "latencyMs": 2706
   },
   {
     "id": "rss-bienpublic",
@@ -336,7 +336,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T19:01:00.000Z",
     "articles24h": 19,
-    "latencyMs": 4918
+    "latencyMs": 2863
   },
   {
     "id": "rss-jsl",
@@ -349,7 +349,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T18:53:00.000Z",
     "articles24h": 19,
-    "latencyMs": 4771
+    "latencyMs": 2891
   },
   {
     "id": "rss-laprovence",
@@ -360,9 +360,9 @@
     "url": "https://www.laprovence.com/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:33.084Z",
+    "lastCollectedAt": "2026-12-29T01:14:02.277Z",
     "articles24h": 0,
-    "latencyMs": 4638,
+    "latencyMs": 2659,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -374,9 +374,9 @@
     "url": "https://www.nicematin.com/rss",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-28T22:01:09.000Z",
+    "lastCollectedAt": "2026-12-28T22:11:49.000Z",
     "articles24h": 25,
-    "latencyMs": 4704
+    "latencyMs": 2757
   },
   {
     "id": "rss-varmatin",
@@ -387,9 +387,9 @@
     "url": "https://www.varmatin.com/rss",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-28T23:59:33.368Z",
+    "lastCollectedAt": "2026-12-29T01:14:02.579Z",
     "articles24h": 0,
-    "latencyMs": 4906
+    "latencyMs": 2932
   },
   {
     "id": "rss-corsematin",
@@ -400,9 +400,9 @@
     "url": "https://www.corsematin.com/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:33.766Z",
+    "lastCollectedAt": "2026-12-29T01:14:02.715Z",
     "articles24h": 0,
-    "latencyMs": 5319,
+    "latencyMs": 3096,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -414,9 +414,9 @@
     "url": "https://feeds.leparisien.fr/leparisien/rss/economie",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-28T23:59:34.304Z",
+    "lastCollectedAt": "2026-12-29T01:14:03.162Z",
     "articles24h": 25,
-    "latencyMs": 538
+    "latencyMs": 446
   },
   {
     "id": "rss-lanouvellerepublique",
@@ -427,9 +427,9 @@
     "url": "https://www.lanouvellerepublique.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:34.380Z",
+    "lastCollectedAt": "2026-12-29T01:14:03.359Z",
     "articles24h": 0,
-    "latencyMs": 613,
+    "latencyMs": 643,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -441,9 +441,9 @@
     "url": "https://www.larep.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:35.121Z",
+    "lastCollectedAt": "2026-12-29T01:14:03.614Z",
     "articles24h": 0,
-    "latencyMs": 1354,
+    "latencyMs": 898,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -455,9 +455,9 @@
     "url": "https://www.lechorepublicain.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:34.834Z",
+    "lastCollectedAt": "2026-12-29T01:14:03.682Z",
     "articles24h": 0,
-    "latencyMs": 1066,
+    "latencyMs": 965,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -469,9 +469,9 @@
     "url": "https://la1ere.francetvinfo.fr/rss",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-28T23:59:36.360Z",
+    "lastCollectedAt": "2026-12-29T01:14:04.213Z",
     "articles24h": 0,
-    "latencyMs": 2284
+    "latencyMs": 1423
   },
   {
     "id": "rss-franceantilles-gua",
@@ -482,9 +482,9 @@
     "url": "https://www.guadeloupe.franceantilles.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:34.919Z",
+    "lastCollectedAt": "2026-12-29T01:14:03.684Z",
     "articles24h": 0,
-    "latencyMs": 1150,
+    "latencyMs": 966,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -496,9 +496,9 @@
     "url": "https://www.martinique.franceantilles.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:35.064Z",
+    "lastCollectedAt": "2026-12-29T01:14:03.615Z",
     "articles24h": 0,
-    "latencyMs": 1295,
+    "latencyMs": 897,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -510,9 +510,9 @@
     "url": "https://www.franceguyane.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:35.070Z",
+    "lastCollectedAt": "2026-12-29T01:14:03.859Z",
     "articles24h": 0,
-    "latencyMs": 1300,
+    "latencyMs": 1141,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -524,9 +524,9 @@
     "url": "https://imazpress.com/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:34.820Z",
+    "lastCollectedAt": "2026-12-29T01:14:03.698Z",
     "articles24h": 0,
-    "latencyMs": 1050,
+    "latencyMs": 980,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -540,7 +540,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T22:40:00.000Z",
     "articles24h": 25,
-    "latencyMs": 1498
+    "latencyMs": 1324
   },
   {
     "id": "rss-francebleu",
@@ -553,7 +553,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T18:14:42.000Z",
     "articles24h": 25,
-    "latencyMs": 1015
+    "latencyMs": 993
   },
   {
     "id": "rss-france3",
@@ -564,9 +564,9 @@
     "url": "https://france3-regions.francetvinfo.fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:37.704Z",
+    "lastCollectedAt": "2026-12-29T01:14:05.240Z",
     "articles24h": 0,
-    "latencyMs": 1343,
+    "latencyMs": 1026,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -580,7 +580,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T21:00:06.000Z",
     "articles24h": 20,
-    "latencyMs": 323
+    "latencyMs": 345
   },
   {
     "id": "rss-lefigaro",
@@ -593,7 +593,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T16:30:00.000Z",
     "articles24h": 20,
-    "latencyMs": 473
+    "latencyMs": 516
   },
   {
     "id": "rss-france24",
@@ -606,7 +606,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-27T23:16:02.000Z",
     "articles24h": 25,
-    "latencyMs": 856
+    "latencyMs": 745
   },
   {
     "id": "rss-rfi",
@@ -619,7 +619,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T23:00:02.000Z",
     "articles24h": 25,
-    "latencyMs": 1008
+    "latencyMs": 1036
   },
   {
     "id": "rss-liberation",
@@ -632,7 +632,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T20:30:59.000Z",
     "articles24h": 25,
-    "latencyMs": 1128
+    "latencyMs": 1059
   },
   {
     "id": "rss-franceinfo",
@@ -645,7 +645,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T22:34:21.000Z",
     "articles24h": 20,
-    "latencyMs": 925
+    "latencyMs": 1439
   },
   {
     "id": "rss-lacroix",
@@ -656,9 +656,9 @@
     "url": "https://www.la-croix.com/RSS/UNIVERS_ECO",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:37.308Z",
+    "lastCollectedAt": "2026-12-29T01:14:04.905Z",
     "articles24h": 0,
-    "latencyMs": 944,
+    "latencyMs": 689,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -672,7 +672,7 @@
     "status": "active",
     "lastCollectedAt": "2026-11-25T00:00:00.000Z",
     "articles24h": 25,
-    "latencyMs": 1036
+    "latencyMs": 1236
   },
   {
     "id": "rss-enisa",
@@ -683,9 +683,9 @@
     "url": "https://www.enisa.europa.eu/news/enisa-news/RSS",
     "language": "EN",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:38.680Z",
+    "lastCollectedAt": "2026-12-29T01:14:06.045Z",
     "articles24h": 0,
-    "latencyMs": 976,
+    "latencyMs": 388,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -699,7 +699,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T12:00:00.000Z",
     "articles24h": 25,
-    "latencyMs": 75
+    "latencyMs": 123
   },
   {
     "id": "rss-bodacc",
@@ -710,9 +710,9 @@
     "url": "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?limit=20",
     "language": "FR",
     "status": "active",
-    "lastCollectedAt": "2026-12-28T23:59:38.541Z",
+    "lastCollectedAt": "2026-12-29T01:14:06.631Z",
     "articles24h": 0,
-    "latencyMs": 835
+    "latencyMs": 972
   },
   {
     "id": "rss-lesechos",
@@ -723,9 +723,9 @@
     "url": "https://syndication.lesechos.fr/rss/rss_industrie.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:38.470Z",
+    "lastCollectedAt": "2026-12-29T01:14:06.492Z",
     "articles24h": 0,
-    "latencyMs": 764,
+    "latencyMs": 834,
     "errorMessage": "Collecte indisponible (HTTP 503)"
   },
   {
@@ -737,9 +737,9 @@
     "url": "https://www.latribune.fr/rss/rubriques/entreprises-finance.html",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:38.398Z",
+    "lastCollectedAt": "2026-12-29T01:14:06.240Z",
     "articles24h": 0,
-    "latencyMs": 692,
+    "latencyMs": 581,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -751,9 +751,9 @@
     "url": "https://www.usinenouvelle.com/rss/",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:38.428Z",
+    "lastCollectedAt": "2026-12-29T01:14:06.494Z",
     "articles24h": 0,
-    "latencyMs": 721,
+    "latencyMs": 835,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -765,9 +765,9 @@
     "url": "https://www.challenges.fr/entreprise/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:38.467Z",
+    "lastCollectedAt": "2026-12-29T01:14:06.403Z",
     "articles24h": 0,
-    "latencyMs": 760,
+    "latencyMs": 744,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -781,7 +781,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T19:00:00.000Z",
     "articles24h": 25,
-    "latencyMs": 623
+    "latencyMs": 519
   },
   {
     "id": "rss-linforme",
@@ -792,9 +792,9 @@
     "url": "https://www.linforme.com/rss.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:39.271Z",
+    "lastCollectedAt": "2026-12-29T01:14:07.094Z",
     "articles24h": 0,
-    "latencyMs": 1563,
+    "latencyMs": 1434,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -806,9 +806,9 @@
     "url": "https://air-cosmos.com/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:52.710Z",
+    "lastCollectedAt": "2026-12-29T01:14:20.661Z",
     "articles24h": 0,
-    "latencyMs": 15002,
+    "latencyMs": 15000,
     "errorMessage": "Collecte indisponible (This operation was aborted)"
   },
   {
@@ -820,9 +820,9 @@
     "url": "https://www.meretmarine.com/fr/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:53.152Z",
+    "lastCollectedAt": "2026-12-29T01:14:21.212Z",
     "articles24h": 0,
-    "latencyMs": 442,
+    "latencyMs": 551,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -834,9 +834,9 @@
     "url": "https://www.actu-environnement.com/flux/rss/actualites.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:53.962Z",
+    "lastCollectedAt": "2026-12-29T01:14:21.918Z",
     "articles24h": 0,
-    "latencyMs": 1251,
+    "latencyMs": 1256,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -850,7 +850,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T12:17:00.000Z",
     "articles24h": 20,
-    "latencyMs": 311
+    "latencyMs": 307
   },
   {
     "id": "rss-zataz",
@@ -863,7 +863,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T17:02:42.000Z",
     "articles24h": 10,
-    "latencyMs": 833
+    "latencyMs": 737
   },
   {
     "id": "rss-next",
@@ -876,7 +876,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T20:28:14.000Z",
     "articles24h": 25,
-    "latencyMs": 1661
+    "latencyMs": 1582
   },
   {
     "id": "rss-thn",
@@ -889,7 +889,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T17:00:39.000Z",
     "articles24h": 25,
-    "latencyMs": 361
+    "latencyMs": 489
   },
   {
     "id": "rss-bleeping",
@@ -902,7 +902,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T22:51:08.000Z",
     "articles24h": 15,
-    "latencyMs": 414
+    "latencyMs": 396
   },
   {
     "id": "rss-reuters",
@@ -915,7 +915,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T13:17:07.000Z",
     "articles24h": 25,
-    "latencyMs": 1255
+    "latencyMs": 1019
   },
   {
     "id": "rss-politico",
@@ -926,9 +926,9 @@
     "url": "https://www.politico.eu/feed/",
     "language": "EN",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:53.093Z",
+    "lastCollectedAt": "2026-12-29T01:14:21.143Z",
     "articles24h": 0,
-    "latencyMs": 379,
+    "latencyMs": 479,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -942,7 +942,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T16:59:31.000Z",
     "articles24h": 25,
-    "latencyMs": 1312
+    "latencyMs": 1223
   },
   {
     "id": "rss-euronews",
@@ -953,9 +953,9 @@
     "url": "https://fr.euronews.com/rss",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:54.822Z",
+    "lastCollectedAt": "2026-12-29T01:14:22.667Z",
     "articles24h": 0,
-    "latencyMs": 73,
+    "latencyMs": 103,
     "errorMessage": "Collecte indisponible (HTTP 406)"
   },
   {
@@ -969,7 +969,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T13:17:01.000Z",
     "articles24h": 25,
-    "latencyMs": 774
+    "latencyMs": 209
   },
   {
     "id": "rss-lavanguardia",
@@ -982,7 +982,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T15:35:51.000Z",
     "articles24h": 25,
-    "latencyMs": 133
+    "latencyMs": 194
   },
   {
     "id": "rss-corriere",
@@ -995,7 +995,7 @@
     "status": "active",
     "lastCollectedAt": "2024-01-30T09:55:06.000Z",
     "articles24h": 23,
-    "latencyMs": 1058
+    "latencyMs": 608
   },
   {
     "id": "rss-ansa",
@@ -1006,9 +1006,9 @@
     "url": "https://www.ansa.it/sito/notizie/economia/economia_rss.xml",
     "language": "IT",
     "status": "active",
-    "lastCollectedAt": "2026-12-28T18:55:37.000Z",
+    "lastCollectedAt": "2026-12-29T00:33:30.000Z",
     "articles24h": 25,
-    "latencyMs": 1321
+    "latencyMs": 1244
   },
   {
     "id": "rss-spiegel",
@@ -1021,7 +1021,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T17:23:00.000Z",
     "articles24h": 20,
-    "latencyMs": 1255
+    "latencyMs": 1088
   },
   {
     "id": "rss-handelsblatt",
@@ -1034,7 +1034,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T19:18:33.000Z",
     "articles24h": 20,
-    "latencyMs": 1222
+    "latencyMs": 1327
   },
   {
     "id": "rss-lesoir",
@@ -1045,9 +1045,9 @@
     "url": "https://www.lesoir.be/rss2/2/cible_principale",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:55.825Z",
+    "lastCollectedAt": "2026-12-29T01:14:23.569Z",
     "articles24h": 0,
-    "latencyMs": 1072,
+    "latencyMs": 1002,
     "errorMessage": "Collecte indisponible (HTTP 403)"
   },
   {
@@ -1059,9 +1059,9 @@
     "url": "https://rss.rtbf.be/article/rss/highlight_rtbfinfo_info-accueil.xml",
     "language": "FR",
     "status": "error",
-    "lastCollectedAt": "2026-12-28T23:59:59.010Z",
+    "lastCollectedAt": "2026-12-29T01:14:25.391Z",
     "articles24h": 0,
-    "latencyMs": 4257,
+    "latencyMs": 2824,
     "errorMessage": "Collecte indisponible (HTTP 404)"
   },
   {
@@ -1075,7 +1075,7 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T04:20:15.000Z",
     "articles24h": 25,
-    "latencyMs": 1641
+    "latencyMs": 1618
   },
   {
     "id": "rss-nos",
@@ -1088,6 +1088,6 @@
     "status": "active",
     "lastCollectedAt": "2026-12-28T23:37:16.000Z",
     "articles24h": 20,
-    "latencyMs": 501
+    "latencyMs": 621
   }
 ]
