@@ -1,6 +1,7 @@
 import { Incident, RssFeedHealth, TrendsData, WatchedUrlSource } from '../types';
 import { scopedStorageKey } from './localAuthService';
 import { hasValidSourceUrl } from './factGuard';
+import { buildGoogleNewsRssFallbackUrl } from './rssReconnectService';
 
 const LIVE_RAW_BASE =
   'https://raw.githubusercontent.com/thierrymarteau1973-afk/noctua-ie/main/public/data';
@@ -433,13 +434,37 @@ async function fetchViaCorsProxy(targetUrl: string): Promise<string | null> {
       clearTimeout(timer);
       if (res.ok) {
         const text = await res.text();
-        if (text && text.length > 60) return text;
+        if (
+          text &&
+          text.length > 60 &&
+          !/cf-turnstile|g-recaptcha|hcaptcha|just a moment\.\.\./i.test(text.slice(0, 4000))
+        ) {
+          return text;
+        }
       }
     } catch {
       clearTimeout(timer);
     }
   }
   return null;
+}
+
+async function fetchDirectIfCorsAllows(targetUrl: string): Promise<string | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(targetUrl, { signal: controller.signal, cache: 'no-store' });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const text = await res.text();
+    if (text && /<rss[\s>]|<feed[\s>]|<item[\s>]|<entry[\s>]/i.test(text)) {
+      return text;
+    }
+    return null;
+  } catch {
+    clearTimeout(timer);
+    return null;
+  }
 }
 
 async function fetchViaRss2Json(feedUrl: string): Promise<ParsedFeedArticle[]> {
@@ -550,26 +575,81 @@ function toWatchedIncident(source: WatchedUrlSource, art: ParsedFeedArticle): In
   };
 }
 
-export async function fetchCustomWatchedSource(source: WatchedUrlSource): Promise<{
+export interface MultiChannelFetchResult {
   ok: boolean;
+  mode: 'native' | 'fallback' | 'failed';
   incidents: Incident[];
+  articlesCount: number;
+  resolvedUrl: string;
+  recoveryMethod?: string;
+  recoveryLog: string[];
+  latencyMs: number;
   message: string;
-}> {
-  let articles: ParsedFeedArticle[] = [];
+}
 
-  // Étape 1 : tentative directe via rss2json (idéal si l'URL est déjà un flux RSS/Atom)
-  if (source.kind === 'rss' || /rss|feed|atom|\.xml/i.test(source.url)) {
-    articles = await fetchViaRss2Json(source.url);
+export async function fetchCustomWatchedSource(
+  source: WatchedUrlSource,
+  language: string = 'FR'
+): Promise<MultiChannelFetchResult> {
+  const startedAt = Date.now();
+  const recoveryLog: string[] = [];
+  let articles: ParsedFeedArticle[] = [];
+  let resolvedUrl = source.resolvedUrl || source.url;
+  let recoveryMethod: string | undefined;
+  let mode: 'native' | 'fallback' | 'failed' = 'failed';
+
+  const primaryUrls =
+    source.resolvedUrl &&
+    source.resolvedUrl !== source.url &&
+    source.recoveryMethod !== 'google-news-rss'
+      ? [source.resolvedUrl, source.url]
+      : [source.url];
+
+  // Étape 0 : tentative directe si le média autorise CORS
+  for (const target of primaryUrls) {
+    const directXml = await fetchDirectIfCorsAllows(target);
+    if (directXml) {
+      const parsed = parseRssOrAtomXml(directXml, target);
+      if (parsed.length > 0) {
+        articles = parsed;
+        resolvedUrl = target;
+        recoveryMethod = target === source.url ? 'direct' : 'cached-resolved-url';
+        mode = 'native';
+        recoveryLog.push(`Direct OK (${parsed.length} articles)`);
+        break;
+      }
+    }
   }
 
-  // Étape 2 : téléchargement brut XML ou HTML via proxy CORS public
+  // Étape 1 : tentative via rss2json (idéal si l'URL est déjà un flux RSS/Atom)
+  if (articles.length === 0 && (source.kind === 'rss' || /rss|feed|atom|\.xml/i.test(source.url))) {
+    for (const target of primaryUrls) {
+      const found = await fetchViaRss2Json(target);
+      if (found.length > 0) {
+        articles = found;
+        resolvedUrl = target;
+        recoveryMethod = 'rss2json';
+        mode = 'native';
+        recoveryLog.push(`Relais rss2json OK (${found.length} articles)`);
+        break;
+      }
+    }
+    if (articles.length === 0) recoveryLog.push('Relais rss2json sans résultat');
+  }
+
+  // Étape 2 : téléchargement brut XML ou HTML via relais CORS publics + auto-découverte RSS
   if (articles.length === 0) {
     const rawText = await fetchViaCorsProxy(source.url);
     if (rawText) {
       if (/<rss[\s>]|<feed[\s>]|<item[\s>]|<entry[\s>]/i.test(rawText)) {
         articles = parseRssOrAtomXml(rawText, source.url);
+        if (articles.length > 0) {
+          resolvedUrl = source.url;
+          recoveryMethod = 'cors-proxy';
+          mode = 'native';
+          recoveryLog.push(`Relais CORS XML OK (${articles.length} articles)`);
+        }
       } else {
-        // Page HTML d'un média, site ou blog : recherche automatique du flux RSS/Atom déclaré
         const discoveredFeed = discoverFeedUrlFromHtml(rawText, source.url);
         if (discoveredFeed) {
           articles = await fetchViaRss2Json(discoveredFeed);
@@ -577,26 +657,61 @@ export async function fetchCustomWatchedSource(source: WatchedUrlSource): Promis
             const feedXml = await fetchViaCorsProxy(discoveredFeed);
             if (feedXml) articles = parseRssOrAtomXml(feedXml, discoveredFeed);
           }
+          if (articles.length > 0) {
+            resolvedUrl = discoveredFeed;
+            recoveryMethod = 'html-autodiscovery';
+            mode = 'native';
+            recoveryLog.push(`Auto-découverte HTML OK (${discoveredFeed})`);
+          }
         }
-        // Repli extraction directe des articles HTML publiés sur la page
         if (articles.length === 0) {
           articles = parseArticlesFromHtml(rawText, source.url);
+          if (articles.length > 0) {
+            resolvedUrl = source.url;
+            recoveryMethod = 'html-extract';
+            mode = 'native';
+            recoveryLog.push(`Extraction page média OK (${articles.length} articles)`);
+          }
         }
       }
+    } else {
+      recoveryLog.push('Relais CORS directs indisponibles');
     }
   }
 
-  // Étape 3 : sonde des chemins de flux classiques (/feed, /rss) pour blogs WordPress / médias
+  // Étape 3 : sonde des chemins de flux classiques (/rss.xml, /feed/, /rss, /essentiel/rss.xml, /atom.xml)
   if (articles.length === 0) {
     try {
       const origin = new URL(source.url).origin;
-      for (const suffix of ['/feed', '/rss', '/rss.xml', '/feed.xml']) {
-        const candidate = `${origin}${suffix}`;
-        if (candidate === source.url) continue;
-        const found = await fetchViaRss2Json(candidate);
-        if (found.length > 0) {
-          articles = found;
-          break;
+      // Essai d'auto-découverte sur la racine du média si l'URL pointait vers un /rss cassé (404)
+      const homeHtml = await fetchViaCorsProxy(`${origin}/`);
+      if (homeHtml) {
+        const homeDiscovered = discoverFeedUrlFromHtml(homeHtml, `${origin}/`);
+        if (homeDiscovered && homeDiscovered !== source.url) {
+          const found = await fetchViaRss2Json(homeDiscovered);
+          if (found.length > 0) {
+            articles = found;
+            resolvedUrl = homeDiscovered;
+            recoveryMethod = 'html-autodiscovery';
+            mode = 'native';
+            recoveryLog.push(`Auto-découverte racine OK (${homeDiscovered})`);
+          }
+        }
+      }
+
+      if (articles.length === 0) {
+        for (const suffix of ['/rss.xml', '/feed/', '/feed', '/rss', '/essentiel/rss.xml', '/atom.xml']) {
+          const candidate = `${origin}${suffix}`;
+          if (candidate === source.url) continue;
+          const found = await fetchViaRss2Json(candidate);
+          if (found.length > 0) {
+            articles = found;
+            resolvedUrl = candidate;
+            recoveryMethod = 'common-path';
+            mode = 'native';
+            recoveryLog.push(`Chemin alternatif OK (${suffix})`);
+            break;
+          }
         }
       }
     } catch {
@@ -604,21 +719,77 @@ export async function fetchCustomWatchedSource(source: WatchedUrlSource): Promis
     }
   }
 
+  // Étape 4 : repli flux RSS public Google News ciblé sur le domaine exact du média
+  if (articles.length === 0) {
+    const gnewsUrl = buildGoogleNewsRssFallbackUrl(source.url, language);
+    if (gnewsUrl) {
+      let gnewsArticles = await fetchViaRss2Json(gnewsUrl);
+      if (gnewsArticles.length === 0) {
+        const gnewsXml = await fetchViaCorsProxy(gnewsUrl);
+        if (gnewsXml) gnewsArticles = parseRssOrAtomXml(gnewsXml, gnewsUrl);
+      }
+      if (gnewsArticles.length > 0) {
+        articles = gnewsArticles;
+        resolvedUrl = gnewsUrl;
+        recoveryMethod = 'google-news-rss';
+        mode = 'fallback';
+        recoveryLog.push(`Repli Google News RSS OK (${gnewsArticles.length} articles)`);
+      } else {
+        recoveryLog.push('Repli Google News RSS indisponible');
+      }
+    }
+  }
+
+  const latencyMs = Date.now() - startedAt;
+
   if (articles.length === 0) {
     return {
       ok: false,
+      mode: 'failed',
       incidents: [],
+      articlesCount: 0,
+      resolvedUrl: source.url,
+      recoveryLog,
+      latencyMs,
       message:
-        'Aucune publication publique lisible pour le moment (vérifiez l’URL ou indiquez directement l’adresse du flux RSS du site).'
+        'Flux bloqué sur tous les canaux — nouvelle tentative automatique dans 2h (3 essais max avant report au lendemain).'
     };
   }
 
   const incidents = articles.map((art) => toWatchedIncident(source, art));
   return {
     ok: true,
+    mode,
     incidents,
-    message: `${incidents.length} publication(s) récente(s) collectée(s) et datée(s).`
+    articlesCount: articles.length,
+    resolvedUrl,
+    recoveryMethod,
+    recoveryLog,
+    latencyMs,
+    message:
+      mode === 'fallback'
+        ? `Flux natif bloqué — ${incidents.length} publication(s) récupérée(s) via repli Google News RSS (reconnexion native reprogrammée).`
+        : `${incidents.length} publication(s) récente(s) collectée(s) et datée(s).`
   };
+}
+
+/**
+ * Force la reconnexion côté navigateur d'un flux du Moniteur RSS (RssFeedHealth)
+ * en testant toute la cascade multi-canaux.
+ */
+export async function forceReconnectRssFeedClient(feed: RssFeedHealth): Promise<MultiChannelFetchResult> {
+  const pseudoSource: WatchedUrlSource = {
+    id: feed.id,
+    name: feed.name,
+    url: feed.url,
+    kind: 'rss',
+    addedAt: feed.lastCollectedAt || new Date().toISOString(),
+    articlesFound: feed.articles24h,
+    enabled: !feed.disabled,
+    resolvedUrl: feed.resolvedUrl,
+    recoveryMethod: feed.recoveryMethod
+  };
+  return fetchCustomWatchedSource(pseudoSource, feed.language || 'FR');
 }
 
 // ============================================================================

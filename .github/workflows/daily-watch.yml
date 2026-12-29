@@ -5,6 +5,12 @@ on:
     # Exécution automatique toutes les 30 minutes pour un fil d'actualité en continu
     - cron: '*/30 * * * *'
   workflow_dispatch:
+    inputs:
+      force_reconnect:
+        description: 'Forcer immédiatement la reconnexion de tous les flux RSS bloqués (ignorer le délai 2h / lendemain)'
+        required: false
+        default: 'true'
+        type: boolean
 
 permissions:
   contents: write
@@ -25,7 +31,9 @@ jobs:
         with:
           node-version: 20
 
-      - name: Exécuter la veille temps réel (RSS 4 niveaux + CERT-FR + santé des flux)
+      - name: Exécuter la veille temps réel (RSS 4 niveaux + CERT-FR + reconnexion auto 2h×3)
+        env:
+          FORCE_RECONNECT: ${{ github.event.inputs.force_reconnect == 'true' && 'true' || 'false' }}
         run: node scripts/daily-watch.mjs
 
       - name: Enregistrer les fichiers JSON mis à jour

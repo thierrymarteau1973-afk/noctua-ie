@@ -1,8 +1,17 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { RSS_SOURCES, RELEVANT_KEYWORDS } from './rss-sources.mjs';
+import {
+  MAX_RETRIES_PER_DAY,
+  computeFailureRetryMeta,
+  fetchFallbackOnly,
+  fetchFeedWithReconnectStrategies,
+  shouldAttemptNativeReconnect
+} from './rss-reconnect.mjs';
 
 const DATA_DIR = path.resolve(process.cwd(), 'public', 'data');
+const FORCE_RECONNECT =
+  process.env.FORCE_RECONNECT === 'true' || process.argv.includes('--force-reconnect');
 
 const MAJOR_FR_CITIES = [
   'Pau', 'Bayonne', 'Biarritz', 'Lacq', 'Bordes', 'Bordeaux', 'Mérignac', 'Toulouse', 'Blagnac',
@@ -211,86 +220,151 @@ function normalizeHeadlineKey(title) {
     .join('_');
 }
 
-async function fetchFeed(source) {
-  const start = Date.now();
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
+async function fetchFeed(source, prevHealth) {
+  const now = new Date();
+  const nowMs = now.getTime();
+  const baseMeta = {
+    id: source.id,
+    name: source.name,
+    tier: source.tier,
+    tierLabel: source.tierLabel,
+    regionHint: source.regionHint,
+    url: source.url,
+    language: source.language
+  };
 
-  try {
-    const res = await fetch(source.url, {
-      signal: controller.signal,
-      redirect: 'follow',
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (compatible; NoctuaIE-OSINT/1.0; +https://thierrymarteau1973-afk.github.io/noctua-ie/)',
-        Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8',
-        'Accept-Language': 'fr-FR,fr;q=0.9,en;q=0.8'
+  // Politique de reconnexion : si le flux natif est bloqué et que le délai (+2h ou lendemain 06h00) n'est pas écoulé,
+  // ne pas marteler le média natif (continuer toutefois sur le repli Google News si actif).
+  if (!shouldAttemptNativeReconnect(prevHealth, nowMs, FORCE_RECONNECT)) {
+    if (prevHealth?.reconnectState === 'fallback_active' && prevHealth?.resolvedUrl) {
+      const fb = await fetchFallbackOnly(prevHealth.resolvedUrl, parseRssItems);
+      if (fb.ok) {
+        return {
+          health: {
+            ...baseMeta,
+            ...prevHealth,
+            lastCollectedAt: fb.items[0]?.publishedAt || prevHealth.lastCollectedAt || now.toISOString(),
+            articles24h: fb.items.length,
+            latencyMs: fb.latencyMs
+          },
+          relevantItems: fb.items
+            .filter((it) => isRelevantArticle(it, source))
+            .map((it) => ({ ...it, source }))
+        };
       }
-    });
-    clearTimeout(timer);
-    const latencyMs = Date.now() - start;
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
     }
-    const xml = await res.text();
-    const items = parseRssItems(xml);
-    const lastCollectedAt = items[0]?.publishedAt || new Date().toISOString();
 
     return {
       health: {
-        id: source.id,
-        name: source.name,
-        tier: source.tier,
-        tierLabel: source.tierLabel,
-        regionHint: source.regionHint,
-        url: source.url,
-        language: source.language,
-        status: 'active',
-        lastCollectedAt,
-        articles24h: items.length,
-        latencyMs
-      },
-      relevantItems: items
-        .filter((it) => isRelevantArticle(it, source))
-        .map((it) => ({ ...it, source }))
-    };
-  } catch (err) {
-    clearTimeout(timer);
-    return {
-      health: {
-        id: source.id,
-        name: source.name,
-        tier: source.tier,
-        tierLabel: source.tierLabel,
-        regionHint: source.regionHint,
-        url: source.url,
-        language: source.language,
-        status: 'error',
-        lastCollectedAt: new Date().toISOString(),
-        articles24h: 0,
-        latencyMs: Date.now() - start,
-        errorMessage: `Collecte indisponible (${err.message})`
+        ...baseMeta,
+        ...prevHealth
       },
       relevantItems: []
     };
   }
+
+  // Tentative de collecte avec cascade multi-stratégies de reconnexion
+  const result = await fetchFeedWithReconnectStrategies(source, parseRssItems, prevHealth);
+
+  if (result.ok && result.mode === 'native') {
+    const lastCollectedAt = result.items[0]?.publishedAt || now.toISOString();
+    return {
+      health: {
+        ...baseMeta,
+        status: 'active',
+        lastCollectedAt,
+        articles24h: result.items.length,
+        latencyMs: result.latencyMs,
+        reconnectState: 'ok',
+        retryAttemptsToday: 0,
+        maxRetriesPerDay: MAX_RETRIES_PER_DAY,
+        lastAttemptAt: now.toISOString(),
+        resolvedUrl: result.resolvedUrl,
+        recoveryMethod: result.recoveryMethod,
+        recoveryLog: result.recoveryLog.slice(-4)
+      },
+      relevantItems: result.items
+        .filter((it) => isRelevantArticle(it, source))
+        .map((it) => ({ ...it, source }))
+    };
+  }
+
+  if (result.ok && result.mode === 'fallback') {
+    const retryMeta = computeFailureRetryMeta(prevHealth, now, {
+      forceReconnect: FORCE_RECONNECT,
+      fallbackActive: true
+    });
+    const lastCollectedAt = result.items[0]?.publishedAt || now.toISOString();
+    return {
+      health: {
+        ...baseMeta,
+        status: 'active',
+        lastCollectedAt,
+        articles24h: result.items.length,
+        latencyMs: result.latencyMs,
+        errorMessage: result.errorMessage,
+        resolvedUrl: result.resolvedUrl,
+        recoveryMethod: result.recoveryMethod,
+        recoveryLog: result.recoveryLog.slice(-5),
+        ...retryMeta
+      },
+      relevantItems: result.items
+        .filter((it) => isRelevantArticle(it, source))
+        .map((it) => ({ ...it, source }))
+    };
+  }
+
+  // Échec complet sur tous les canaux -> planification +2h (3 tentatives max) puis report au lendemain
+  const retryMeta = computeFailureRetryMeta(prevHealth, now, {
+    forceReconnect: FORCE_RECONNECT,
+    fallbackActive: false
+  });
+  return {
+    health: {
+      ...baseMeta,
+      status: 'error',
+      lastCollectedAt: prevHealth?.lastCollectedAt || now.toISOString(),
+      articles24h: 0,
+      latencyMs: result.latencyMs,
+      errorMessage: result.errorMessage,
+      resolvedUrl: source.url,
+      recoveryMethod: undefined,
+      recoveryLog: result.recoveryLog.slice(-5),
+      ...retryMeta
+    },
+    relevantItems: []
+  };
 }
 
-async function fetchFeedsInBatches(sources, batchSize = 10) {
+async function fetchFeedsInBatches(sources, prevHealthMap, batchSize = 8) {
   const allResults = [];
   for (let i = 0; i < sources.length; i += batchSize) {
     const batch = sources.slice(i, i + batchSize);
-    const batchRes = await Promise.all(batch.map(fetchFeed));
+    const batchRes = await Promise.all(batch.map((src) => fetchFeed(src, prevHealthMap.get(src.id))));
     allResults.push(...batchRes);
   }
   return allResults;
 }
 
+async function loadPreviousRssHealth() {
+  const healthPath = path.join(DATA_DIR, 'rss-health.json');
+  try {
+    const raw = JSON.parse(await fs.readFile(healthPath, 'utf-8'));
+    if (!Array.isArray(raw)) return new Map();
+    return new Map(raw.map((entry) => [entry.id, entry]));
+  } catch {
+    return new Map();
+  }
+}
+
 async function main() {
+  const prevHealthMap = await loadPreviousRssHealth();
   console.log(
-    `[Noctua IE] Démarrage de la passe temps réel OSINT (${RSS_SOURCES.length} flux RSS + CERT-FR / CISA / ENISA par lots)...`
+    `[Noctua IE] Démarrage de la passe temps réel OSINT (${RSS_SOURCES.length} flux RSS${
+      FORCE_RECONNECT ? ' — RECONNAISSANCE & RECONNEXION FORCÉE' : ''
+    })...`
   );
-  const results = await fetchFeedsInBatches(RSS_SOURCES, 10);
+  const results = await fetchFeedsInBatches(RSS_SOURCES, prevHealthMap, 8);
 
   const healthList = results.map((r) => r.health);
   const allRelevant = results.flatMap((r) => r.relevantItems);
@@ -425,9 +499,12 @@ async function main() {
   trends.generatedAt = new Date().toISOString();
   await fs.writeFile(trendsPath, JSON.stringify(trends, null, 2));
 
-  const activeFeeds = healthList.filter((h) => h.status === 'active').length;
+  const activeFeeds = healthList.filter((h) => h.status === 'active' && h.reconnectState !== 'fallback_active').length;
+  const fallbackFeeds = healthList.filter((h) => h.reconnectState === 'fallback_active').length;
+  const scheduledFeeds = healthList.filter((h) => h.reconnectState === 'scheduled').length;
+  const deferredFeeds = healthList.filter((h) => h.reconnectState === 'deferred_next_day').length;
   console.log(
-    `[Noctua IE] Passe quotidienne terminée : ${activeFeeds}/${healthList.length} flux actifs, ${addedIncidents.length} nouvelle(s) fiche(s).`
+    `[Noctua IE] Passe terminée : ${activeFeeds} directs actifs, ${fallbackFeeds} en repli Google News, ${scheduledFeeds} en reconnexion (+2h), ${deferredFeeds} reportés au lendemain, ${addedIncidents.length} nouvelle(s) fiche(s).`
   );
 }
 

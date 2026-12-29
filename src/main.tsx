@@ -15,7 +15,13 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker
       .register('./sw.js', { updateViaCache: 'none' })
       .then((reg) => {
-        reg.update().catch(() => {});
+        const checkUpdate = () => reg.update().catch(() => {});
+        checkUpdate();
+        // Vérification automatique toutes les 5 minutes et au retour sur l'onglet
+        window.setInterval(checkUpdate, 5 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') checkUpdate();
+        });
       })
       .catch(() => {
         // Service worker skipped in unsupported environments

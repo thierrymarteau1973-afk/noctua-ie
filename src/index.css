@@ -138,3 +138,32 @@
 .noctua-marker-pulse {
   animation: noctuaPulse 2.1s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
+
+/* Bandeau défilant style chaîne d'information — Noctua Live */
+@keyframes noctuaLiveMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.noctua-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: noctuaLiveMarquee var(--ticker-duration, 90s) linear infinite;
+}
+
+.noctua-ticker-viewport:hover .noctua-ticker-track,
+.noctua-ticker-track.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noctua-ticker-track {
+    animation: none;
+  }
+}

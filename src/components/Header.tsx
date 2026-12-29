@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Map,
   Search,
@@ -9,10 +9,17 @@ import {
   MonitorDown,
   LogOut,
   UserCheck,
-  Radar
+  Radar,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
 import { TabId } from '../types';
 import { NoctuaLogo } from './NoctuaLogo';
+import {
+  isSpeechSupported,
+  subscribeHoverSpeechMode,
+  toggleHoverSpeechMode
+} from '../services/speechService';
 
 interface HeaderProps {
   activeTab: TabId;
@@ -30,12 +37,42 @@ interface HeaderProps {
   onLogout: () => void;
 }
 
-const TABS: Array<{ id: TabId; label: string; icon: React.ReactNode }> = [
-  { id: 'veille', label: 'Veille & Carte', icon: <Map className="w-4 h-4" /> },
-  { id: 'criblage', label: 'Recherche & Criblage', icon: <Search className="w-4 h-4" /> },
-  { id: 'dossiers', label: 'Dossiers de suivi', icon: <FolderKanban className="w-4 h-4" /> },
-  { id: 'tendances', label: 'Tendances & Frise', icon: <TrendingUp className="w-4 h-4" /> },
-  { id: 'config', label: 'Configuration IA', icon: <Cpu className="w-4 h-4" /> }
+const TABS: Array<{ id: TabId; label: string; voiceDesc: string; icon: React.ReactNode }> = [
+  {
+    id: 'veille',
+    label: 'Veille & Carte',
+    voiceDesc:
+      'Onglet Veille et Carte : carte tactique interactive, signets territoriaux et fil d’actualité OSINT en temps réel.',
+    icon: <Map className="w-4 h-4" />
+  },
+  {
+    id: 'criblage',
+    label: 'Recherche & Criblage',
+    voiceDesc:
+      'Onglet Recherche et Criblage : analyse multicritères, corrélations NAF, modes opératoires et graphe de liens.',
+    icon: <Search className="w-4 h-4" />
+  },
+  {
+    id: 'dossiers',
+    label: 'Dossiers de suivi',
+    voiceDesc:
+      'Onglet Dossiers de suivi : gestion de vos dossiers d’enquête, alertes de rattachement et export PDF normé.',
+    icon: <FolderKanban className="w-4 h-4" />
+  },
+  {
+    id: 'tendances',
+    label: 'Tendances & Frise',
+    voiceDesc:
+      'Onglet Tendances et Frise : évolution hebdomadaire des menaces, secteurs NAF exposés et campagnes sérielles.',
+    icon: <TrendingUp className="w-4 h-4" />
+  },
+  {
+    id: 'config',
+    label: 'Configuration IA',
+    voiceDesc:
+      'Onglet Configuration IA : réglages du relais IA souverain, garde-fous et moniteur de santé et reconnexion des flux RSS.',
+    icon: <Cpu className="w-4 h-4" />
+  }
 ];
 
 export const Header: React.FC<HeaderProps> = ({
@@ -53,17 +90,54 @@ export const Header: React.FC<HeaderProps> = ({
   isAdmin = false,
   onLogout
 }) => {
+  const [hoverVoiceOn, setHoverVoiceOn] = useState(false);
+
+  useEffect(() => subscribeHoverSpeechMode(setHoverVoiceOn), []);
+
   return (
     <header className="sticky top-0 z-[1200] border-b border-cyan-electric/30 bg-obsidian-950/95 shadow-lg backdrop-blur-md">
       <div className="mx-auto flex max-w-[1920px] flex-wrap items-center justify-between gap-2 px-3 py-2 lg:flex-nowrap lg:px-4">
-        <button
-          type="button"
-          onClick={() => onSelectTab('veille')}
-          className="shrink-0 text-left focus:outline-none focus:ring-2 focus:ring-cyan-electric rounded-xl"
-          title="Retour à Veille & Carte"
-        >
-          <NoctuaLogo compact />
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          {/* Coin supérieur gauche : bouton haut-parleur de lecture vocale au survol */}
+          {isSpeechSupported() && (
+            <button
+              type="button"
+              onClick={() => toggleHoverSpeechMode()}
+              aria-pressed={hoverVoiceOn}
+              data-voice-text={
+                hoverVoiceOn
+                  ? 'Lecture vocale au survol activée. Cliquer pour désactiver la voix.'
+                  : 'Activer la lecture vocale au survol des onglets, signets et menus déroulants.'
+              }
+              title={
+                hoverVoiceOn
+                  ? 'Lecture vocale au survol ACTIVÉE (onglets, signets, menus déroulants) — Cliquer pour couper'
+                  : 'Activer la lecture vocale au survol (onglets, signets et menus déroulants)'
+              }
+              className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-electric ${
+                hoverVoiceOn
+                  ? 'border-emerald-400 bg-emerald-500/25 text-emerald-200 shadow-[0_0_14px_rgba(16,185,129,0.45)]'
+                  : 'border-cyan-electric/70 bg-obsidian-900 text-cyan-electric hover:border-cyan-electric hover:bg-cyan-500/15'
+              }`}
+            >
+              {hoverVoiceOn ? (
+                <Volume2 className="h-5 w-5 animate-pulse text-emerald-300" />
+              ) : (
+                <VolumeX className="h-5 w-5 text-cyan-electric" />
+              )}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => onSelectTab('veille')}
+            data-voice-text="Noctua IE — Retour à l’onglet Veille et Carte."
+            className="shrink-0 text-left focus:outline-none focus:ring-2 focus:ring-cyan-electric rounded-xl cursor-pointer"
+            title="Retour à Veille & Carte"
+          >
+            <NoctuaLogo compact />
+          </button>
+        </div>
 
         {/* 5 onglets encadrés compacts et alignés style Google Stitch */}
         <nav
@@ -76,8 +150,15 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 key={tab.id}
                 type="button"
+                role="tab"
+                aria-selected={active}
+                data-voice-text={
+                  tab.id === 'dossiers' && alertCount > 0
+                    ? `${tab.voiceDesc} ${alertCount} alerte${alertCount > 1 ? 's' : ''} en attente.`
+                    : tab.voiceDesc
+                }
                 onClick={() => onSelectTab(tab.id)}
-                className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs xl:px-3.5 xl:text-sm font-bold border-2 transition-all ${
+                className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs xl:px-3.5 xl:text-sm font-bold border-2 transition-all cursor-pointer ${
                   active
                     ? 'border-cyan-electric bg-cyan-500/15 text-white shadow-cyan-glow'
                     : 'border-slate-700 bg-obsidian-900 text-slate-100 hover:border-cyan-400/80 hover:bg-obsidian-800'

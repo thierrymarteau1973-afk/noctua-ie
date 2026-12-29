@@ -13,11 +13,20 @@ import {
   Trash2,
   ExternalLink,
   Search,
-  Lock
+  Lock,
+  RefreshCw,
+  Clock,
+  AlertTriangle
 } from 'lucide-react';
 import { AiConfig, RssFeedHealth } from '../../types';
 import { testOllamaConnection } from '../../services/aiRelay';
 import { scopedStorageKey } from '../../services/localAuthService';
+import { formatParisTime } from '../../services/customWatchService';
+import {
+  describeRecoveryMethod,
+  isFeedBlockedOrFallback,
+  MAX_RETRIES_PER_DAY
+} from '../../services/rssReconnectService';
 
 const LEGACY_CUSTOM_RSS = 'noctua_ie_custom_rss_v1';
 const LEGACY_DISABLED_RSS = 'noctua_ie_disabled_rss_v1';
@@ -28,6 +37,10 @@ interface ConfigAiTabProps {
   aiConfig: AiConfig;
   onSaveConfig: (next: AiConfig) => void;
   rssHealth: RssFeedHealth[];
+  reconnectingFeedIds?: string[];
+  bulkReconnectProgress?: { current: number; total: number } | null;
+  onForceReconnectFeed?: (feed: RssFeedHealth) => Promise<void>;
+  onForceReconnectAllBlocked?: (feeds: RssFeedHealth[]) => Promise<void>;
 }
 
 export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
@@ -35,7 +48,11 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
   userEmail,
   aiConfig,
   onSaveConfig,
-  rssHealth
+  rssHealth,
+  reconnectingFeedIds = [],
+  bulkReconnectProgress = null,
+  onForceReconnectFeed,
+  onForceReconnectAllBlocked
 }) => {
   const [form, setForm] = useState<AiConfig>(aiConfig);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -79,7 +96,7 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
       setDisabledIds([]);
     }
   }, [customRssKey, disabledRssKey]);
-  const [tierFilter, setTierFilter] = useState<'ALL' | 'CUSTOM' | 1 | 2 | 3 | 4>('ALL');
+  const [tierFilter, setTierFilter] = useState<'ALL' | 'BLOCKED' | 'CUSTOM' | 1 | 2 | 3 | 4>('ALL');
   const [feedSearch, setFeedSearch] = useState('');
   const [newFeedName, setNewFeedName] = useState('');
   const [newFeedUrl, setNewFeedUrl] = useState('');
@@ -116,9 +133,10 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
     const q = feedSearch.trim().toLowerCase();
     return allFeeds.filter((f) => {
       if (tierFilter === 'CUSTOM' && !f.custom) return false;
+      if (tierFilter === 'BLOCKED' && !isFeedBlockedOrFallback(f)) return false;
       if (typeof tierFilter === 'number' && f.tier !== tierFilter) return false;
       if (!q) return true;
-      return `${f.name} ${f.regionHint ?? ''} ${f.url} ${f.language}`
+      return `${f.name} ${f.regionHint ?? ''} ${f.url} ${f.language} ${f.errorMessage ?? ''}`
         .toLowerCase()
         .includes(q);
     });
@@ -185,8 +203,17 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
     setTestingOllama(false);
   };
 
-  const activeCount = allFeeds.filter((f) => f.status === 'active' && !f.disabled).length;
+  const activeCount = allFeeds.filter(
+    (f) => f.status === 'active' && f.reconnectState !== 'fallback_active' && !f.disabled
+  ).length;
+  const fallbackCount = allFeeds.filter(
+    (f) => f.reconnectState === 'fallback_active' && !f.disabled
+  ).length;
   const errorCount = allFeeds.filter((f) => f.status === 'error' && !f.disabled).length;
+  const blockedOrFallbackFeeds = useMemo(
+    () => allFeeds.filter((f) => !f.disabled && isFeedBlockedOrFallback(f)),
+    [allFeeds]
+  );
 
   return (
     <div className="space-y-4">
@@ -466,14 +493,53 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-extrabold">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
             <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/70 bg-emerald-950/60 px-3 py-1.5 text-emerald-200">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
               {activeCount} actifs
             </span>
+            {fallbackCount > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/70 bg-amber-950/60 px-3 py-1.5 text-amber-200">
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                {fallbackCount} repli actif
+              </span>
+            )}
             <span className="inline-flex items-center gap-1.5 rounded-lg border border-red-400/70 bg-red-950/60 px-3 py-1.5 text-red-200">
               <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-              {errorCount} en erreur
+              {errorCount} bloqués
+            </span>
+            {onForceReconnectAllBlocked && blockedOrFallbackFeeds.length > 0 && (
+              <button
+                type="button"
+                disabled={Boolean(bulkReconnectProgress)}
+                onClick={() => onForceReconnectAllBlocked(blockedOrFallbackFeeds)}
+                className="stitch-btn-primary py-1.5 px-3 text-xs disabled:opacity-50"
+                title="Forcer immédiatement la reconnexion multi-canaux de tous les flux bloqués"
+              >
+                <RefreshCw
+                  className={`w-3.5 h-3.5 text-cyan-electric ${
+                    bulkReconnectProgress ? 'animate-spin' : ''
+                  }`}
+                />
+                {bulkReconnectProgress
+                  ? `Reconnexion (${bulkReconnectProgress.current}/${bulkReconnectProgress.total})...`
+                  : `Forcer la reconnexion (${blockedOrFallbackFeeds.length})`}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Bandeau politique de reconnexion automatique 2h × 3 puis lendemain */}
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-electric/40 bg-obsidian-900/90 px-3.5 py-2.5 text-[11px] text-slate-200">
+          <div className="inline-flex items-center gap-2">
+            <Clock className="w-4 h-4 shrink-0 text-cyan-electric" />
+            <span>
+              <strong className="text-cyan-electric">Politique de reconnexion auto :</strong> en cas
+              de blocage d&apos;un flux RSS, reconnexion multi-canaux retentée{' '}
+              <strong>toutes les 2 heures</strong> (direct, en-têtes navigateur, auto-découverte
+              HTML, chemins alternatifs, relais rss2json / CORS, repli Google News RSS) — après{' '}
+              <strong>{MAX_RETRIES_PER_DAY} tentatives vaines</strong>, report automatique au{' '}
+              <strong>lendemain (06h00 heure de Paris)</strong>.
             </span>
           </div>
         </div>
@@ -534,6 +600,7 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
             {(
               [
                 { id: 'ALL', label: `Tous (${allFeeds.length})` },
+                { id: 'BLOCKED', label: `Bloqués / Repli (${blockedOrFallbackFeeds.length})` },
                 { id: 1, label: `Niv. 1 PQR / PQD / Outre-mer (${allFeeds.filter((f) => f.tier === 1).length})` },
                 { id: 2, label: `Niv. 2 National (${allFeeds.filter((f) => f.tier === 2).length})` },
                 { id: 3, label: `Niv. 3 Éco / Cyber / Officiels (${allFeeds.filter((f) => f.tier === 3).length})` },
@@ -578,27 +645,49 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
                 <th className="py-2.5 pr-3">Niveau</th>
                 <th className="py-2.5 pr-3">Dernier article</th>
                 <th className="py-2.5 pr-3">Vol. 24h</th>
-                <th className="py-2.5 pr-3">Diagnostic / Lien RSS</th>
+                <th className="py-2.5 pr-3">Diagnostic / Reconnexion</th>
                 <th className="py-2.5">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800">
-              {filteredFeeds.map((feed) => (
+              {filteredFeeds.map((feed) => {
+                const isReconnecting = reconnectingFeedIds.includes(feed.id);
+                const maxR = feed.maxRetriesPerDay ?? MAX_RETRIES_PER_DAY;
+                const attempts = feed.retryAttemptsToday ?? 0;
+                const isFallback = feed.reconnectState === 'fallback_active';
+                const isDeferred = feed.reconnectState === 'deferred_next_day';
+                const isScheduled = feed.reconnectState === 'scheduled';
+                return (
                 <tr key={feed.id} className={`hover:bg-obsidian-800/60 ${feed.disabled ? 'opacity-45' : ''}`}>
                   <td className="py-2 pr-3">
                     {feed.disabled ? (
                       <span className="rounded-full border border-slate-500 bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-300">
                         Désactivé
                       </span>
+                    ) : isFallback ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/80 bg-amber-950/70 px-2 py-0.5 font-extrabold text-amber-200">
+                        <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                        Repli actif
+                      </span>
                     ) : feed.status === 'active' ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/80 bg-emerald-950/70 px-2 py-0.5 font-extrabold text-emerald-200">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                         Actif
                       </span>
+                    ) : isDeferred ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-orange-400/80 bg-orange-950/70 px-2 py-0.5 font-extrabold text-orange-200">
+                        <Clock className="w-3.5 h-3.5 text-orange-300" />
+                        Demain ({attempts}/{maxR})
+                      </span>
+                    ) : isScheduled ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/80 bg-red-950/70 px-2 py-0.5 font-extrabold text-amber-200">
+                        <RefreshCw className="w-3 h-3 text-amber-300" />
+                        Essai {attempts}/{maxR}
+                      </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full border border-red-400/80 bg-red-950/70 px-2 py-0.5 font-extrabold text-red-200">
                         <XCircle className="w-3.5 h-3.5 text-red-400" />
-                        Erreur
+                        Bloqué
                       </span>
                     )}
                   </td>
@@ -618,26 +707,52 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
                     {new Date(feed.lastCollectedAt).toLocaleDateString('fr-FR')}
                   </td>
                   <td className="py-2 pr-3 font-mono font-bold text-white">{feed.articles24h}</td>
-                  <td className="py-2 pr-3">
-                    <a
-                      href={feed.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-cyan-electric underline hover:text-cyan-200"
-                    >
-                      <ExternalLink className="w-3 h-3 shrink-0" />
-                      Flux RSS
-                    </a>
-                    {feed.status === 'error' && feed.errorMessage && (
+                  <td className="py-2 pr-3 space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={feed.resolvedUrl || feed.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-cyan-electric underline hover:text-cyan-200"
+                      >
+                        <ExternalLink className="w-3 h-3 shrink-0" />
+                        {feed.resolvedUrl && feed.resolvedUrl !== feed.url ? 'Flux résolu' : 'Flux RSS'}
+                      </a>
+                      {feed.recoveryMethod && (
+                        <span className="rounded border border-cyan-500/50 bg-cyan-950/60 px-1.5 py-0.5 text-[10px] font-bold text-cyan-200">
+                          {describeRecoveryMethod(feed.recoveryMethod)}
+                        </span>
+                      )}
+                    </div>
+                    {feed.errorMessage && (
                       <div className="text-[10px] font-semibold text-red-300">{feed.errorMessage}</div>
+                    )}
+                    {feed.nextRetryAt && (isScheduled || isDeferred || isFallback || feed.status === 'error') && (
+                      <div className="text-[10px] font-semibold text-amber-200">
+                        {isDeferred
+                          ? `Reporté au lendemain : ${formatParisTime(feed.nextRetryAt)} (3/3 vaines)`
+                          : `Prochaine reconnexion (+2h) : ${formatParisTime(feed.nextRetryAt)} · Tentative ${attempts}/${maxR}`}
+                      </div>
                     )}
                   </td>
                   <td className="py-2">
                     <div className="flex items-center gap-1.5">
+                      {onForceReconnectFeed && !feed.disabled && (
+                        <button
+                          type="button"
+                          disabled={isReconnecting}
+                          onClick={() => onForceReconnectFeed(feed)}
+                          className="inline-flex items-center gap-1 rounded border border-cyan-400/80 bg-cyan-950/60 px-2 py-0.5 text-[10px] font-extrabold text-cyan-100 hover:bg-cyan-800/70 disabled:opacity-50 cursor-pointer"
+                          title="Forcer immédiatement la reconnexion multi-canaux de ce média"
+                        >
+                          <RefreshCw className={`w-3 h-3 ${isReconnecting ? 'animate-spin' : ''}`} />
+                          {isReconnecting ? 'Test...' : 'Forcer'}
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() => toggleFeedDisabled(feed.id)}
-                        className="rounded border border-slate-500 bg-obsidian-900 px-2 py-0.5 text-[10px] font-bold text-white hover:border-cyan-electric"
+                        className="rounded border border-slate-500 bg-obsidian-900 px-2 py-0.5 text-[10px] font-bold text-white hover:border-cyan-electric cursor-pointer"
                       >
                         {feed.disabled ? 'Activer' : 'Pause'}
                       </button>
@@ -647,7 +762,7 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
                           onClick={() =>
                             setCustomFeeds((prev) => prev.filter((x) => x.id !== feed.id))
                           }
-                          className="rounded border border-red-500 bg-red-950/60 p-1 text-red-200 hover:bg-red-900"
+                          className="rounded border border-red-500 bg-red-950/60 p-1 text-red-200 hover:bg-red-900 cursor-pointer"
                           title="Supprimer ce flux personnalisé"
                         >
                           <Trash2 className="w-3 h-3" />
@@ -656,7 +771,8 @@ export const ConfigAiTab: React.FC<ConfigAiTabProps> = ({
                     </div>
                   </td>
                 </tr>
-              ))}
+              );
+              })}
             </tbody>
           </table>
         </div>

@@ -17,6 +17,7 @@ import { AssignToDossierModal } from './components/AssignToDossierModal';
 import { InstallShortcutModal } from './components/InstallShortcutModal';
 import { AuthGateModal } from './components/AuthGateModal';
 import { WatchedSourcesModal } from './components/WatchedSourcesModal';
+import { NoctuaLiveTicker } from './components/NoctuaLiveTicker';
 import { WatchMapTab } from './components/tabs/WatchMapTab';
 import { SearchScreenTab } from './components/tabs/SearchScreenTab';
 import { DossiersTab } from './components/tabs/DossiersTab';
@@ -28,6 +29,7 @@ import { exportDossierPdf } from './services/pdfExport';
 import {
   fetchCustomWatchedSource,
   fetchLiveOsintData,
+  forceReconnectRssFeedClient,
   getIncidentTimestamp,
   getParisMapRefreshSchedule,
   loadWatchedIncidents,
@@ -36,6 +38,15 @@ import {
   saveWatchedIncidents,
   saveWatchedSources
 } from './services/customWatchService';
+import {
+  computeNextFailureRetryMeta,
+  computeSuccessRetryMeta,
+  loadRssHealthOverrides,
+  mergeRssHealthWithOverrides,
+  saveRssHealthOverrides,
+  shouldRetrySourceNow
+} from './services/rssReconnectService';
+import { initHoverSpeechFromStorage } from './services/speechService';
 import { SireneLookupResult } from './services/sireneService';
 import {
   clearActiveSession,
@@ -185,7 +196,19 @@ export function App() {
     return merged.sort((a, b) => getIncidentTimestamp(b) - getIncidentTimestamp(a));
   }, [watchedSources, watchedIncidents, baseIncidents, incidentOverrides]);
 
-  const [rssHealth, setRssHealth] = useState<RssFeedHealth[]>([]);
+  const [rssHealthRaw, setRssHealthRaw] = useState<RssFeedHealth[]>([]);
+  const [rssHealthOverrides, setRssHealthOverrides] = useState<
+    Record<string, Partial<RssFeedHealth>>
+  >(() => (session ? loadRssHealthOverrides(session.userKey) : {}));
+  const [reconnectingFeedIds, setReconnectingFeedIds] = useState<string[]>([]);
+  const [bulkReconnectProgress, setBulkReconnectProgress] = useState<{
+    current: number;
+    total: number;
+  } | null>(null);
+  const rssHealth = useMemo(
+    () => mergeRssHealthWithOverrides(rssHealthRaw, rssHealthOverrides),
+    [rssHealthRaw, rssHealthOverrides]
+  );
   const [trends, setTrends] = useState<TrendsData | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [geojson, setGeojson] = useState<any>(null);
@@ -258,6 +281,7 @@ export function App() {
     );
     setWatchedSources(loadWatchedSources(session.userKey));
     setWatchedIncidents(loadWatchedIncidents(session.userKey));
+    setRssHealthOverrides(loadRssHealthOverrides(session.userKey));
     try {
       const rawOv = localStorage.getItem(scopedStorageKey(session.userKey, 'incident_overrides_v1'));
       setIncidentOverrides(rawOv ? (JSON.parse(rawOv) as Record<string, Partial<Incident>>) : {});
@@ -280,55 +304,197 @@ export function App() {
     saveWatchedIncidents(session.userKey, watchedIncidents);
   }, [watchedIncidents, session]);
 
-  // Collecte temps réel des URLs personnalisées (médias, sites, blogs, RSS)
-  const scanWatchedSources = useCallback(async (sourcesToScan: WatchedUrlSource[]) => {
-    const activeList = sourcesToScan.filter((s) => s.enabled);
-    if (activeList.length === 0) return;
+  useEffect(() => {
+    if (!session) return;
+    saveRssHealthOverrides(session.userKey, rssHealthOverrides);
+  }, [rssHealthOverrides, session]);
 
-    const results = await Promise.all(
-      activeList.map(async (src) => {
-        const res = await fetchCustomWatchedSource(src);
-        return { srcId: src.id, res };
-      })
-    );
+  // Initialisation du mode global « Lecture vocale au survol »
+  useEffect(() => {
+    initHoverSpeechFromStorage();
+  }, []);
 
-    const nowIso = new Date().toISOString();
-    const resById = new Map(results.map((r) => [r.srcId, r.res]));
+  // Collecte temps réel des URLs personnalisées avec politique reconnexion 2h × 3 -> lendemain
+  const scanWatchedSources = useCallback(
+    async (sourcesToScan: WatchedUrlSource[], options: { force?: boolean } = {}) => {
+      const { force = false } = options;
+      const nowMs = Date.now();
+      const activeList = sourcesToScan.filter(
+        (s) => s.enabled && shouldRetrySourceNow(s, nowMs, force)
+      );
+      if (activeList.length === 0) return;
 
-    setWatchedSources((prev) =>
-      prev.map((s) => {
-        const r = resById.get(s.id);
-        if (!r) return s;
-        return {
-          ...s,
-          lastCheckedAt: nowIso,
-          lastStatus: r.ok ? 'ok' : 'error',
-          lastMessage: r.message,
-          articlesFound: r.ok ? r.incidents.length : s.articlesFound
-        };
-      })
-    );
+      const results = await Promise.all(
+        activeList.map(async (src) => {
+          const res = await fetchCustomWatchedSource(src);
+          return { srcId: src.id, res };
+        })
+      );
 
-    const collected: Incident[] = [];
-    for (const r of results) {
-      if (r.res.ok && r.res.incidents.length > 0) {
-        collected.push(...r.res.incidents);
-      }
-    }
+      const now = new Date();
+      const nowIso = now.toISOString();
+      const resById = new Map(results.map((r) => [r.srcId, r.res]));
 
-    if (collected.length > 0) {
-      setWatchedIncidents((prev) => {
-        const byUrl = new Map<string, Incident>();
-        for (const inc of [...collected, ...prev]) {
-          const u = inc.primarySource.url.toLowerCase();
-          if (!byUrl.has(u)) byUrl.set(u, inc);
+      setWatchedSources((prev) =>
+        prev.map((s) => {
+          const r = resById.get(s.id);
+          if (!r) return s;
+
+          if (r.ok && r.mode === 'native') {
+            return {
+              ...s,
+              lastCheckedAt: nowIso,
+              lastStatus: 'ok',
+              lastMessage: r.message,
+              articlesFound: r.incidents.length,
+              resolvedUrl: r.resolvedUrl,
+              recoveryMethod: r.recoveryMethod,
+              recoveryLog: r.recoveryLog,
+              ...computeSuccessRetryMeta(now)
+            };
+          }
+
+          if (r.ok && r.mode === 'fallback') {
+            return {
+              ...s,
+              lastCheckedAt: nowIso,
+              lastStatus: 'ok',
+              lastMessage: r.message,
+              articlesFound: r.incidents.length,
+              resolvedUrl: r.resolvedUrl,
+              recoveryMethod: r.recoveryMethod,
+              recoveryLog: r.recoveryLog,
+              ...computeNextFailureRetryMeta(s, now, {
+                forceReconnect: force,
+                fallbackActive: true
+              })
+            };
+          }
+
+          return {
+            ...s,
+            lastCheckedAt: nowIso,
+            lastStatus: 'error',
+            lastMessage: r.message,
+            resolvedUrl: s.url,
+            recoveryMethod: undefined,
+            recoveryLog: r.recoveryLog,
+            ...computeNextFailureRetryMeta(s, now, {
+              forceReconnect: force,
+              fallbackActive: false
+            })
+          };
+        })
+      );
+
+      const collected: Incident[] = [];
+      for (const r of results) {
+        if (r.res.ok && r.res.incidents.length > 0) {
+          collected.push(...r.res.incidents);
         }
-        return Array.from(byUrl.values())
-          .sort((a, b) => getIncidentTimestamp(b) - getIncidentTimestamp(a))
-          .slice(0, 150);
-      });
+      }
+
+      if (collected.length > 0) {
+        setWatchedIncidents((prev) => {
+          const byUrl = new Map<string, Incident>();
+          for (const inc of [...collected, ...prev]) {
+            const u = inc.primarySource.url.toLowerCase();
+            if (!byUrl.has(u)) byUrl.set(u, inc);
+          }
+          return Array.from(byUrl.values())
+            .sort((a, b) => getIncidentTimestamp(b) - getIncidentTimestamp(a))
+            .slice(0, 150);
+        });
+      }
+    },
+    []
+  );
+
+  // Forçage immédiat de la reconnexion multi-canaux d'un flux du Moniteur RSS
+  const handleForceReconnectRssFeed = useCallback(async (feed: RssFeedHealth) => {
+    setReconnectingFeedIds((prev) => (prev.includes(feed.id) ? prev : [...prev, feed.id]));
+    try {
+      const res = await forceReconnectRssFeedClient(feed);
+      const now = new Date();
+      const nowIso = now.toISOString();
+
+      let patch: Partial<RssFeedHealth>;
+      if (res.ok && res.mode === 'native') {
+        patch = {
+          status: 'active',
+          lastCollectedAt: res.incidents[0]?.primarySource?.publishedAt || nowIso,
+          articles24h: res.articlesCount,
+          latencyMs: res.latencyMs,
+          errorMessage: undefined,
+          resolvedUrl: res.resolvedUrl,
+          recoveryMethod: res.recoveryMethod,
+          recoveryLog: res.recoveryLog,
+          ...computeSuccessRetryMeta(now)
+        };
+      } else if (res.ok && res.mode === 'fallback') {
+        patch = {
+          status: 'active',
+          lastCollectedAt: res.incidents[0]?.primarySource?.publishedAt || nowIso,
+          articles24h: res.articlesCount,
+          latencyMs: res.latencyMs,
+          errorMessage: res.message,
+          resolvedUrl: res.resolvedUrl,
+          recoveryMethod: res.recoveryMethod,
+          recoveryLog: res.recoveryLog,
+          ...computeNextFailureRetryMeta(feed, now, {
+            forceReconnect: true,
+            fallbackActive: true
+          })
+        };
+      } else {
+        patch = {
+          status: 'error',
+          articles24h: 0,
+          latencyMs: res.latencyMs,
+          errorMessage: res.message,
+          resolvedUrl: feed.url,
+          recoveryMethod: undefined,
+          recoveryLog: res.recoveryLog,
+          ...computeNextFailureRetryMeta(feed, now, {
+            forceReconnect: true,
+            fallbackActive: false
+          })
+        };
+      }
+
+      setRssHealthOverrides((prev) => ({
+        ...prev,
+        [feed.id]: patch
+      }));
+    } finally {
+      setReconnectingFeedIds((prev) => prev.filter((id) => id !== feed.id));
     }
   }, []);
+
+  // Forçage en lot de tous les flux RSS bloqués ou en repli
+  const handleForceReconnectAllBlockedRss = useCallback(
+    async (feedsToRetry: RssFeedHealth[]) => {
+      if (feedsToRetry.length === 0) return;
+      setBulkReconnectProgress({ current: 0, total: feedsToRetry.length });
+      let completed = 0;
+      const batchSize = 4;
+      try {
+        for (let i = 0; i < feedsToRetry.length; i += batchSize) {
+          const batch = feedsToRetry.slice(i, i + batchSize);
+          await Promise.all(
+            batch.map(async (f) => {
+              await handleForceReconnectRssFeed(f);
+              completed += 1;
+              setBulkReconnectProgress({ current: completed, total: feedsToRetry.length });
+            })
+          );
+        }
+      } finally {
+        setBulkReconnectProgress(null);
+      }
+    },
+    [handleForceReconnectRssFeed]
+  );
 
   // Synchronisation temps réel complète (OSINT GitHub + URLs veillées utilisateur)
   const refreshAllLiveFeeds = useCallback(async () => {
@@ -339,7 +505,7 @@ export function App() {
         setBaseIncidents(live.incidents);
       }
       if (live.rssHealth.length > 0) {
-        setRssHealth(live.rssHealth);
+        setRssHealthRaw(live.rssHealth);
       }
       if (live.trends) {
         setTrends(live.trends);
@@ -351,7 +517,7 @@ export function App() {
       setLoadingError(null);
 
       if (watchedSourcesRef.current.length > 0) {
-        await scanWatchedSources(watchedSourcesRef.current);
+        await scanWatchedSources(watchedSourcesRef.current, { force: false });
       }
     } catch (err) {
       setLoadingError((err as Error).message);
@@ -373,14 +539,14 @@ export function App() {
     }
   }, []);
 
-  // Chargement initial + actualisation temps réel automatique toutes les 2 minutes
+  // Chargement initial + actualisation temps réel automatique toutes les 60 secondes (Noctua Live)
   useEffect(() => {
     reloadGeoJson();
     refreshAllLiveFeeds();
 
     const liveInterval = window.setInterval(() => {
       refreshAllLiveFeeds();
-    }, 120_000);
+    }, 60_000);
 
     return () => window.clearInterval(liveInterval);
   }, [reloadGeoJson, refreshAllLiveFeeds]);
@@ -428,7 +594,13 @@ export function App() {
       enabled: true
     };
     setWatchedSources((prev) => [newSource, ...prev]);
-    await scanWatchedSources([newSource]);
+    await scanWatchedSources([newSource], { force: true });
+  };
+
+  const handleForceReconnectWatchedSource = async (id: string) => {
+    const target = watchedSourcesRef.current.find((s) => s.id === id);
+    if (!target) return;
+    await scanWatchedSources([target], { force: true });
   };
 
   const handleToggleWatchedSource = (id: string) => {
@@ -714,7 +886,8 @@ export function App() {
           onAddSource={handleAddWatchedSource}
           onToggleSource={handleToggleWatchedSource}
           onDeleteSource={handleDeleteWatchedSource}
-          onScanNow={() => scanWatchedSources(watchedSources)}
+          onScanNow={() => scanWatchedSources(watchedSources, { force: true })}
+          onForceReconnectSource={handleForceReconnectWatchedSource}
           onClose={() => setShowWatchedSourcesModal(false)}
         />
       )}
@@ -870,6 +1043,10 @@ export function App() {
             aiConfig={aiConfig}
             onSaveConfig={handleSaveAiConfig}
             rssHealth={rssHealth}
+            reconnectingFeedIds={reconnectingFeedIds}
+            bulkReconnectProgress={bulkReconnectProgress}
+            onForceReconnectFeed={handleForceReconnectRssFeed}
+            onForceReconnectAllBlocked={handleForceReconnectAllBlockedRss}
           />
         )}
       </main>
@@ -885,6 +1062,15 @@ export function App() {
           Consulter la charte RGPD
         </button>
       </footer>
+
+      {/* Bandeau défilant discret style chaîne d'info — Noctua Live (renouvelé toutes les 60 s) */}
+      <NoctuaLiveTicker
+        incidents={incidents}
+        lastLiveSyncAt={lastLiveSyncAt}
+        isLiveSyncing={isLiveSyncing}
+        onRefreshNow={refreshAllLiveFeeds}
+        onSelectIncident={handleInspectIncidentOnMap}
+      />
     </div>
   );
 }

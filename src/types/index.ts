@@ -44,6 +44,8 @@ export interface SireneInfo {
 
 export type DataOrigin = 'VERIFIED_OSINT' | 'DEMO_ILLUSTRATION';
 
+export type RssReconnectState = 'ok' | 'scheduled' | 'deferred_next_day' | 'fallback_active';
+
 export interface WatchedUrlSource {
   id: string;
   name: string;
@@ -55,6 +57,16 @@ export interface WatchedUrlSource {
   lastMessage?: string;
   articlesFound: number;
   enabled: boolean;
+  reconnectState?: RssReconnectState;
+  retryAttemptsToday?: number;
+  maxRetriesPerDay?: number;
+  lastAttemptAt?: string;
+  nextRetryAt?: string;
+  deferredUntil?: string;
+  retryCycleDate?: string;
+  resolvedUrl?: string;
+  recoveryMethod?: string;
+  recoveryLog?: string[];
 }
 
 export interface Incident {
@@ -196,6 +208,16 @@ export interface RssFeedHealth {
   errorMessage?: string;
   custom?: boolean;
   disabled?: boolean;
+  reconnectState?: RssReconnectState;
+  retryAttemptsToday?: number;
+  maxRetriesPerDay?: number;
+  lastAttemptAt?: string;
+  nextRetryAt?: string;
+  deferredUntil?: string;
+  retryCycleDate?: string;
+  resolvedUrl?: string;
+  recoveryMethod?: string;
+  recoveryLog?: string[];
 }
 
 export interface WatchlistEntity {

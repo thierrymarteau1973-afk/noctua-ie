@@ -11,10 +11,12 @@ import {
   Globe,
   Rss,
   Newspaper,
-  BookOpen
+  BookOpen,
+  Clock
 } from 'lucide-react';
 import { WatchedUrlSource } from '../types';
 import { formatParisTime } from '../services/customWatchService';
+import { describeRecoveryMethod, MAX_RETRIES_PER_DAY } from '../services/rssReconnectService';
 
 interface WatchedSourcesModalProps {
   sources: WatchedUrlSource[];
@@ -23,6 +25,7 @@ interface WatchedSourcesModalProps {
   onToggleSource: (id: string) => void;
   onDeleteSource: (id: string) => void;
   onScanNow: () => Promise<void>;
+  onForceReconnectSource?: (id: string) => Promise<void>;
   onClose: () => void;
 }
 
@@ -44,6 +47,7 @@ export const WatchedSourcesModal: React.FC<WatchedSourcesModalProps> = ({
   onToggleSource,
   onDeleteSource,
   onScanNow,
+  onForceReconnectSource,
   onClose
 }) => {
   const [name, setName] = useState('');
@@ -261,22 +265,39 @@ export const WatchedSourcesModal: React.FC<WatchedSourcesModalProps> = ({
                           <span className="rounded border border-red-400/80 bg-red-600/30 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-red-100">
                             {src.kind}
                           </span>
-                          {src.lastStatus === 'ok' && (
+                          {src.lastStatus === 'ok' && src.reconnectState !== 'fallback_active' && (
                             <span className="inline-flex items-center gap-1 rounded border border-emerald-400/80 bg-emerald-950/70 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200">
                               <CheckCircle2 className="w-3 h-3" />
                               {src.articlesFound} publication(s)
                             </span>
                           )}
-                          {src.lastStatus === 'error' && (
+                          {src.reconnectState === 'fallback_active' && (
                             <span className="inline-flex items-center gap-1 rounded border border-amber-400/80 bg-amber-950/70 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">
                               <AlertTriangle className="w-3 h-3" />
-                              Accès limité
+                              Repli Google News ({src.articlesFound})
+                            </span>
+                          )}
+                          {src.lastStatus === 'error' && src.reconnectState === 'deferred_next_day' && (
+                            <span className="inline-flex items-center gap-1 rounded border border-orange-400/80 bg-orange-950/70 px-1.5 py-0.5 text-[10px] font-bold text-orange-200">
+                              <Clock className="w-3 h-3" />
+                              Reporté demain ({src.retryAttemptsToday ?? MAX_RETRIES_PER_DAY}/{src.maxRetriesPerDay ?? MAX_RETRIES_PER_DAY})
+                            </span>
+                          )}
+                          {src.lastStatus === 'error' && src.reconnectState !== 'deferred_next_day' && (
+                            <span className="inline-flex items-center gap-1 rounded border border-amber-400/80 bg-amber-950/70 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">
+                              <AlertTriangle className="w-3 h-3" />
+                              Bloqué · essai {src.retryAttemptsToday ?? 0}/{src.maxRetriesPerDay ?? MAX_RETRIES_PER_DAY}
+                            </span>
+                          )}
+                          {src.recoveryMethod && (
+                            <span className="rounded border border-cyan-500/50 bg-cyan-950/60 px-1.5 py-0.5 text-[10px] font-bold text-cyan-200">
+                              {describeRecoveryMethod(src.recoveryMethod)}
                             </span>
                           )}
                         </div>
 
                         <a
-                          href={src.url}
+                          href={src.resolvedUrl || src.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="mt-1 inline-flex items-center gap-1 text-xs font-mono text-cyan-electric underline hover:text-cyan-200 break-all"
@@ -291,9 +312,28 @@ export const WatchedSourcesModal: React.FC<WatchedSourcesModalProps> = ({
                             : `Ajoutée le ${formatParisTime(src.addedAt)}`}
                           {src.lastMessage ? ` · ${src.lastMessage}` : ''}
                         </div>
+                        {src.nextRetryAt && (src.lastStatus === 'error' || src.reconnectState === 'fallback_active') && (
+                          <div className="mt-0.5 text-[11px] font-semibold text-amber-200">
+                            {src.reconnectState === 'deferred_next_day'
+                              ? `Prochaine tentative reportée au lendemain : ${formatParisTime(src.nextRetryAt)}`
+                              : `Prochaine tentative automatique (+2h) : ${formatParisTime(src.nextRetryAt)}`}
+                          </div>
+                        )}
                       </div>
 
                       <div className="flex items-center gap-1.5">
+                        {onForceReconnectSource && src.enabled && (
+                          <button
+                            type="button"
+                            disabled={scanning}
+                            onClick={() => onForceReconnectSource(src.id)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-cyan-400 bg-cyan-950/60 px-2.5 py-1 text-[11px] font-extrabold text-cyan-100 hover:bg-cyan-800/70 disabled:opacity-50 cursor-pointer"
+                            title="Forcer immédiatement la reconnexion multi-canaux"
+                          >
+                            <RefreshCw className={`w-3 h-3 ${scanning ? 'animate-spin' : ''}`} />
+                            Forcer
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => onToggleSource(src.id)}
