@@ -1,5 +1,345 @@
 [
   {
+    "id": "INC-RSS-1798551024971-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T13:30:02.767Z",
+    "title": "Un « délai de tolérance » accordé pour payer ses amendes sur le site de l’Antai après une suspicion de cyberattaque",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Un « délai de tolérance » accordé pour payer ses amendes sur le site de l’Antai après une suspicion de cyberattaque »",
+    "targetCompany": "Fait OSINT (Le Parisien) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Parisien",
+      "url": "https://www.leparisien.fr/economie/un-delai-de-tolerance-accorde-pour-payer-ses-amendes-sur-le-site-de-lantai-apres-une-suspicion-de-cyberattaque-29-12-2026-GZOELKLCEBGLNH2GRK63QKJZCI.php",
+      "publishedAt": "2026-12-29T13:30:02.767Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798551024971-4",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T12:45:43.000Z",
+    "title": "Bercy accorde un «délai de tolérance» pour payer les amendes en ligne après une suspicion de cyberattaque",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Bercy accorde un «délai de tolérance» pour payer les amendes en ligne après une suspicion de cyberattaque »",
+    "targetCompany": "Fait OSINT (Le Figaro) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Figaro",
+      "url": "https://www.lefigaro.fr/conjoncture/bercy-accorde-un-delai-de-tolerance-pour-payer-les-amendes-en-ligne-apres-une-suspicion-de-cyberattaque-20261229",
+      "publishedAt": "2026-12-29T12:45:43.000Z",
+      "isPaywalled": true,
+      "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798551024971-5",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T12:30:28.000Z",
+    "title": "Un «délai de tolérance» pour le paiement des amendes en ligne après une suspicion de cyberattaque",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Un «délai de tolérance» pour le paiement des amendes en ligne après une suspicion de cyberattaque »",
+    "targetCompany": "Fait OSINT (Libération) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Libération",
+      "url": "https://www.liberation.fr/economie/transports/un-delai-de-tolerance-pour-le-paiement-des-amendes-en-ligne-apres-une-suspicion-de-cyberattaque-20261229_W5ZI4KQLFNEBRMEAUGJBBNNFGE/",
+      "publishedAt": "2026-12-29T12:30:28.000Z",
+      "isPaywalled": true,
+      "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798551024971-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T12:18:30.000Z",
+    "title": "Suspicion de cyberattaque du site de l’ANTAI : un \"délai de tolérance\" mis en place pour éviter que les contrevenants soient pénalisés",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Suspicion de cyberattaque du site de l’ANTAI : un \"délai de tolérance\" mis en place pour éviter que les contrevenants soient pénalisés »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/29/suspicion-de-cyberattaque-du-site-de-lantai-un-delai-de-tolerance-mis-en-place-pour-eviter-que-les-contrevenants-soient-penalises-13723841.php",
+      "publishedAt": "2026-12-29T12:18:30.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798551024971-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T12:15:11.000Z",
+    "title": "A Defensive Framework to Mitigate Agentic Attacks",
+    "summary": "The intrusion attack no longer needs a person Attackers now hand the whole intrusion to software. Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job. To understand the ",
+    "excerptProof": "« A Defensive Framework to Mitigate Agentic Attacks »",
+    "targetCompany": "Fait OSINT (The Hacker News) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement OSINT à qualifier (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "osint_signal"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+      "publishedAt": "2026-12-29T12:15:11.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798551024971-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T12:09:00.000Z",
+    "title": "Informatique. Amendes.gouv.fr toujours bloqué : un « délai de tolérance » mis en place pour payer les amendes en ligne",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Informatique. Amendes.gouv.fr toujours bloqué : un « délai de tolérance » mis en place pour payer les amendes en ligne »",
+    "targetCompany": "Fait OSINT (L'Est Républicain) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "L'Est Républicain",
+      "url": "https://www.estrepublicain.fr/societe/2026/12/29/amendes-gouv-fr-toujours-bloque-un-delai-de-tolerance-mis-en-place-pour-payer-les-amendes-en-ligne",
+      "publishedAt": "2026-12-29T12:09:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Vosges Matin",
+      "Le Progrès",
+      "Le Journal de Saône-et-Loire"
+    ]
+  },
+  {
     "id": "INC-RSS-1798545979315-1",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-29",
@@ -164,6 +504,62 @@
       "publishedAt": "2026-12-29T10:50:47.000Z",
       "isPaywalled": true,
       "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798551024971-7",
+    "dataOrigin": "VERIFIED_OSINT",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T09:25:43.000Z",
+    "title": "Finland buys $85 million anti-drone radar system after airspace incursions - Reuters",
+    "summary": "Finland buys $85 million anti-drone radar system after airspace incursions Reuters",
+    "excerptProof": "« Finland buys $85 million anti-drone radar system after airspace incursions - Reuters »",
+    "targetCompany": "Fait OSINT (Reuters (Business & Cyber)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 50.85,
+      "lng": 4.35,
+      "departmentCode": "EU-INT",
+      "departmentName": "Union européenne",
+      "regionCode": "EU",
+      "regionName": "Union européenne",
+      "countryCode": "EU",
+      "countryName": "Union européenne"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement survol / intrusion physique (source média)"
+    ],
+    "normalizedConcepts": [
+      "uav_drone",
+      "physical_intrusion"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Reuters (Business & Cyber)",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbFJVTmJzMFhvc0N5WktfN0U2dWZSdnNQRFdVM0ItbVFka180bGs5NlZqcERmZ1hxcUFHT1cxUFRwUEZmbkJqM0lwMndWa3V3UzdHZ0JDN0ZrYjFGMUhyTXl6MlpXaTVyZ1pxaGtoeGc1MHBUUUVHZU1ILTQ4Qnh1TFJ3RjJDRE5SUVlzUFh4ekZOQmFNY3JOY2JBUmMzV01mR1VUczBEMmY2U1dWQThweEtWXzhTVlljWndYNlJzcllSNXkxV1BmSXJLTFhUa0ZaLUE?oc=5",
+      "publishedAt": "2026-12-29T09:25:43.000Z",
+      "isPaywalled": false,
+      "tier": 4
     },
     "secondaryMedia": []
   },
@@ -722,62 +1118,6 @@
       "mediaName": "Le Figaro",
       "url": "https://www.lefigaro.fr/secteur/high-tech/bercy-annonce-un-vol-de-donnees-apres-une-intrusion-sur-le-site-de-consultation-du-cadastre-20261228",
       "publishedAt": "2026-12-28T20:04:33.000Z",
-      "isPaywalled": true,
-      "tier": 2
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798545979315-2",
-    "dataOrigin": "VERIFIED_OSINT",
-    "date": "2026-12-28",
-    "detectedAt": "2026-12-28T19:52:19.000Z",
-    "title": "Le fisc à nouveau victime d’un vol de données",
-    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
-    "excerptProof": "« Le fisc à nouveau victime d’un vol de données »",
-    "targetCompany": "Fait OSINT (Libération) — entité à confirmer",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "Entité à identifier manuellement",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Veille OSINT à qualifier",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": true,
-      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "vigilance",
-    "sensitivityScore": 72,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Cyberattaque / intrusion SI (source média)"
-    ],
-    "normalizedConcepts": [
-      "cyberattack",
-      "data_breach"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "À RECOUPER",
-    "primarySource": {
-      "mediaName": "Libération",
-      "url": "https://www.liberation.fr/societe/police-justice/le-fisc-a-nouveau-victime-dun-vol-de-donnees-20261228_5MES3ZZ2UZFLDGPINRTCS5PHPA/",
-      "publishedAt": "2026-12-28T19:52:19.000Z",
       "isPaywalled": true,
       "tier": 2
     },
