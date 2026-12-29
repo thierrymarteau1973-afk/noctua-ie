@@ -1,5 +1,119 @@
 [
   {
+    "id": "INC-RSS-1798572460989-4",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T18:53:21.000Z",
+    "title": "Le jeu Virtual Regatta victime d'une cyberattaque, des données personnelles de joueurs ont été copiées",
+    "summary": "Le célèbre jeu vidéo de simulation de navigation, Virtual Regatta, annonce mardi avoir été cyberattaqué en fin de semaine dernière. Des données personnelles de joueurs ont été copiées.",
+    "excerptProof": "« Le jeu Virtual Regatta victime d'une cyberattaque, des données personnelles de joueurs ont été copiées »",
+    "targetCompany": "Fait OSINT (ICI (France Bleu — Réseau local)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "ICI (France Bleu — Réseau local)",
+      "url": "https://www.ici.fr/bretagne/finistere-29/quimper/virtual-regatta-victime-d-une-cyberattaque-des-donnees-personnelles-de-joueurs-ont-ete-copiees-3816672?at_medium=lien_RSS&at_locale=56",
+      "publishedAt": "2026-12-29T18:53:21.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798572460450-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T18:02:57.000Z",
+    "title": "Attention si vous êtes client chez Canal+ : noms, adresses, téléphones… les données des abonnés potentiellement exposées par une cyberattaque",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Attention si vous êtes client chez Canal+ : noms, adresses, téléphones… les données des abonnés potentiellement exposées par une cyberattaque »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/29/attention-si-vous-etes-client-chez-canal-noms-adresses-telephones-les-donnees-des-abonnes-potentiellement-exposees-par-une-cyberattaque-13724281.php",
+      "publishedAt": "2026-12-29T18:02:57.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798567486585-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -171,7 +285,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-3",
+    "id": "INC-RSS-1798572460989-3",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -739,7 +853,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-4",
+    "id": "INC-RSS-1798572460989-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -1188,7 +1302,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487005-2",
+    "id": "INC-RSS-1798572460989-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -2760,7 +2874,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-8",
+    "id": "INC-RSS-1798572460989-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -3323,7 +3437,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-9",
+    "id": "INC-RSS-1798572460989-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -3435,7 +3549,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-10",
+    "id": "INC-RSS-1798572460989-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -3603,7 +3717,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-13",
+    "id": "INC-RSS-1798572460989-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -3659,7 +3773,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-14",
+    "id": "INC-RSS-1798572460989-15",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-20",
@@ -5092,7 +5206,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-12",
+    "id": "INC-RSS-1798572460989-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -5863,62 +5977,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-15",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-06",
-    "detectedAt": "2026-12-06T10:19:40.000Z",
-    "title": "Passe Ton Hack d’Abord - cyber.gouv.fr",
-    "summary": "Passe Ton Hack d’Abord cyber.gouv.fr",
-    "excerptProof": "« Passe Ton Hack d’Abord - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE82bVVtU2l3emtwNVQ3VVRCZXhGYTJUUnZGQ3E5YkdTYVdPb0luZzFleXBUSjN5bUk3U0p3c005cW5FT2NNdWltTlJuSWFsUTN0MEsxd1JlRDZyUk4zY2J5Nl9SdzBtQ3NfeE5lOXU5MA?oc=5",
-      "publishedAt": "2026-12-06T10:19:40.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798495163187-7",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-02",
@@ -6029,7 +6087,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-7",
+    "id": "INC-RSS-1798572460989-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -6085,7 +6143,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-11",
+    "id": "INC-RSS-1798572460989-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-10-13",
@@ -6141,7 +6199,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-6",
+    "id": "INC-RSS-1798572460989-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-09-07",
@@ -6197,7 +6255,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798567487006-5",
+    "id": "INC-RSS-1798572460989-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
