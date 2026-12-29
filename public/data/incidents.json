@@ -560,7 +560,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798536005145-5",
+    "id": "INC-RSS-1798539419243-1",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-28",
     "detectedAt": "2026-12-28T19:52:19.000Z",
@@ -722,62 +722,6 @@
       "mediaName": "Midi Libre",
       "url": "https://www.midilibre.fr/2026/12/28/cyberattaque-sur-suez-le-site-et-lapplication-dagatheo-qui-gere-leau-pour-lagglo-dagde-sont-suspendus-les-infrastructures-deau-restent-operationnelles-13723054.php",
       "publishedAt": "2026-12-28T17:40:05.000Z",
-      "isPaywalled": true,
-      "tier": 1
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798536004314-2",
-    "dataOrigin": "VERIFIED_OSINT",
-    "date": "2026-12-28",
-    "detectedAt": "2026-12-28T16:52:00.000Z",
-    "title": "Haute-Loire. « Il fallait que ça s’arrête » : récit d’une nuit fatale à 47 moutons et un husky",
-    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
-    "excerptProof": "« Haute-Loire. « Il fallait que ça s’arrête » : récit d’une nuit fatale à 47 moutons et un husky »",
-    "targetCompany": "Fait OSINT (Le Progrès) — entité à confirmer",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "Entité à identifier manuellement",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Veille OSINT à qualifier",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": true,
-      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "vigilance",
-    "sensitivityScore": 72,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Signalement OSINT à qualifier (source média)"
-    ],
-    "normalizedConcepts": [
-      "cyberattack",
-      "osint_signal"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "À RECOUPER",
-    "primarySource": {
-      "mediaName": "Le Progrès",
-      "url": "https://www.leprogres.fr/economie/2026/12/28/il-fallait-que-ca-s-arrete-recit-d-une-nuit-fatale-a-47-moutons-et-un-husky",
-      "publishedAt": "2026-12-28T16:52:00.000Z",
       "isPaywalled": true,
       "tier": 1
     },
