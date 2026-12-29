@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Pause, Play, RefreshCw, ChevronDown, Radio } from 'lucide-react';
 import { Incident } from '../types';
 import { formatIncidentDateTime, formatParisTime } from '../services/customWatchService';
+import { resolveSourceCategory } from '../services/customMapTabsService';
 
 interface NoctuaLiveTickerProps {
   incidents: Incident[];
@@ -92,6 +93,10 @@ export const NoctuaLiveTicker: React.FC<NoctuaLiveTickerProps> = ({
                 >
                   {tickerItems.map((inc) => {
                     const isCustom = Boolean(inc.isCustomWatchedSource);
+                    const sourceCat = resolveSourceCategory(inc);
+                    const isClaim = !isCustom && sourceCat === 'claim';
+                    const isBlog = !isCustom && sourceCat === 'blog';
+                    const isOfficial = !isCustom && sourceCat === 'official';
                     const isCritical = inc.severity === 'critique';
                     const timeLabel = formatIncidentDateTime(inc);
                     return (
@@ -99,7 +104,7 @@ export const NoctuaLiveTicker: React.FC<NoctuaLiveTickerProps> = ({
                         key={`${dupIdx}-${inc.id}`}
                         type="button"
                         onClick={() => onSelectIncident(inc)}
-                        data-voice-text={`Noctua Live. ${inc.primarySource.mediaName}. ${inc.title}.`}
+                        data-voice-text={`Noctua Live. ${isOfficial ? 'Publication officielle IE. ' : isClaim ? 'Revendication. ' : isBlog ? 'Blog IE. ' : ''}${inc.primarySource.mediaName}. ${inc.title}.`}
                         title={`${inc.primarySource.mediaName} (${timeLabel}) — Cliquer pour ouvrir la fiche`}
                         className="group inline-flex items-center gap-2 px-4 py-1 text-left transition-colors hover:bg-cyan-500/15 cursor-pointer"
                       >
@@ -107,11 +112,18 @@ export const NoctuaLiveTicker: React.FC<NoctuaLiveTickerProps> = ({
                           className={`rounded px-1.5 py-0.5 text-[10px] font-extrabold uppercase ${
                             isCustom
                               ? 'border border-red-400 bg-red-600/40 text-red-100'
+                              : isClaim
+                              ? 'border border-fuchsia-400 bg-fuchsia-600/40 text-fuchsia-100'
+                              : isBlog
+                              ? 'border border-violet-400 bg-violet-600/40 text-violet-100'
+                              : isOfficial
+                              ? 'border border-sky-300 bg-sky-600/45 text-sky-100'
                               : isCritical
                               ? 'border border-amber-400/80 bg-amber-600/30 text-amber-200'
                               : 'border border-cyan-500/60 bg-cyan-950/80 text-cyan-200'
                           }`}
                         >
+                          {isOfficial ? 'OFFICIEL IE · ' : isClaim ? 'REVENDIC. · ' : isBlog ? 'BLOG IE · ' : ''}
                           {inc.primarySource.mediaName}
                         </span>
                         <span className="font-mono text-[10px] text-slate-400">{timeLabel}</span>

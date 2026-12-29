@@ -118,7 +118,28 @@ const KEYWORD_PATTERNS = RELEVANT_KEYWORDS.map((kw) => ({
 }));
 
 // Sources officielles cyber/IE : tous leurs avis/alertes sont intrinsèquement pertinents
-const ALWAYS_RELEVANT_SOURCE_IDS = new Set(['rss-certfr', 'rss-enisa', 'rss-cisa']);
+const ALWAYS_RELEVANT_SOURCE_IDS = new Set([
+  'rss-certfr',
+  'rss-anssi-actus',
+  'rss-sisse-dge',
+  'rss-dgsi-ingerence',
+  'rss-sgdsn-viginum',
+  'rss-drsd-bitd',
+  'rss-tresor-ief',
+  'rss-certeu-adv',
+  'rss-certeu-ti',
+  'rss-cybermalveillance',
+  'rss-enisa',
+  'rss-cisa'
+]);
+
+// Filtre strict IE pour les flux de revendications actions directes (zéro hors-sujet politique)
+const STRICT_INFRA_CLAIM_REGEX =
+  /(sabotage|seveso|usine|pyl[ôo]ne|fibre optique|sous-station|transformateur|c[âa]ble|chantier|centrale|nucl[ée]aire|gazoduc|ol[ée]oduc|raffinerie|entrep[ôo]t|plateforme logistique|site industriel|a[ée]roport|port maritime|antenne relais|data\s?center|datacenter|entreprise|sous-traitant|armement|thales|airbus|safran|dassault|naval group|totalenergies|edf|enedis|rte|sncf|bouygues|vinci|lafarge)/i;
+
+// Filtre géographique / filière pour Ransomware.live (revendications visant la France ou filières stratégiques)
+const RANSOMWARE_FR_STRATEGIC_REGEX =
+  /(france|french|\.fr\b|paris|lyon|marseille|toulouse|bordeaux|nantes|lille|strasbourg|rennes|nice|grenoble|pau|brest|toulon|airbus|safran|thales|dassault|naval|aerospace|defense|energy|hospital|chu\b|mairie|commune|d[ée]partement)/i;
 
 function getMatchedKeywords(item) {
   const blob = `${item.title} ${item.description}`;
@@ -127,11 +148,19 @@ function getMatchedKeywords(item) {
 
 function isRelevantArticle(item, source) {
   if (source && ALWAYS_RELEVANT_SOURCE_IDS.has(source.id)) return true;
+  const blob = `${item.title} ${item.description}`;
+  if (source?.id === 'claim-ransomwarelive') {
+    return RANSOMWARE_FR_STRATEGIC_REGEX.test(blob);
+  }
+  if (source?.sourceCategory === 'claim') {
+    // Exige un lien explicite avec un site industriel, une infrastructure critique ou une entreprise
+    return STRICT_INFRA_CLAIM_REGEX.test(blob);
+  }
   const matched = getMatchedKeywords(item);
   // Exclure le mot "liquidation" seul s'il s'agit d'un magasin grand public sans dimension industrielle/judiciaire
   if (matched.length === 1 && matched[0] === 'liquidation') {
     return /liquidation judiciaire|tribunal de commerce|redressement|usine|industrie|sous-traitant/i.test(
-      `${item.title} ${item.description}`
+      blob
     );
   }
   return matched.length > 0;
@@ -228,6 +257,7 @@ async function fetchFeed(source, prevHealth) {
     name: source.name,
     tier: source.tier,
     tierLabel: source.tierLabel,
+    sourceCategory: source.sourceCategory || 'press',
     regionHint: source.regionHint,
     url: source.url,
     language: source.language
@@ -419,6 +449,7 @@ async function main() {
     addedIncidents.push({
       id: `INC-RSS-${Date.now()}-${addedIncidents.length + 1}`,
       dataOrigin: 'VERIFIED_OSINT',
+      sourceCategory: best.source.sourceCategory || (isOfficial ? 'official' : 'press'),
       date: today,
       detectedAt: best.publishedAt,
       title: best.title,

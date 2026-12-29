@@ -44,6 +44,36 @@ export interface SireneInfo {
 
 export type DataOrigin = 'VERIFIED_OSINT' | 'DEMO_ILLUSTRATION';
 
+export type SourceCategory = 'press' | 'official' | 'blog' | 'claim';
+
+export type CustomMapPinCategory =
+  | 'Site sensible / OIV'
+  | 'Entreprise cible'
+  | 'Observation drone / intrusion'
+  | 'Infrastructure critique'
+  | 'Acteur / Point d’enquête'
+  | 'Autre repère';
+
+export interface CustomMapPin {
+  id: string;
+  title: string;
+  category: CustomMapPinCategory;
+  notes: string;
+  lat: number;
+  lng: number;
+  createdAt: string;
+  url?: string;
+}
+
+export interface CustomMapTab {
+  id: string;
+  name: string;
+  color: string; // Hex color for markers & tab dot
+  showOsintBackground: boolean;
+  createdAt: string;
+  pins: CustomMapPin[];
+}
+
 export type RssReconnectState = 'ok' | 'scheduled' | 'deferred_next_day' | 'fallback_active';
 
 export interface WatchedUrlSource {
@@ -72,6 +102,7 @@ export interface WatchedUrlSource {
 export interface Incident {
   id: string;
   dataOrigin?: DataOrigin; // Distinction stricte entre fait réel sourcé et jeu de démonstration
+  sourceCategory?: SourceCategory; // Distinction visuelle : presse, officiel, blog IE, revendication
   isCustomWatchedSource?: boolean; // Publication issue d'une URL média/site/blog veillée par l'utilisateur
   watchedSourceId?: string;
   watchedSourceName?: string;
@@ -198,6 +229,7 @@ export interface RssFeedHealth {
   name: string;
   tier: 1 | 2 | 3 | 4;
   tierLabel: string;
+  sourceCategory?: SourceCategory;
   regionHint?: string;
   url: string;
   language: 'FR' | 'EN' | 'ES' | 'IT' | 'DE' | 'NL';

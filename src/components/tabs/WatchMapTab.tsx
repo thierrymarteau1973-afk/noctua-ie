@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Filter,
   Radar,
@@ -29,6 +29,7 @@ import {
   getParisMapRefreshSchedule
 } from '../../services/customWatchService';
 import { SireneLookupResult } from '../../services/sireneService';
+import { resolveSourceCategory } from '../../services/customMapTabsService';
 
 interface WatchMapTabProps {
   userKey: string;
@@ -87,6 +88,10 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
   nextMapRefreshLabel,
   onManualMapRefresh
 }) => {
+  const [sourceFeedFilter, setSourceFeedFilter] = useState<
+    'ALL' | 'OFFICIAL' | 'PRESS' | 'BLOG' | 'CLAIM' | 'CUSTOM'
+  >('ALL');
+
   const multiFilteredIncidents = applyMultiCriteriaFilters(incidents, multiFilters);
 
   // Fenêtre anti-surcharge de la carte : par défaut, seuls les faits publiés/détectés
@@ -125,6 +130,30 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
   });
 
   const scopedIncidents = combinedScoped;
+  const visibleFeedIncidents = scopedIncidents.filter((inc) => {
+    if (sourceFeedFilter === 'ALL') return true;
+    if (sourceFeedFilter === 'CUSTOM') return Boolean(inc.isCustomWatchedSource);
+    const cat = resolveSourceCategory(inc);
+    if (sourceFeedFilter === 'OFFICIAL') return !inc.isCustomWatchedSource && cat === 'official';
+    if (sourceFeedFilter === 'BLOG') return !inc.isCustomWatchedSource && cat === 'blog';
+    if (sourceFeedFilter === 'CLAIM') return !inc.isCustomWatchedSource && cat === 'claim';
+    return !inc.isCustomWatchedSource && cat === 'press';
+  });
+
+  const officialFeedCount = scopedIncidents.filter(
+    (i) => !i.isCustomWatchedSource && resolveSourceCategory(i) === 'official'
+  ).length;
+  const blogFeedCount = scopedIncidents.filter(
+    (i) => !i.isCustomWatchedSource && resolveSourceCategory(i) === 'blog'
+  ).length;
+  const claimFeedCount = scopedIncidents.filter(
+    (i) => !i.isCustomWatchedSource && resolveSourceCategory(i) === 'claim'
+  ).length;
+  const pressFeedCount = scopedIncidents.filter(
+    (i) => !i.isCustomWatchedSource && resolveSourceCategory(i) === 'press'
+  ).length;
+  const customScopedCount = scopedIncidents.filter((i) => i.isCustomWatchedSource).length;
+
   const flash = getFlashMatinal(multiFilteredIncidents, territory);
 
   const demoCount = incidents.filter((i) => i.dataOrigin === 'DEMO_ILLUSTRATION').length;
@@ -155,6 +184,7 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         <div className="xl:col-span-7 2xl:col-span-8 space-y-2.5">
           <TacticalMap
+            userKey={userKey}
             incidents={mapIncidents}
             territory={territory}
             selectedIncidentId={selectedIncident?.id ?? null}
@@ -180,7 +210,7 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-white">
                   <Filter className="w-4 h-4 text-cyan-electric" />
-                  Fil d&apos;actualité ({scopedIncidents.length})
+                  Fil d&apos;actualité ({visibleFeedIncidents.length})
                 </h2>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/80 bg-emerald-950/70 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">
                   <Radio className={`w-3 h-3 text-emerald-400 ${isLiveSyncing ? 'animate-spin' : 'animate-pulse'}`} />
@@ -218,10 +248,37 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
                   {lastLiveSyncAt ? `MAJ : ${formatParisTime(lastLiveSyncAt)}` : 'Synchronisation...'}
                 </span>
               </div>
+
+              {/* Filtres rapides par nature de source (Presse/Officiels, Blogs IE, Revendications, Mes URLs) */}
+              <div className="flex flex-wrap items-center gap-1 pt-1">
+                {(
+                  [
+                    { id: 'ALL', label: `Tous (${scopedIncidents.length})`, activeCls: 'border-cyan-electric bg-cyan-500/20 text-white' },
+                    { id: 'OFFICIAL', label: `Officiels IE (${officialFeedCount})`, activeCls: 'border-sky-300 bg-sky-600/35 text-sky-100' },
+                    { id: 'PRESS', label: `Presse (${pressFeedCount})`, activeCls: 'border-cyan-400 bg-cyan-950/80 text-cyan-100' },
+                    { id: 'BLOG', label: `Blogs IE (${blogFeedCount})`, activeCls: 'border-violet-400 bg-violet-950/80 text-violet-100' },
+                    { id: 'CLAIM', label: `Revendic. (${claimFeedCount})`, activeCls: 'border-fuchsia-400 bg-fuchsia-950/80 text-fuchsia-100' },
+                    { id: 'CUSTOM', label: `Mes URLs (${customScopedCount})`, activeCls: 'border-red-400 bg-red-950/80 text-red-100' }
+                  ] as const
+                ).map((chip) => (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    onClick={() => setSourceFeedFilter(chip.id)}
+                    className={`rounded-md border px-2 py-0.5 text-[10px] font-extrabold transition-all cursor-pointer ${
+                      sourceFeedFilter === chip.id
+                        ? chip.activeCls
+                        : 'border-slate-700 bg-obsidian-900 text-slate-300 hover:border-slate-500'
+                    }`}
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="mt-3 flex-1 space-y-2.5 overflow-y-auto pr-1">
-              {scopedIncidents.length === 0 ? (
+              {visibleFeedIncidents.length === 0 ? (
                 <div className="rounded-xl border border-slate-700 bg-obsidian-900 p-4 text-center text-xs text-slate-300 space-y-2">
                   <p>
                     Aucun fait ne correspond à cette combinaison de filtres dans le périmètre{' '}
@@ -237,14 +294,24 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
                   </button>
                 </div>
               ) : (
-                scopedIncidents.map((inc) => {
+                visibleFeedIncidents.map((inc) => {
                   const isCustom = Boolean(inc.isCustomWatchedSource);
+                  const sourceCat = resolveSourceCategory(inc);
+                  const isBlog = !isCustom && sourceCat === 'blog';
+                  const isClaim = !isCustom && sourceCat === 'claim';
+                  const isOfficial = !isCustom && sourceCat === 'official';
                   return (
                     <div
                       key={inc.id}
                       className={`rounded-xl border-2 p-3 transition-colors ${
                         isCustom
                           ? 'border-red-500 bg-red-950/45 shadow-[0_0_16px_rgba(239,68,68,0.28)]'
+                          : isClaim
+                          ? 'border-fuchsia-400 bg-fuchsia-950/35 shadow-[0_0_14px_rgba(232,121,249,0.25)]'
+                          : isBlog
+                          ? 'border-violet-400 bg-violet-950/35 shadow-[0_0_12px_rgba(167,139,250,0.22)]'
+                          : isOfficial
+                          ? 'border-sky-400 bg-sky-950/35 shadow-[0_0_12px_rgba(56,189,248,0.22)]'
                           : selectedIncident?.id === inc.id
                           ? 'border-cyan-electric bg-cyan-950/35'
                           : 'border-slate-700 bg-obsidian-900/95 hover:border-cyan-electric/80'
@@ -255,6 +322,10 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
                           className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 font-mono text-[11px] font-extrabold ${
                             isCustom
                               ? 'border-red-400 bg-red-600/35 text-red-100'
+                              : isClaim
+                              ? 'border-fuchsia-400 bg-fuchsia-600/30 text-fuchsia-100'
+                              : isBlog
+                              ? 'border-violet-400 bg-violet-600/30 text-violet-100'
                               : 'border-cyan-electric/50 bg-cyan-950/50 text-cyan-electric'
                           }`}
                         >
@@ -267,17 +338,27 @@ export const WatchMapTab: React.FC<WatchMapTabProps> = ({
                             <span className="rounded border-2 border-red-300 bg-red-600 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
                               SOURCE VEILLÉE
                             </span>
+                          ) : isClaim ? (
+                            <span className="rounded border-2 border-fuchsia-300 bg-fuchsia-600 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                              REVENDICATION
+                            </span>
+                          ) : isBlog ? (
+                            <span className="rounded border-2 border-violet-300 bg-violet-600 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                              BLOG IE
+                            </span>
                           ) : (
                             <span
                               className={`rounded border px-2 py-0.5 text-[11px] font-extrabold uppercase ${
-                                inc.severity === 'critique'
+                                isOfficial
+                                  ? 'border-cyan-300 bg-cyan-950/90 text-cyan-100'
+                                  : inc.severity === 'critique'
                                   ? 'border-red-400 bg-red-950/80 text-red-100'
                                   : inc.severity === 'vigilance'
                                   ? 'border-amber-400 bg-amber-950/80 text-amber-100'
                                   : 'border-emerald-400 bg-emerald-950/80 text-emerald-100'
                               }`}
                             >
-                              {inc.severity}
+                              {isOfficial ? 'OFFICIEL IE' : inc.severity}
                             </span>
                           )}
                         </div>
