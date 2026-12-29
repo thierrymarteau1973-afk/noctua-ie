@@ -1,5 +1,347 @@
 [
   {
+    "id": "INC-RSS-1798557426980-10",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T15:07:33.000Z",
+    "title": "Amendes.gouv.fr toujours inaccessible : comment payer une contravention après la suspicion de cyberattaque ?",
+    "summary": "Un \"délai de tolérance\" sera instauré pour le paiement des amendes en ligne via un site de télépaiement dont l'accès a été suspendu après une suspicion de cyberattaque, a confirmé mardi la DGFiP. Il existe cependant d'autres moyens pour s'acquitter de ses contraventions.",
+    "excerptProof": "« Amendes.gouv.fr toujours inaccessible : comment payer une contravention après la suspicion de cyberattaque ? »",
+    "targetCompany": "Fait OSINT (ICI (France Bleu — Réseau local)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "ICI (France Bleu — Réseau local)",
+      "url": "https://www.ici.fr/infos/economie-social/amendes-gouv-fr-toujours-inaccessible-comment-payer-une-contravention-apres-la-suspicion-de-cyberattaque-1297826?at_medium=lien_RSS&at_locale=56",
+      "publishedAt": "2026-12-29T15:07:33.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798557426980-8",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T14:57:02.000Z",
+    "title": "Du chat écrasé à l’A380 : le quotidien du directeur d’exploitation de l’aéroport de Châteauroux",
+    "summary": "Jean-Édouard Bigrat, directeur du service d’exploitation de l’aéroport de Châteauroux, décrit son quotidien hors norme. Il évoque la gestion de l’accueil de dix Airbus A380 pendant la pandémie de Covid-19.",
+    "excerptProof": "« Du chat écrasé à l’A380 : le quotidien du directeur d’exploitation de l’aéroport de Châteauroux »",
+    "targetCompany": "Fait OSINT (La Nouvelle République) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Compromission chaîne logistique",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Fait concernant une filière stratégique / sous-traitance"
+    ],
+    "normalizedConcepts": [
+      "supply_chain",
+      "strategic_industry"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Nouvelle République",
+      "url": "https://www.lanouvellerepublique.fr/chateauroux/du-chat-ecrase-a-l-a380-le-quotidien-du-directeur-d-exploitation-de-l-aeroport-de-chateauroux-1798556215",
+      "publishedAt": "2026-12-29T14:57:02.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798557415350-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T14:55:03.000Z",
+    "title": "Les francs-maçons visés à leur tour ? Une enquête ouverte après une cyberattaque contre la Grande Loge de France",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Les francs-maçons visés à leur tour ? Une enquête ouverte après une cyberattaque contre la Grande Loge de France »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Paris (75) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Paris",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 48.8589,
+      "lng": 2.347,
+      "departmentCode": "75",
+      "departmentName": "Paris (75 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/29/les-francs-macons-vises-a-leur-tour-une-enquete-ouverte-apres-une-cyberattaque-contre-la-grande-loge-de-france-13724042.php",
+      "publishedAt": "2026-12-29T14:55:03.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798557426980-9",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T14:53:52.000Z",
+    "title": "Le fisc promet un « délai de tolérance » pour payer ses amendes en ligne après une suspicion de cyberattaque",
+    "summary": "Un « délai de tolérance » sera instauré pour le paiement des amendes en ligne via un site de télépaiement, dont l’accès a été suspendu après une suspicion de cyberattaque, a confirmé la Direction générale des finances publiques, mardi 29 décembre.",
+    "excerptProof": "« Le fisc promet un « délai de tolérance » pour payer ses amendes en ligne après une suspicion de cyberattaque »",
+    "targetCompany": "Fait OSINT (La Nouvelle République) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Nouvelle République",
+      "url": "https://www.lanouvellerepublique.fr/a-la-une/le-fisc-promet-un-delai-de-tolerance-pour-payer-ses-amendes-en-ligne-apres-une-suspicion-de-cyberattaque-1798556047",
+      "publishedAt": "2026-12-29T14:53:52.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798557415351-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T14:46:02.000Z",
+    "title": "Suspecté d’espionnage après avoir pris en photo un tramway : un Français, passionné des chemins de fer, incarcéré depuis plusieurs mois en Biélorussie",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Suspecté d’espionnage après avoir pris en photo un tramway : un Français, passionné des chemins de fer, incarcéré depuis plusieurs mois en Biélorussie »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Espionnage industriel / Captation PI",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement espionnage / ingérence (source média)"
+    ],
+    "normalizedConcepts": [
+      "industrial_espionage",
+      "interference"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/29/suspecte-despionnage-apres-avoir-pris-en-photo-un-tramway-un-francais-passionne-des-chemins-de-fer-incarcere-depuis-plusieurs-mois-en-bielorussie-13723989.php",
+      "publishedAt": "2026-12-29T14:46:02.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798557426980-7",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T14:43:03.000Z",
+    "title": "La Grande Loge de France visée par une cyberattaque, le parquet de Paris ouvre une enquête après la revendication d’un pirate",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« La Grande Loge de France visée par une cyberattaque, le parquet de Paris ouvre une enquête après la revendication d’un pirate »",
+    "targetCompany": "Fait OSINT (Nice-Matin) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Paris (75) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Paris",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 48.8589,
+      "lng": 2.347,
+      "departmentCode": "75",
+      "departmentName": "Paris (75 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Nice-Matin",
+      "url": "https://www.nicematin.com/societe/la-grande-loge-de-france-visee-par-une-cyberattaque-le-parquet-de-paris-ouvre-une-enquete-apres-la-revendication-d-un-pirate-10783586",
+      "publishedAt": "2026-12-29T14:43:03.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798554024276-3",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-29",
@@ -108,6 +450,63 @@
       "publishedAt": "2026-12-29T13:30:02.767Z",
       "isPaywalled": true,
       "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798557426980-11",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T13:18:37.000Z",
+    "title": "Guerre en Ukraine : à Kiev, la cathédrale de la Dormition panse ses plaies",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Guerre en Ukraine : à Kiev, la cathédrale de la Dormition panse ses plaies »",
+    "targetCompany": "Fait OSINT (La Croix (Économie)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement survol / intrusion physique (source média)"
+    ],
+    "normalizedConcepts": [
+      "uav_drone",
+      "physical_intrusion"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Croix (Économie)",
+      "url": "https://www.la-croix.com/religion/guerre-en-ukraine-a-kiev-la-cathedrale-de-la-dormition-panse-ses-plaies-20261229",
+      "publishedAt": "2026-12-29T13:18:37.000Z",
+      "isPaywalled": true,
+      "tier": 2
     },
     "secondaryMedia": []
   },
@@ -336,8 +735,9 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798554024275-2",
+    "id": "INC-RSS-1798557426834-5",
     "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
     "date": "2026-12-29",
     "detectedAt": "2026-12-29T12:09:00.000Z",
     "title": "Informatique. Amendes.gouv.fr toujours bloqué : un « délai de tolérance » mis en place pour payer les amendes en ligne",
@@ -390,9 +790,7 @@
       "tier": 1
     },
     "secondaryMedia": [
-      "Vosges Matin",
-      "Le Progrès",
-      "Le Journal de Saône-et-Loire"
+      "Le Progrès"
     ]
   },
   {
@@ -564,8 +962,9 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798554024275-1",
+    "id": "INC-RSS-1798557417544-3",
     "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
     "date": "2026-12-29",
     "detectedAt": "2026-12-29T10:16:27.000Z",
     "title": "Nom de code \"jundalnabi\" : il serait à l'origine de plusieurs cyberattaques, dont l'une contre l'hôpital de Perpignan, un homme de 22 ans jugé en janvier à Paris",
@@ -788,6 +1187,63 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798557426834-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T09:03:15.000Z",
+    "title": "Mort tragique dans le Golfe : un marin indien succombe à une frappe de drone dévastatrice sur un navire marchand - La Provence",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Mort tragique dans le Golfe : un marin indien succombe à une frappe de drone dévastatrice sur un navire marchand - La Provence »",
+    "targetCompany": "Fait OSINT (La Provence) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement survol / intrusion physique (source média)"
+    ],
+    "normalizedConcepts": [
+      "uav_drone",
+      "physical_intrusion"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Provence",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPZzhoeXJCa3BjNnJnVFUxb2h5SjZURlRNd2FEaGVON3h0cThSU0VRZHNKWGtUX0g0U3JjWXZ5cnhPRGplNXhzVF9oZTl3TEY2UFdLN1ZpZjM5QklGeWM5cVlKRXBqZGZuSHQzdzJuWi1yOFY3MVpXYkZoTXhYWmg4ZFRvYjdzbTUtVkl2OGluc21ZTkFibjZZaFpYd092NVhYN3BrdUhCWHM4UDhmSzVKQXZ5Q1lSMG1hWWFTUzFmWHhLRGFHdW1RNGRicXdzMFpDVmd6Mmw2Yw?oc=5",
+      "publishedAt": "2026-12-29T09:03:15.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798536004314-3",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-29",
@@ -896,6 +1352,63 @@
       "publishedAt": "2026-12-29T07:50:55.000Z",
       "isPaywalled": false,
       "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798557426980-12",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T07:04:56.000Z",
+    "title": "Attaques américaines sur Cuba : déclarations de Trump, réactions… Ce qu’il faut retenir",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Attaques américaines sur Cuba : déclarations de Trump, réactions… Ce qu’il faut retenir »",
+    "targetCompany": "Fait OSINT (La Croix (Économie)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Espionnage industriel / Captation PI",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement espionnage / ingérence (source média)"
+    ],
+    "normalizedConcepts": [
+      "industrial_espionage",
+      "interference"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Croix (Économie)",
+      "url": "https://www.la-croix.com/international/cuba-donald-trump-annonce-que-les-etats-unis-ont-frappe-le-port-de-la-havane-20261228",
+      "publishedAt": "2026-12-29T07:04:56.000Z",
+      "isPaywalled": true,
+      "tier": 2
     },
     "secondaryMedia": []
   },
@@ -1679,6 +2192,63 @@
       "publishedAt": "2026-12-28T11:43:08.000Z",
       "isPaywalled": false,
       "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798557426834-4",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-28",
+    "detectedAt": "2026-12-28T11:19:00.000Z",
+    "title": "Il survolait de nuit la maison d’arrêt de Rouen : un pilote de drone arrêté par la police - Paris Normandie",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Il survolait de nuit la maison d’arrêt de Rouen : un pilote de drone arrêté par la police - Paris Normandie »",
+    "targetCompany": "Fait OSINT (Paris-Normandie) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Rouen (76) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Rouen",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 49.4412,
+      "lng": 1.0912,
+      "departmentCode": "76",
+      "departmentName": "Rouen (76 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement survol / intrusion physique (source média)"
+    ],
+    "normalizedConcepts": [
+      "uav_drone",
+      "physical_intrusion"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Paris-Normandie",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQWnNBZU03RXF5UUVNWlFaWFp6X2tFZ0o1WWxuYWdHMzBqX3NQUzhSRjQ2bWRvN0ZqTG9QMzZXQnV5NG9QRzRZYVRNYUtldXVTTXZYNnRZV2NmcExLLXRPajUxT29xMHl2Xzh6WVlJQ3VaR1E3dFZzdzdkNzJHQTQ0OUpLR09BTkpzZjJsZHNBbXdYSm1OMWdxQ3hyLWJ5WU9FWVM2MFdxa1F1UkpWV0ZfcTJONzQ3bDZGa1ZPOHdVd0dBU0xkQjI3SzBNb0tmeHh4dERyQQ?oc=5",
+      "publishedAt": "2026-12-28T11:19:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
     },
     "secondaryMedia": []
   },
@@ -4892,6 +5462,174 @@
       "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
       "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1622/",
       "publishedAt": "2026-11-25T00:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798557426980-15",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-11-19",
+    "detectedAt": "2026-11-19T17:05:05.000Z",
+    "title": "Multiples vulnérabilités dans PHP - cyber.gouv.fr",
+    "summary": "Multiples vulnérabilités dans PHP cyber.gouv.fr",
+    "excerptProof": "« Multiples vulnérabilités dans PHP - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5rbG95cEtTaEdtNm5pb0FQdF82bEgzTjRueTQ0aFVibUp1VWpXVE1MaG1OSjdfR2VvbkpmMURNdVI5NmFzeUM1X2dWaXM2UGQ5dFh5QjBHMmFVV2xRN3JlWWhpNA?oc=5",
+      "publishedAt": "2026-11-19T17:05:05.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798557426980-14",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-09-07",
+    "detectedAt": "2026-09-07T16:46:08.000Z",
+    "title": "Fiches pratiques ReCyF - cyber.gouv.fr",
+    "summary": "Fiches pratiques ReCyF cyber.gouv.fr",
+    "excerptProof": "« Fiches pratiques ReCyF - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FdHdtTEhXNlRHQzlNX014YWprVklNSUU3SW9BckpvUk1JME55Q1NTYkMtOFZmc0lEMXN5NXVCVDBZQU9XN2IzMXBtMHM1TTVkbjM3cEl5VDRpcjhqSURrcnFHRnlnMXFzWVlXY2Y5bkY?oc=5",
+      "publishedAt": "2026-09-07T16:46:08.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798557426980-13",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2025-12-11",
+    "detectedAt": "2025-12-11T14:17:36.000Z",
+    "title": "Obtenir un certificat de signature électronique - cyber.gouv.fr",
+    "summary": "Obtenir un certificat de signature électronique cyber.gouv.fr",
+    "excerptProof": "« Obtenir un certificat de signature électronique - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQMThNbVd4Xzhxa0dId1hMTTA2OE9rclZJMHltd1VHUWtaOUJZMnRUZnBHbHZnRlYxM0p1T1hGYzdnTmRxeDBFUmlRc3pDV3dsM0RDdXd1ZnN0dEtDd19zdWtwQnRiaC05RnZPU0lNc3psWEZILTFzZm53OWdyaUxYVGVtNUJCSUVTS253Z2dCZ2szQjlQVlRwY0pLUzVCSEZmN0kzUjUyQmdlb2g3WmhFRk9ZZHhuRWdxNTI0YkRGa2xhVlZ2WlRYejh1dmJpbUdPd2Z1b3VtMlY0X041NmZJakZjQVVBSE00cWhkSnBUVkp1QTJnOTl3d3BBOU1YcHJjVmZWMndR?oc=5",
+      "publishedAt": "2025-12-11T14:17:36.000Z",
       "isPaywalled": false,
       "tier": 3
     },
