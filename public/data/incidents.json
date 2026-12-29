@@ -1,6 +1,6 @@
 [
   {
-    "id": "INC-RSS-1798585108802-4",
+    "id": "INC-RSS-1798586871969-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -464,7 +464,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108802-5",
+    "id": "INC-RSS-1798586871969-3",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -1545,7 +1545,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108803-6",
+    "id": "INC-RSS-1798586871969-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -1994,7 +1994,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108802-2",
+    "id": "INC-RSS-1798586871968-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -3566,7 +3566,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108803-9",
+    "id": "INC-RSS-1798586871969-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -4129,7 +4129,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108803-10",
+    "id": "INC-RSS-1798586871969-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -4353,7 +4353,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108803-11",
+    "id": "INC-RSS-1798586871969-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -4409,7 +4409,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108803-13",
+    "id": "INC-RSS-1798586871969-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -4465,7 +4465,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108803-15",
+    "id": "INC-RSS-1798586871969-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-20",
@@ -5898,7 +5898,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108803-14",
+    "id": "INC-RSS-1798586871969-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -6669,6 +6669,62 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798586871969-15",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-06",
+    "detectedAt": "2026-12-06T10:19:40.000Z",
+    "title": "Passe Ton Hack d’Abord - cyber.gouv.fr",
+    "summary": "Passe Ton Hack d’Abord cyber.gouv.fr",
+    "excerptProof": "« Passe Ton Hack d’Abord - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE82bVVtU2l3emtwNVQ3VVRCZXhGYTJUUnZGQ3E5YkdTYVdPb0luZzFleXBUSjN5bUk3U0p3c005cW5FT2NNdWltTlJuSWFsUTN0MEsxd1JlRDZyUk4zY2J5Nl9SdzBtQ3NfeE5lOXU5MA?oc=5",
+      "publishedAt": "2026-12-06T10:19:40.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798495163187-7",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-02",
@@ -6779,7 +6835,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108803-8",
+    "id": "INC-RSS-1798586871969-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -6835,7 +6891,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108803-12",
+    "id": "INC-RSS-1798586871969-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-10-13",
@@ -6891,7 +6947,63 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798585108803-7",
+    "id": "INC-RSS-1798586871969-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-09-07",
+    "detectedAt": "2026-09-07T16:46:08.000Z",
+    "title": "Fiches pratiques ReCyF - cyber.gouv.fr",
+    "summary": "Fiches pratiques ReCyF cyber.gouv.fr",
+    "excerptProof": "« Fiches pratiques ReCyF - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FdHdtTEhXNlRHQzlNX014YWprVklNSUU3SW9BckpvUk1JME55Q1NTYkMtOFZmc0lEMXN5NXVCVDBZQU9XN2IzMXBtMHM1TTVkbjM3cEl5VDRpcjhqSURrcnFHRnlnMXFzWVlXY2Y5bkY?oc=5",
+      "publishedAt": "2026-09-07T16:46:08.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798586871969-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
