@@ -1,5 +1,62 @@
 [
   {
+    "id": "INC-RSS-1798567486585-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T17:33:42.000Z",
+    "title": "\"Vous avez un profil très inquiétant\" : un homme de 26 ans condamné à 24 mois de prison à Auch pour violences sur sa compagne",
+    "summary": "Insultes, coups, menaces et tentatives d'intrusion au domicile de sa compagne : les faits reprochés à cet homme de 26 ans se sont accumulés en décembre. Déjà connu de la justice, il a été condamné à deux ans de prison...",
+    "excerptProof": "« \"Vous avez un profil très inquiétant\" : un homme de 26 ans condamné à 24 mois de prison à Auch pour violences sur sa compagne »",
+    "targetCompany": "Fait OSINT (La Dépêche du Midi) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement OSINT à qualifier (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "osint_signal"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Dépêche du Midi",
+      "url": "https://www.ladepeche.fr/2026/12/29/vous-avez-un-profil-tres-inquietant-un-homme-de-26-ans-condamne-a-24-mois-de-prison-a-auch-pour-violences-sur-sa-compagne-13724252.php",
+      "publishedAt": "2026-12-29T17:33:42.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798564657029-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -110,6 +167,63 @@
       "publishedAt": "2026-12-29T16:40:05.000Z",
       "isPaywalled": true,
       "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798567487006-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T16:40:00.000Z",
+    "title": "Savoie. Cartonboard La Rochette menacée de liquidication : « On a laissé un fonds prédateur liquider une usine florissante »",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Savoie. Cartonboard La Rochette menacée de liquidication : « On a laissé un fonds prédateur liquider une usine florissante » »",
+    "targetCompany": "Fait OSINT (Le Dauphiné Libéré) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Prise de contrôle / Ingérence capitalistique",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement vulnérabilité financière / capitalistique"
+    ],
+    "normalizedConcepts": [
+      "economic_vulnerability",
+      "hostile_takeover"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Dauphiné Libéré",
+      "url": "https://www.ledauphine.com/social/2026/12/29/cartonboard-la-rochette-menacee-de-liquidication-on-a-laisse-un-fonds-predateur-liquider-une-usine-florissante",
+      "publishedAt": "2026-12-29T16:40:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
     },
     "secondaryMedia": []
   },
@@ -625,7 +739,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-4",
+    "id": "INC-RSS-1798567487006-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -1074,7 +1188,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657028-1",
+    "id": "INC-RSS-1798567487005-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -2646,7 +2760,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-8",
+    "id": "INC-RSS-1798567487006-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -3209,7 +3323,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-9",
+    "id": "INC-RSS-1798567487006-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -3321,7 +3435,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-10",
+    "id": "INC-RSS-1798567487006-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -3489,7 +3603,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-13",
+    "id": "INC-RSS-1798567487006-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -3545,7 +3659,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-14",
+    "id": "INC-RSS-1798567487006-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-20",
@@ -4978,7 +5092,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-12",
+    "id": "INC-RSS-1798567487006-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -5749,7 +5863,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-15",
+    "id": "INC-RSS-1798567487006-15",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-06",
@@ -5915,7 +6029,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-7",
+    "id": "INC-RSS-1798567487006-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -5971,7 +6085,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-11",
+    "id": "INC-RSS-1798567487006-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-10-13",
@@ -6027,7 +6141,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-6",
+    "id": "INC-RSS-1798567487006-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-09-07",
@@ -6083,7 +6197,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798564657029-5",
+    "id": "INC-RSS-1798567487006-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
