@@ -1,5 +1,184 @@
 [
   {
+    "id": "INC-RSS-1798581938896-5",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T22:02:29.109Z",
+    "title": "L’enseigne Monoprix elle aussi touchée par une cyberattaque, l’incident « désormais maîtrisé »",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« L’enseigne Monoprix elle aussi touchée par une cyberattaque, l’incident « désormais maîtrisé » »",
+    "targetCompany": "Fait OSINT (Le Parisien) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Parisien",
+      "url": "https://www.leparisien.fr/high-tech/lenseigne-monoprix-elle-aussi-touchee-par-une-cyberattaque-lincident-desormais-maitrise-29-12-2026-VB2RL2S22BA3JKKEOUY2LCPU74.php",
+      "publishedAt": "2026-12-29T22:02:29.109Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798581938392-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T21:46:00.000Z",
+    "title": "Sécurité. Cyberattaque du cadastre : 35 millions de propriétaires potentiellement piratés",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Sécurité. Cyberattaque du cadastre : 35 millions de propriétaires potentiellement piratés »",
+    "targetCompany": "Fait OSINT (L'Est Républicain) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "L'Est Républicain",
+      "url": "https://www.estrepublicain.fr/defense-guerre-conflit/2026/12/29/cyberattaque-du-cadastre-35-millions-de-proprietaires-potentiellement-pirates",
+      "publishedAt": "2026-12-29T21:46:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Le Républicain Lorrain",
+      "L'Alsace",
+      "Vosges Matin",
+      "Le Progrès",
+      "Le Dauphiné Libéré",
+      "Le Bien Public",
+      "Le Journal de Saône-et-Loire"
+    ]
+  },
+  {
+    "id": "INC-RSS-1798581938392-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T21:12:17.000Z",
+    "title": "L’enseigne Monoprix à son tour ciblée par une cyberattaque",
+    "summary": "À l’image de plusieurs autres entreprises françaises victimes de cyberattaques peu de temps avant Noël, l’enseigne Monoprix vient également d’être ciblée par les hackers.",
+    "excerptProof": "« L’enseigne Monoprix à son tour ciblée par une cyberattaque »",
+    "targetCompany": "Fait OSINT (Ouest-France) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Ouest-France",
+      "url": "https://www.ouest-france.fr/societe/cyberattaque/lenseigne-monoprix-a-son-tour-ciblee-par-une-cyberattaque-f51389d8-03ca-11f2-9efb-48a3d252f214?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+      "publishedAt": "2026-12-29T21:12:17.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798578695523-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -171,7 +350,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-5",
+    "id": "INC-RSS-1798581938896-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -285,7 +464,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-4",
+    "id": "INC-RSS-1798581938896-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -394,6 +573,63 @@
       "url": "https://www.ici.fr/bretagne/finistere-29/quimper/virtual-regatta-victime-d-une-cyberattaque-des-donnees-personnelles-de-joueurs-ont-ete-copiees-3816672?at_medium=lien_RSS&at_locale=56",
       "publishedAt": "2026-12-29T18:53:21.000Z",
       "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798581938896-4",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T18:09:24.000Z",
+    "title": "Ain-Saône-et-Loire. Lamberet en redressement judiciaire : décision ce mercredi",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Ain-Saône-et-Loire. Lamberet en redressement judiciaire : décision ce mercredi »",
+    "targetCompany": "Fait OSINT (Le Journal de Saône-et-Loire) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Lyon (69) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Lyon",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 45.758,
+      "lng": 4.8351,
+      "departmentCode": "69",
+      "departmentName": "Lyon (69 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Prise de contrôle / Ingérence capitalistique",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement vulnérabilité financière / capitalistique"
+    ],
+    "normalizedConcepts": [
+      "economic_vulnerability",
+      "hostile_takeover"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Journal de Saône-et-Loire",
+      "url": "https://www.lejsl.com/economie/2026/12/29/lamberet-en-redressement-judiciaire-decision-ce-mercredi",
+      "publishedAt": "2026-12-29T18:09:24.000Z",
+      "isPaywalled": true,
       "tier": 1
     },
     "secondaryMedia": []
@@ -1195,7 +1431,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-7",
+    "id": "INC-RSS-1798581938896-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -1644,7 +1880,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-2",
+    "id": "INC-RSS-1798581938391-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -3216,7 +3452,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-11",
+    "id": "INC-RSS-1798581938896-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -3779,7 +4015,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-12",
+    "id": "INC-RSS-1798581938896-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -3891,7 +4127,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-13",
+    "id": "INC-RSS-1798581938896-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5436,62 +5672,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-15",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-15",
-    "detectedAt": "2026-12-15T08:00:00.000Z",
-    "title": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr",
-    "summary": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques cyber.gouv.fr",
-    "excerptProof": "« France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSUNiNGZuUG92QWdWUHRJaWJmN29RbjhCZ2JtcGVIcGNBMDFDX1R2dG52Mm5VVWFyVHZ4M1IxdWVGSElONHdGdkE3VWdJNW5BX29vNERYX3hKaHNfSlJTR1pTcXVfbW5pR3N1clYyYUZMWUt5RmwtUjdIeEFoNl8yalRVdFE?oc=5",
-      "publishedAt": "2026-12-15T08:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798496929083-9",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-15",
@@ -6317,7 +6497,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-10",
+    "id": "INC-RSS-1798581938896-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -6373,7 +6553,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-14",
+    "id": "INC-RSS-1798581938896-15",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-10-13",
@@ -6429,7 +6609,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-9",
+    "id": "INC-RSS-1798581938896-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-09-07",
@@ -6485,7 +6665,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798578699809-8",
+    "id": "INC-RSS-1798581938896-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
