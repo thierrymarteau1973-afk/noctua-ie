@@ -1,5 +1,62 @@
 [
   {
+    "id": "INC-RSS-1798575119428-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T19:34:38.000Z",
+    "title": "Après l’aéroport de Nice il y a quelques jours, Canal+ appelle ses abonnés à la prudence suite à la cyberattaque d’un prestataire",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Après l’aéroport de Nice il y a quelques jours, Canal+ appelle ses abonnés à la prudence suite à la cyberattaque d’un prestataire »",
+    "targetCompany": "Fait OSINT (Nice-Matin) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Nice (06) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Nice",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 43.7032,
+      "lng": 7.2528,
+      "departmentCode": "06",
+      "departmentName": "Nice (06 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Nice-Matin",
+      "url": "https://www.nicematin.com/culture/television/apres-l-aeroport-de-nice-il-y-a-quelques-jours-canal-appelle-ses-abonnes-a-la-prudence-suite-a-la-cyberattaque-d-un-prestataire-10783656",
+      "publishedAt": "2026-12-29T19:34:38.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798572460989-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -285,14 +342,14 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-3",
+    "id": "INC-RSS-1798575119259-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
     "detectedAt": "2026-12-29T16:40:00.000Z",
-    "title": "Savoie. Cartonboard La Rochette menacée de liquidication : « On a laissé un fonds prédateur liquider une usine florissante »",
+    "title": "Savoie. Cartonboard La Rochette menacée de liquidation : « On a laissé un fonds prédateur liquider une usine florissante »",
     "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
-    "excerptProof": "« Savoie. Cartonboard La Rochette menacée de liquidication : « On a laissé un fonds prédateur liquider une usine florissante » »",
+    "excerptProof": "« Savoie. Cartonboard La Rochette menacée de liquidation : « On a laissé un fonds prédateur liquider une usine florissante » »",
     "targetCompany": "Fait OSINT (Le Dauphiné Libéré) — entité à confirmer",
     "sirene": {
       "siret": "Non qualifié — vérification Sirene requise",
@@ -853,7 +910,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-5",
+    "id": "INC-RSS-1798575119428-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -1302,7 +1359,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-2",
+    "id": "INC-RSS-1798575119258-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -2874,7 +2931,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-9",
+    "id": "INC-RSS-1798575119428-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -3437,7 +3494,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-10",
+    "id": "INC-RSS-1798575119428-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -3549,7 +3606,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-11",
+    "id": "INC-RSS-1798575119428-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -3717,7 +3774,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-14",
+    "id": "INC-RSS-1798575119428-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -3773,7 +3830,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-15",
+    "id": "INC-RSS-1798575119428-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-20",
@@ -5206,7 +5263,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-13",
+    "id": "INC-RSS-1798575119428-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -5977,6 +6034,62 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798575119428-15",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-06",
+    "detectedAt": "2026-12-06T10:19:40.000Z",
+    "title": "Passe Ton Hack d’Abord - cyber.gouv.fr",
+    "summary": "Passe Ton Hack d’Abord cyber.gouv.fr",
+    "excerptProof": "« Passe Ton Hack d’Abord - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE82bVVtU2l3emtwNVQ3VVRCZXhGYTJUUnZGQ3E5YkdTYVdPb0luZzFleXBUSjN5bUk3U0p3c005cW5FT2NNdWltTlJuSWFsUTN0MEsxd1JlRDZyUk4zY2J5Nl9SdzBtQ3NfeE5lOXU5MA?oc=5",
+      "publishedAt": "2026-12-06T10:19:40.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798495163187-7",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-02",
@@ -6087,7 +6200,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-8",
+    "id": "INC-RSS-1798575119428-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -6143,7 +6256,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-12",
+    "id": "INC-RSS-1798575119428-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-10-13",
@@ -6199,7 +6312,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-7",
+    "id": "INC-RSS-1798575119428-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-09-07",
@@ -6255,7 +6368,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798572460989-6",
+    "id": "INC-RSS-1798575119428-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
