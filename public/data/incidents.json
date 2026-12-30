@@ -1,5 +1,118 @@
 [
   {
+    "id": "INC-RSS-1798630261618-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T11:25:04.000Z",
+    "title": "Fin de parcours ? Un Airbus A380 de Qatar Airways, entré en service il y a tout juste douze ans, se pose chez Tarmac Aerosave à Tarbes",
+    "summary": "C’est un visiteur pour le moins inhabituel qui s’est posé sur l’aéroport de Tarbes-Lourdes-Pyrénées, ce mardi 29 décembre 2026. En provenance de Doha, un Airbus A380 de Qatar Airways a en effet rejoint les...",
+    "excerptProof": "« Fin de parcours ? Un Airbus A380 de Qatar Airways, entré en service il y a tout juste douze ans, se pose chez Tarmac Aerosave à Tarbes »",
+    "targetCompany": "Fait OSINT (La Dépêche du Midi) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Compromission chaîne logistique",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Fait concernant une filière stratégique / sous-traitance"
+    ],
+    "normalizedConcepts": [
+      "supply_chain",
+      "strategic_industry"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Dépêche du Midi",
+      "url": "https://www.ladepeche.fr/2026/12/30/fin-de-parcours-un-airbus-a380-de-qatar-airways-entre-en-service-il-y-a-tout-juste-douze-ans-se-pose-chez-tarmac-aerosave-a-tarbes-13724914.php",
+      "publishedAt": "2026-12-30T11:25:04.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798630261619-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T11:00:00.000Z",
+    "title": "Titres, sabotage et descentes : les tops et les flops de l’année sportive 2026 en Loir-et-Cher",
+    "summary": "L’année 2026 fut riche en événements, en histoires, en réussites et en déceptions. Autant de souvenirs que la rédaction des sports de La Nouvelle République du Loir-et-Cher vous propose de revivre. Retour non exhaustif sur ces douze derniers mois.",
+    "excerptProof": "« Titres, sabotage et descentes : les tops et les flops de l’année sportive 2026 en Loir-et-Cher »",
+    "targetCompany": "Fait OSINT (La Nouvelle République) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Sabotage / Dégradation infrastructure",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Atteinte ou menace sur infrastructure (source média)"
+    ],
+    "normalizedConcepts": [
+      "infrastructure_sabotage"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Nouvelle République",
+      "url": "https://www.lanouvellerepublique.fr/loir-et-cher/titres-sabotage-et-descentes-les-tops-et-les-flops-de-l-annee-sportive-2026-en-loir-et-cher-1798558986",
+      "publishedAt": "2026-12-30T11:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798627206045-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -917,64 +1030,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-3",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "press",
-    "date": "2026-12-30",
-    "detectedAt": "2026-12-30T05:30:00.000Z",
-    "title": "Magalie, 40 ans. « La santé, c’est pour tout le monde » : défend cette infirmière côte-d'orienne inquiète pour ses patients",
-    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
-    "excerptProof": "« Magalie, 40 ans. « La santé, c’est pour tout le monde » : défend cette infirmière côte-d'orienne inquiète pour ses patients »",
-    "targetCompany": "Fait OSINT (Le Bien Public) — entité à confirmer",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "Entité à identifier manuellement",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Veille OSINT à qualifier",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": true,
-      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Prise de contrôle / Ingérence capitalistique",
-    "severity": "vigilance",
-    "sensitivityScore": 72,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Signalement vulnérabilité financière / capitalistique"
-    ],
-    "normalizedConcepts": [
-      "economic_vulnerability",
-      "hostile_takeover"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "À RECOUPER",
-    "primarySource": {
-      "mediaName": "Le Bien Public",
-      "url": "https://www.bienpublic.com/magazine-sante/2026/12/30/magalie-40-ans-la-sante-c-est-pour-tout-le-monde",
-      "publishedAt": "2026-12-30T05:30:00.000Z",
-      "isPaywalled": true,
-      "tier": 1
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798627206045-2",
+    "id": "INC-RSS-1798630261619-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-30",
@@ -1030,7 +1086,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-5",
+    "id": "INC-RSS-1798630261619-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -1611,7 +1667,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-6",
+    "id": "INC-RSS-1798630261619-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -4656,7 +4712,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-10",
+    "id": "INC-RSS-1798630261619-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -5219,7 +5275,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-11",
+    "id": "INC-RSS-1798630261619-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5443,7 +5499,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-12",
+    "id": "INC-RSS-1798630261619-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5499,7 +5555,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-13",
+    "id": "INC-RSS-1798630261619-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5555,7 +5611,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-15",
+    "id": "INC-RSS-1798630261619-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-20",
@@ -7044,7 +7100,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-14",
+    "id": "INC-RSS-1798630261619-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -7815,6 +7871,62 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798630261620-15",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-06",
+    "detectedAt": "2026-12-06T10:19:40.000Z",
+    "title": "Passe Ton Hack d’Abord - cyber.gouv.fr",
+    "summary": "Passe Ton Hack d’Abord cyber.gouv.fr",
+    "excerptProof": "« Passe Ton Hack d’Abord - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE82bVVtU2l3emtwNVQ3VVRCZXhGYTJUUnZGQ3E5YkdTYVdPb0luZzFleXBUSjN5bUk3U0p3c005cW5FT2NNdWltTlJuSWFsUTN0MEsxd1JlRDZyUk4zY2J5Nl9SdzBtQ3NfeE5lOXU5MA?oc=5",
+      "publishedAt": "2026-12-06T10:19:40.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798495163187-7",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-02",
@@ -7925,7 +8037,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-9",
+    "id": "INC-RSS-1798630261619-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -7981,7 +8093,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-7",
+    "id": "INC-RSS-1798630261619-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
@@ -8037,7 +8149,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798627206045-8",
+    "id": "INC-RSS-1798630261619-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
