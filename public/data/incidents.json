@@ -1,5 +1,62 @@
 [
   {
+    "id": "INC-RSS-1798613202122-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T06:28:22.000Z",
+    "title": "Un écran noir et un étrange message : les sites de l’Assemblée nationale et des élections législatives victimes d’une cyberattaque en pleine nuit",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Un écran noir et un étrange message : les sites de l’Assemblée nationale et des élections législatives victimes d’une cyberattaque en pleine nuit »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/30/un-ecran-noir-et-un-etrange-message-les-sites-de-lassemblee-nationale-et-des-elections-legislatives-victimes-dune-cyberattaque-en-pleine-nuit-13724859.php",
+      "publishedAt": "2026-12-30T06:28:22.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798609536394-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -57,7 +114,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536395-4",
+    "id": "INC-RSS-1798613203031-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-30",
@@ -114,7 +171,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536395-2",
+    "id": "INC-RSS-1798613202123-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-30",
@@ -170,7 +227,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536395-5",
+    "id": "INC-RSS-1798613203031-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -694,7 +751,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536395-6",
+    "id": "INC-RSS-1798613203031-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -3344,6 +3401,63 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798613203031-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-28",
+    "detectedAt": "2026-12-28T01:16:02.000Z",
+    "title": "Paris. Cyberattaque contre les francs-maçons : le hacker présumé sera jugé le 8 janvier prochain - Le Dauphiné Libéré",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Paris. Cyberattaque contre les francs-maçons : le hacker présumé sera jugé le 8 janvier prochain - Le Dauphiné Libéré »",
+    "targetCompany": "Fait OSINT (Le Dauphiné Libéré) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Paris (75) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Paris",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 48.8589,
+      "lng": 2.347,
+      "departmentCode": "75",
+      "departmentName": "Paris (75 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Dauphiné Libéré",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNQUNGTFRaNW81N1BLb1RVWVJoek16RTM2Y1FWNXB2UGRUMUpGZFdzME5nLWxiM01Db2FaR2dfVEpXVU54MWhfMmZYdEIzRVpYRVZsS2hXVlEwdHVnWjhPWjg1cXZ5cG11VFRmTHB3RmtHTnVVUzdsdC0xdWI0N2dpeE05R0VzRFN3alRNZ2pzRkF4YzdxdVBFNE5OUjlMRjYyWnZDTHRLMzBNR0RmZGZmSVNJWC12TzRmRVBrVVlzSlg3Q0l6aGkxZXpvS3JnSWVLcjdiOHhOWDJXNUZ1NXhF?oc=5",
+      "publishedAt": "2026-12-28T01:16:02.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798495071352-13",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-27",
@@ -3682,7 +3796,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536395-9",
+    "id": "INC-RSS-1798613203031-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -4245,7 +4359,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536396-10",
+    "id": "INC-RSS-1798613203031-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -4469,7 +4583,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536396-11",
+    "id": "INC-RSS-1798613203031-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -4525,7 +4639,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536396-13",
+    "id": "INC-RSS-1798613203031-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -4575,62 +4689,6 @@
       "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5iNEVBYkN0c29jc09IZEEzbTBaYW9jQVNlb3lmWGtOc1VwOGFLM3hoemhwZHpvQnJHa2c2TFRQa0pkUDVBTS1hc3lsbGNsR05aYWdzQXhUZS1wTm9WbWN5MV91YXFKOXl3cWpTY0hiQlI?oc=5",
       "publishedAt": "2026-12-21T06:07:30.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798609536396-15",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-20",
-    "detectedAt": "2026-12-20T02:50:23.000Z",
-    "title": "Qu'est-ce que la cybersécurité - cyber.gouv.fr",
-    "summary": "Qu'est-ce que la cybersécurité cyber.gouv.fr",
-    "excerptProof": "« Qu'est-ce que la cybersécurité - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBZT3k1bEFITk1JWlFJOGdEaEtSV3VYZThhNUdOeDB1a2h0ellPZ1ljempybVp1bkRIZjhrVldRUTF5am5IQTNFNDZELUFyeWNLbTJKcnlkak91SEY2ZU9CYXJ6TkV1YTQ?oc=5",
-      "publishedAt": "2026-12-20T02:50:23.000Z",
       "isPaywalled": false,
       "tier": 3
     },
@@ -6014,7 +6072,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536396-14",
+    "id": "INC-RSS-1798613203031-15",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -6895,7 +6953,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536395-8",
+    "id": "INC-RSS-1798613203031-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -6951,7 +7009,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536396-12",
+    "id": "INC-RSS-1798613203031-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-10-13",
@@ -7007,7 +7065,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798609536395-7",
+    "id": "INC-RSS-1798613203031-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
@@ -7057,6 +7115,62 @@
       "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
       "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQMThNbVd4Xzhxa0dId1hMTTA2OE9rclZJMHltd1VHUWtaOUJZMnRUZnBHbHZnRlYxM0p1T1hGYzdnTmRxeDBFUmlRc3pDV3dsM0RDdXd1ZnN0dEtDd19zdWtwQnRiaC05RnZPU0lNc3psWEZILTFzZm53OWdyaUxYVGVtNUJCSUVTS253Z2dCZ2szQjlQVlRwY0pLUzVCSEZmN0kzUjUyQmdlb2g3WmhFRk9ZZHhuRWdxNTI0YkRGa2xhVlZ2WlRYejh1dmJpbUdPd2Z1b3VtMlY0X041NmZJakZjQVVBSE00cWhkSnBUVkp1QTJnOTl3d3BBOU1YcHJjVmZWMndR?oc=5",
       "publishedAt": "2025-12-11T14:17:36.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798613203031-8",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2025-12-11",
+    "detectedAt": "2025-12-11T10:27:09.000Z",
+    "title": "Découvrir les solutions certifiées et qualifiées - cyber.gouv.fr",
+    "summary": "Découvrir les solutions certifiées et qualifiées cyber.gouv.fr",
+    "excerptProof": "« Découvrir les solutions certifiées et qualifiées - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOdlpXTVpXU01BX3k2Z0ZBeXdCRFNjNVEySUE4MHRMMWFWYjQ3QnMzWVFNdWhMUTRkSm5qTmFZazRiU0QzMlltdWx5Ync0ZG5UWW1tV3FvUGpacW9ZVHJORzZCRXRzbVE4V0I4cUpJLVk1bERudlF4TE9ZTVFnTmMxZVIxeEo1UGlZT1AxNWgyYkRZZlJoQ2NndXpCWWNqTk5kb1RVZjMxa3ZfTVJYZEVGdU1VTDhwZW4ycEJQQ20wU3dremVjNkFLOEctLXNVbXJFelhqZ3RBMlBadndzRFR1YlhB?oc=5",
+      "publishedAt": "2025-12-11T10:27:09.000Z",
       "isPaywalled": false,
       "tier": 3
     },
