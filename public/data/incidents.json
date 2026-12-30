@@ -1,5 +1,62 @@
 [
   {
+    "id": "INC-RSS-1798634084712-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T12:00:03.000Z",
+    "title": "Noms, adresses, dates de naissance : Monoprix victime d’une cyberattaque, des données personnelles de clients pourraient avoir été compromises",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Noms, adresses, dates de naissance : Monoprix victime d’une cyberattaque, des données personnelles de clients pourraient avoir été compromises »",
+    "targetCompany": "Fait OSINT (Nice-Matin) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Nice-Matin",
+      "url": "https://www.nicematin.com/societe/noms-adresses-dates-de-naissance-monoprix-victime-d-une-cyberattaque-des-donnees-personnelles-de-clients-pourraient-avoir-ete-compromises-10783822",
+      "publishedAt": "2026-12-30T12:00:03.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798630261618-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -1030,63 +1087,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261619-2",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "press",
-    "date": "2026-12-30",
-    "detectedAt": "2026-12-30T05:00:00.000Z",
-    "title": "Haute-Saône. Téléphonie fixe : 22 communes concernées par la fin du réseau cuivre au 31 janvier",
-    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
-    "excerptProof": "« Haute-Saône. Téléphonie fixe : 22 communes concernées par la fin du réseau cuivre au 31 janvier »",
-    "targetCompany": "Fait OSINT (L'Est Républicain) — entité à confirmer",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "Entité à identifier manuellement",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Veille OSINT à qualifier",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": true,
-      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Sabotage / Dégradation infrastructure",
-    "severity": "vigilance",
-    "sensitivityScore": 72,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Atteinte ou menace sur infrastructure (source média)"
-    ],
-    "normalizedConcepts": [
-      "infrastructure_sabotage"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "À RECOUPER",
-    "primarySource": {
-      "mediaName": "L'Est Républicain",
-      "url": "https://www.estrepublicain.fr/economie/2026/12/30/telephonie-fixe-22-communes-concernees-par-la-fin-du-reseau-cuivre-au-31-janvier",
-      "publishedAt": "2026-12-30T05:00:00.000Z",
-      "isPaywalled": true,
-      "tier": 1
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798630261619-4",
+    "id": "INC-RSS-1798634084712-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -1667,7 +1668,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261619-5",
+    "id": "INC-RSS-1798634084712-3",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -4712,7 +4713,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261619-9",
+    "id": "INC-RSS-1798634084712-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -5275,7 +5276,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261619-10",
+    "id": "INC-RSS-1798634084712-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5499,7 +5500,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261619-11",
+    "id": "INC-RSS-1798634084712-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5555,7 +5556,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261619-12",
+    "id": "INC-RSS-1798634084712-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5611,7 +5612,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261619-14",
+    "id": "INC-RSS-1798634084712-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-20",
@@ -7100,7 +7101,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261619-13",
+    "id": "INC-RSS-1798634084712-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -7761,6 +7762,62 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798634084712-15",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-09",
+    "detectedAt": "2026-12-09T12:57:46.000Z",
+    "title": "Objet : [MàJ] Multiples vulnérabilités dans Microsoft .NET et Windows IIS - cyber.gouv.fr",
+    "summary": "Objet : [MàJ] Multiples vulnérabilités dans Microsoft .NET et Windows IIS cyber.gouv.fr",
+    "excerptProof": "« Objet : [MàJ] Multiples vulnérabilités dans Microsoft .NET et Windows IIS - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5WZ3lzSlZHZE55U004aWo5OTc0MHNtSjM3U1hqSkZvWUt0TmlqdU1yUC11cnhLYkw2bnRDTW9sYjJNMUlCS2JHSzFiREx3OWtpamlxbG1QZVVWLW1Oc1UtdWh2QQ?oc=5",
+      "publishedAt": "2026-12-09T12:57:46.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798495163187-8",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-09",
@@ -7871,7 +7928,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261620-15",
+    "id": "INC-RSS-1798634084712-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-06",
@@ -7921,6 +7978,62 @@
       "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE82bVVtU2l3emtwNVQ3VVRCZXhGYTJUUnZGQ3E5YkdTYVdPb0luZzFleXBUSjN5bUk3U0p3c005cW5FT2NNdWltTlJuSWFsUTN0MEsxd1JlRDZyUk4zY2J5Nl9SdzBtQ3NfeE5lOXU5MA?oc=5",
       "publishedAt": "2026-12-06T10:19:40.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798634084712-14",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-04",
+    "detectedAt": "2026-12-04T08:00:00.000Z",
+    "title": "Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie - cyber.gouv.fr",
+    "summary": "Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie cyber.gouv.fr",
+    "excerptProof": "« Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdGZWMURFclB5akZSSGtSTG9VSFdNZGpCOXZMeGJZUXM2Q1A5MXBITV9CTjVjcnZLYjFuMUM2U2xIbHozblEzV1AtNnNHcVhkT2M2Sm04WEZmVXhPanFwQjByTGpWUmIxaE1CcThhNjlTVFplUF9Cc2dtQmFUOW5xOTQ5emFQLTdoMTZ2OXpFUVNGQVVJNDBhVUtVUEh5NmpZdUVvcW0zcUVWTHl4RmRqYkE1UEs?oc=5",
+      "publishedAt": "2026-12-04T08:00:00.000Z",
       "isPaywalled": false,
       "tier": 3
     },
@@ -8037,7 +8150,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261619-8",
+    "id": "INC-RSS-1798634084712-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -8093,7 +8206,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261619-6",
+    "id": "INC-RSS-1798634084712-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
@@ -8149,7 +8262,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798630261619-7",
+    "id": "INC-RSS-1798634084712-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
