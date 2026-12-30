@@ -1,5 +1,62 @@
 [
   {
+    "id": "INC-RSS-1798666142372-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T19:00:00.000Z",
+    "title": "Cyberattaque : vos coordonnées bancaires sont-elles vraiment à l’abri après une fuite, comme l’affirment les entreprises piratées ?",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Cyberattaque : vos coordonnées bancaires sont-elles vraiment à l’abri après une fuite, comme l’affirment les entreprises piratées ? »",
+    "targetCompany": "Fait OSINT (Le Figaro) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Figaro",
+      "url": "https://www.lefigaro.fr/secteur/high-tech/cyberattaque-vos-coordonnees-bancaires-sont-elles-vraiment-a-l-abri-apres-une-fuite-comme-l-affirment-les-entreprises-piratees-20261230",
+      "publishedAt": "2026-12-30T19:00:00.000Z",
+      "isPaywalled": true,
+      "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798655847249-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -228,7 +285,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728329-1",
+    "id": "INC-RSS-1798666142371-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-30",
@@ -285,7 +342,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728330-4",
+    "id": "INC-RSS-1798666142372-3",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-30",
@@ -1998,63 +2055,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728330-2",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "press",
-    "date": "2026-12-29",
-    "detectedAt": "2026-12-29T22:13:46.000Z",
-    "title": "Deux IA de Google se font pirater, des «copies» de leur code dans la nature",
-    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
-    "excerptProof": "« Deux IA de Google se font pirater, des «copies» de leur code dans la nature »",
-    "targetCompany": "Fait OSINT (Le Figaro) — entité à confirmer",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "Entité à identifier manuellement",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Veille OSINT à qualifier",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": true,
-      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "vigilance",
-    "sensitivityScore": 72,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Cyberattaque / intrusion SI (source média)"
-    ],
-    "normalizedConcepts": [
-      "cyberattack",
-      "data_breach"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "À RECOUPER",
-    "primarySource": {
-      "mediaName": "Le Figaro",
-      "url": "https://www.lefigaro.fr/secteur/high-tech/deux-ia-de-google-se-font-pirater-des-copies-de-leur-code-dans-la-nature-20261229",
-      "publishedAt": "2026-12-29T22:13:46.000Z",
-      "isPaywalled": true,
-      "tier": 2
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798581938896-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -2573,63 +2573,6 @@
       "mediaName": "Libération",
       "url": "https://www.liberation.fr/societe/police-justice/le-fisc-a-nouveau-victime-dun-vol-de-donnees-20261228_5MES3ZZ2UZFLDGPINRTCS5PHPA/",
       "publishedAt": "2026-12-29T20:43:44.000Z",
-      "isPaywalled": true,
-      "tier": 2
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798662728330-3",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "press",
-    "date": "2026-12-29",
-    "detectedAt": "2026-12-29T19:38:16.000Z",
-    "title": "La Corée du Nord a accumulé un butin record de 6,52 milliards d’euros de cryptomonnaies volées en 2026, selon les renseignements sud-coréens",
-    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
-    "excerptProof": "« La Corée du Nord a accumulé un butin record de 6,52 milliards d’euros de cryptomonnaies volées en 2026, selon les renseignements sud-coréens »",
-    "targetCompany": "Fait OSINT (Le Figaro) — entité à confirmer",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "Entité à identifier manuellement",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Veille OSINT à qualifier",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": true,
-      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "vigilance",
-    "sensitivityScore": 72,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Cyberattaque / intrusion SI (source média)"
-    ],
-    "normalizedConcepts": [
-      "cyberattack",
-      "data_breach"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "À RECOUPER",
-    "primarySource": {
-      "mediaName": "Le Figaro",
-      "url": "https://www.lefigaro.fr/secteur/high-tech/la-coree-du-nord-a-accumule-un-butin-record-de-6-52-milliards-d-euros-de-cryptomonnaies-volees-en-2026-selon-les-renseignements-sud-coreens-20261229",
-      "publishedAt": "2026-12-29T19:38:16.000Z",
       "isPaywalled": true,
       "tier": 2
     },
@@ -5624,7 +5567,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728331-8",
+    "id": "INC-RSS-1798666142372-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -6187,7 +6130,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728331-9",
+    "id": "INC-RSS-1798666142372-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -6411,7 +6354,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728331-10",
+    "id": "INC-RSS-1798666142372-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -6467,7 +6410,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728331-11",
+    "id": "INC-RSS-1798666142372-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -6523,7 +6466,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728331-13",
+    "id": "INC-RSS-1798666142372-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-20",
@@ -8124,7 +8067,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728331-12",
+    "id": "INC-RSS-1798666142372-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -8785,6 +8728,62 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798666142372-15",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-09",
+    "detectedAt": "2026-12-09T12:57:46.000Z",
+    "title": "Objet : [MàJ] Multiples vulnérabilités dans Microsoft .NET et Windows IIS - cyber.gouv.fr",
+    "summary": "Objet : [MàJ] Multiples vulnérabilités dans Microsoft .NET et Windows IIS cyber.gouv.fr",
+    "excerptProof": "« Objet : [MàJ] Multiples vulnérabilités dans Microsoft .NET et Windows IIS - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5WZ3lzSlZHZE55U004aWo5OTc0MHNtSjM3U1hqSkZvWUt0TmlqdU1yUC11cnhLYkw2bnRDTW9sYjJNMUlCS2JHSzFiREx3OWtpamlxbG1QZVVWLW1Oc1UtdWh2QQ?oc=5",
+      "publishedAt": "2026-12-09T12:57:46.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798495163187-8",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-09",
@@ -8895,7 +8894,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728331-14",
+    "id": "INC-RSS-1798666142372-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-06",
@@ -8951,7 +8950,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728331-15",
+    "id": "INC-RSS-1798666142372-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-04",
@@ -9117,7 +9116,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728331-7",
+    "id": "INC-RSS-1798666142372-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -9173,7 +9172,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728330-5",
+    "id": "INC-RSS-1798666142372-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
@@ -9229,7 +9228,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798662728331-6",
+    "id": "INC-RSS-1798666142372-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
