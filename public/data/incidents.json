@@ -1,5 +1,233 @@
 [
   {
+    "id": "INC-RSS-1798648605662-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T16:30:07.000Z",
+    "title": "« Notre ADN est vraiment toulonnais ! » : alarme anti-intrusion, brouillard opacifiant, bouclier d’ondes sonores... Folonéo booste ses solutions « sécurité-proximité »",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« « Notre ADN est vraiment toulonnais ! » : alarme anti-intrusion, brouillard opacifiant, bouclier d’ondes sonores... Folonéo booste ses solutions « sécurité-proximité » »",
+    "targetCompany": "Fait OSINT (Nice-Matin) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement OSINT à qualifier (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "osint_signal"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Nice-Matin",
+      "url": "https://www.nicematin.com/economie/notre-adn-est-vraiment-toulonnais-alarme-anti-intrusion-brouillard-opacifiant-bouclier-d-ondes-sonores-foloneo-booste-ses-solutions-securite-proximite-10762455",
+      "publishedAt": "2026-12-30T16:30:07.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798648606512-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T16:15:01.000Z",
+    "title": "Cyberattaque d’Isoskèle : la justice ouvre une enquête sur l’attaque ayant touché la filiale de La Poste et prestataire de Canal+",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Cyberattaque d’Isoskèle : la justice ouvre une enquête sur l’attaque ayant touché la filiale de La Poste et prestataire de Canal+ »",
+    "targetCompany": "Fait OSINT (Le Monde) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Paris (75) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Paris",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 48.8589,
+      "lng": 2.347,
+      "departmentCode": "75",
+      "departmentName": "Paris (75 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/30/cyberattaque-d-isoskele-la-justice-ouvre-une-enquete-sur-l-attaque-ayant-touche-la-filiale-de-la-poste-et-prestataire-de-canal_6826614_3234.html",
+      "publishedAt": "2026-12-30T16:15:01.000Z",
+      "isPaywalled": true,
+      "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798648605662-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T16:03:00.000Z",
+    "title": "À retenir ce soir : rappel de saumon, détenu évadé, cyberattaque à l'Assemblée, drogue à Salazie et jackpot à Sainte-Suzanne",
+    "summary": "BONSOIR LA RÉUNION - À la une de ce mercredi soir 30 décembre 2026 : - Risque de listériose : ne consommez pas ce saumon fumé - Saint-Paul : un...",
+    "excerptProof": "« À retenir ce soir : rappel de saumon, détenu évadé, cyberattaque à l'Assemblée, drogue à Salazie et jackpot à Sainte-Suzanne »",
+    "targetCompany": "Fait OSINT (Imaz Press Réunion) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Imaz Press Réunion",
+      "url": "https://imazpress.com/toute-l-actu/-retenir-ce-soir-422",
+      "publishedAt": "2026-12-30T16:03:00.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798648607402-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T15:37:39.000Z",
+    "title": "Cyberattaques : enquête en cours après le piratage qui éclabousse Canal +, l’aéroport de Nice et le département de Seine-Saint-Denis",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Cyberattaques : enquête en cours après le piratage qui éclabousse Canal +, l’aéroport de Nice et le département de Seine-Saint-Denis »",
+    "targetCompany": "Fait OSINT (Libération) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Nice (06) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Nice",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 43.7032,
+      "lng": 7.2528,
+      "departmentCode": "06",
+      "departmentName": "Nice (06 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Libération",
+      "url": "https://www.liberation.fr/societe/police-justice/cyberattaques-en-series-canal-informe-a-son-tour-ses-clients-dune-possible-fuite-de-donnees-20261229_ISUH233CPJGNLHIKSVMVZS2L3I/",
+      "publishedAt": "2026-12-30T15:37:39.000Z",
+      "isPaywalled": true,
+      "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798645092895-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -1372,7 +1600,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092895-1",
+    "id": "INC-RSS-1798648606512-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -1953,7 +2181,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092895-2",
+    "id": "INC-RSS-1798648606513-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -4998,7 +5226,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092896-8",
+    "id": "INC-RSS-1798648607402-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -5561,7 +5789,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092896-9",
+    "id": "INC-RSS-1798648607402-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5785,7 +6013,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092896-10",
+    "id": "INC-RSS-1798648607402-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5841,7 +6069,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092896-11",
+    "id": "INC-RSS-1798648607402-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5897,7 +6125,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092896-13",
+    "id": "INC-RSS-1798648607402-15",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-20",
@@ -7498,7 +7726,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092896-12",
+    "id": "INC-RSS-1798648607402-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -8269,118 +8497,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092896-14",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-06",
-    "detectedAt": "2026-12-06T10:19:40.000Z",
-    "title": "Passe Ton Hack d’Abord - cyber.gouv.fr",
-    "summary": "Passe Ton Hack d’Abord cyber.gouv.fr",
-    "excerptProof": "« Passe Ton Hack d’Abord - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE82bVVtU2l3emtwNVQ3VVRCZXhGYTJUUnZGQ3E5YkdTYVdPb0luZzFleXBUSjN5bUk3U0p3c005cW5FT2NNdWltTlJuSWFsUTN0MEsxd1JlRDZyUk4zY2J5Nl9SdzBtQ3NfeE5lOXU5MA?oc=5",
-      "publishedAt": "2026-12-06T10:19:40.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798645092896-15",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-04",
-    "detectedAt": "2026-12-04T08:00:00.000Z",
-    "title": "Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie - cyber.gouv.fr",
-    "summary": "Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie cyber.gouv.fr",
-    "excerptProof": "« Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdGZWMURFclB5akZSSGtSTG9VSFdNZGpCOXZMeGJZUXM2Q1A5MXBITV9CTjVjcnZLYjFuMUM2U2xIbHozblEzV1AtNnNHcVhkT2M2Sm04WEZmVXhPanFwQjByTGpWUmIxaE1CcThhNjlTVFplUF9Cc2dtQmFUOW5xOTQ5emFQLTdoMTZ2OXpFUVNGQVVJNDBhVUtVUEh5NmpZdUVvcW0zcUVWTHl4RmRqYkE1UEs?oc=5",
-      "publishedAt": "2026-12-04T08:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798495163187-7",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-02",
@@ -8491,7 +8607,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092896-7",
+    "id": "INC-RSS-1798648607402-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -8547,7 +8663,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092895-5",
+    "id": "INC-RSS-1798648607402-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
@@ -8603,7 +8719,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798645092896-6",
+    "id": "INC-RSS-1798648607402-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
