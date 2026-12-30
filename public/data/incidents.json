@@ -1,5 +1,119 @@
 [
   {
+    "id": "INC-RSS-1798645092895-4",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T15:28:48.000Z",
+    "title": "Le service de paiement en ligne des amendes Antai a rouvert après une cyberattaque",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Le service de paiement en ligne des amendes Antai a rouvert après une cyberattaque »",
+    "targetCompany": "Fait OSINT (La Croix (Économie)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Croix (Économie)",
+      "url": "https://www.la-croix.com/economie/le-service-de-paiement-en-ligne-des-amendes-antai-a-rouvert-apres-une-cyberattaque-20261230",
+      "publishedAt": "2026-12-30T15:28:48.000Z",
+      "isPaywalled": true,
+      "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798645092895-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T14:49:32.000Z",
+    "title": "Après une cyberattaque, le service de paiement des amendes en ligne de nouveau opérationnel",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Après une cyberattaque, le service de paiement des amendes en ligne de nouveau opérationnel »",
+    "targetCompany": "Fait OSINT (Libération) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Libération",
+      "url": "https://www.liberation.fr/economie/apres-une-cyberattaque-le-service-de-paiement-des-amendes-en-ligne-de-nouveau-operationnel-20261230_YNZLCUKEWFFLLLMNSG3MFEKDFI/",
+      "publishedAt": "2026-12-30T14:49:32.000Z",
+      "isPaywalled": true,
+      "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798641701484-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -1258,7 +1372,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701484-2",
+    "id": "INC-RSS-1798645092895-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -1839,7 +1953,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-3",
+    "id": "INC-RSS-1798645092895-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -4884,7 +4998,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-7",
+    "id": "INC-RSS-1798645092896-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -5447,7 +5561,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-8",
+    "id": "INC-RSS-1798645092896-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5671,7 +5785,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-9",
+    "id": "INC-RSS-1798645092896-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5727,7 +5841,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-10",
+    "id": "INC-RSS-1798645092896-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5783,7 +5897,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-12",
+    "id": "INC-RSS-1798645092896-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-20",
@@ -7384,7 +7498,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-11",
+    "id": "INC-RSS-1798645092896-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -8045,62 +8159,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-15",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-09",
-    "detectedAt": "2026-12-09T12:57:46.000Z",
-    "title": "Objet : [MàJ] Multiples vulnérabilités dans Microsoft .NET et Windows IIS - cyber.gouv.fr",
-    "summary": "Objet : [MàJ] Multiples vulnérabilités dans Microsoft .NET et Windows IIS cyber.gouv.fr",
-    "excerptProof": "« Objet : [MàJ] Multiples vulnérabilités dans Microsoft .NET et Windows IIS - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5WZ3lzSlZHZE55U004aWo5OTc0MHNtSjM3U1hqSkZvWUt0TmlqdU1yUC11cnhLYkw2bnRDTW9sYjJNMUlCS2JHSzFiREx3OWtpamlxbG1QZVVWLW1Oc1UtdWh2QQ?oc=5",
-      "publishedAt": "2026-12-09T12:57:46.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798495163187-8",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-09",
@@ -8211,7 +8269,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-13",
+    "id": "INC-RSS-1798645092896-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-06",
@@ -8267,7 +8325,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-14",
+    "id": "INC-RSS-1798645092896-15",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-04",
@@ -8433,7 +8491,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-6",
+    "id": "INC-RSS-1798645092896-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -8489,7 +8547,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-4",
+    "id": "INC-RSS-1798645092895-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
@@ -8545,7 +8603,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798641701485-5",
+    "id": "INC-RSS-1798645092896-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
