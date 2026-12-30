@@ -1,5 +1,62 @@
 [
   {
+    "id": "INC-RSS-1798623604693-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T08:56:00.000Z",
+    "title": "Amendes : le site de télépaiement des contraventions de nouveau accessible",
+    "summary": "Il est de nouveau possible de payer en ligne ses contraventions depuis ce mercredi matin. Le site de l'Agence nationale de traitement automatisé des infractions (Antai) était inaccessible depuis le 24 décembre après une suspicion de cyberattaque.",
+    "excerptProof": "« Amendes : le site de télépaiement des contraventions de nouveau accessible »",
+    "targetCompany": "Fait OSINT (ICI (France Bleu — Réseau local)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "ICI (France Bleu — Réseau local)",
+      "url": "https://www.ici.fr/infos/faits-divers-justice/amendes-le-site-de-telepaiement-des-contraventions-de-nouveau-accessible-3293780?at_medium=lien_RSS&at_locale=56",
+      "publishedAt": "2026-12-30T08:56:00.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798620379421-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -342,6 +399,65 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798623604692-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T07:20:43.000Z",
+    "title": "Cyberattaque : les sites internet de l’Assemblée nationale et des élections législatives piratés par des hackeurs",
+    "summary": "Les sites internet de l’Assemblée nationale et des élections législatives ont tous deux été piratés dans la nuit du 29 au 30 décembre 2026. Ils sont actuellement inaccessibles. Selon le site spécialisé French Breaches, il s’agirait du même hacker que celui ayant revendiqué, quelques heures plus tôt, le vol de 81 millio",
+    "excerptProof": "« Cyberattaque : les sites internet de l’Assemblée nationale et des élections législatives piratés par des hackeurs »",
+    "targetCompany": "Fait OSINT (Presse Océan) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "Presse Océan",
+      "url": "https://www.ouest-france.fr/societe/cyberattaque/cyberattaque-le-site-de-lassemblee-nationale-et-des-elections-legislatives-pirates-par-des-hackeurs-9fd71974-041c-11f2-a857-f1736a6d7287?utm_source=fluxpublicfrance&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+      "publishedAt": "2026-12-30T07:20:43.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Le Courrier de l'Ouest"
+    ]
+  },
+  {
     "id": "INC-RSS-1798617627209-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -400,6 +516,63 @@
       "Presse Océan",
       "Le Courrier de l'Ouest"
     ]
+  },
+  {
+    "id": "INC-RSS-1798623604693-5",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-30",
+    "detectedAt": "2026-12-30T07:14:22.000Z",
+    "title": "Cyberattaque : Les sites de l'Assemblée nationale et des élections législatives victimes d'un piratage - Corse Matin",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Cyberattaque : Les sites de l'Assemblée nationale et des élections législatives victimes d'un piratage - Corse Matin »",
+    "targetCompany": "Fait OSINT (Corse-Matin) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Corse-Matin",
+      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNSWk3MnJPSG9LckN6WEVsT3RFSHY3Z0xvWThYbnZKQ0p0QlF3Z09lenF5OXZETmV2Nzc0anpnYjVhaUJLcEdaNFc2MG1oTFZOemkxZDU3NGZieEd4aEFxaThGVzZSMTFyS0o0V1R2MXhjYS0wWHZtVWliSHJuNnVoQUt5bEZfNFM5YWZ1Q29iNmJWYy02SXBVT19fVk5nMkpVbGtEeVlaa3FfeEpGMnZBYW9ZYU9rZWEwZ3B5dEZXbVptMFJHZEdSd2Q4RzJHU3oycjR1WXRXSld6TzNxUGtiTXJOOG95a2pTM0l4R3I3QnhkUkF0?oc=5",
+      "publishedAt": "2026-12-30T07:14:22.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
   },
   {
     "id": "INC-RSS-1798617627209-1",
@@ -630,7 +803,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379421-2",
+    "id": "INC-RSS-1798623604693-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-30",
@@ -687,7 +860,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379420-1",
+    "id": "INC-RSS-1798623604693-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-30",
@@ -743,7 +916,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379421-4",
+    "id": "INC-RSS-1798623604693-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -909,6 +1082,63 @@
       "url": "https://www.sudouest.fr/economie/cybersecurite/apres-e-leclerc-le-distributeur-monoprix-victime-d-une-cyberattaque-32060375.php",
       "publishedAt": "2026-12-29T21:47:32.000Z",
       "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798623604693-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-29",
+    "detectedAt": "2026-12-29T21:46:00.000Z",
+    "title": "Sécurité. Cyberattaque du cadastre : 35 millions de propriétaires potentiellement piratés et de « possibles tentatives d'escroquerie »",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Sécurité. Cyberattaque du cadastre : 35 millions de propriétaires potentiellement piratés et de « possibles tentatives d'escroquerie » »",
+    "targetCompany": "Fait OSINT (Le Dauphiné Libéré) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Dauphiné Libéré",
+      "url": "https://www.ledauphine.com/defense-guerre-conflit/2026/12/29/cyberattaque-du-cadastre-35-millions-de-proprietaires-potentiellement-pirates",
+      "publishedAt": "2026-12-29T21:46:00.000Z",
+      "isPaywalled": true,
       "tier": 1
     },
     "secondaryMedia": []
@@ -1267,7 +1497,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379421-5",
+    "id": "INC-RSS-1798623604693-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-29",
@@ -4312,7 +4542,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379421-10",
+    "id": "INC-RSS-1798623604693-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -4875,7 +5105,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379421-11",
+    "id": "INC-RSS-1798623604694-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5099,7 +5329,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379421-12",
+    "id": "INC-RSS-1798623604694-15",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -5155,19 +5385,19 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379421-13",
+    "id": "INC-RSS-1798623604693-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
-    "date": "2026-12-21",
-    "detectedAt": "2026-12-21T06:07:30.000Z",
-    "title": "Blog - cyber.gouv.fr",
-    "summary": "Blog cyber.gouv.fr",
-    "excerptProof": "« Blog - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "date": "2026-12-18",
+    "detectedAt": "2026-12-18T00:00:00.000Z",
+    "title": "Vulnérabilité dans le noyau Linux (DirtyWrap) (18 décembre 2026)",
+    "summary": "Une vulnérabilité a été découverte dans le noyau Linux (DirtyWrap). Elle permet à un attaquant de provoquer une élévation de privilèges.",
+    "excerptProof": "« Vulnérabilité dans le noyau Linux (DirtyWrap) (18 décembre 2026) »",
+    "targetCompany": "Bulletin officiel CERT-FR / ANSSI (Alertes & Avis officiels)",
     "sirene": {
       "siret": "Non qualifié — vérification Sirene requise",
       "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "denomination": "BULLETIN OFFICIEL CERT-FR / ANSSI (ALERTES & AVIS OFFICIELS)",
       "nafCode": "Non qualifié",
       "nafLabel": "Secteur à confirmer via Sirene/INSEE",
       "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
@@ -5202,65 +5432,9 @@
     "suspectedOrigin": "Indéterminé",
     "reliability": "CONFIRMÉ / OFFICIEL",
     "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5iNEVBYkN0c29jc09IZEEzbTBaYW9jQVNlb3lmWGtOc1VwOGFLM3hoemhwZHpvQnJHa2c2TFRQa0pkUDVBTS1hc3lsbGNsR05aYWdzQXhUZS1wTm9WbWN5MV91YXFKOXl3cWpTY0hiQlI?oc=5",
-      "publishedAt": "2026-12-21T06:07:30.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798620379422-15",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-20",
-    "detectedAt": "2026-12-20T02:50:23.000Z",
-    "title": "Qu'est-ce que la cybersécurité - cyber.gouv.fr",
-    "summary": "Qu'est-ce que la cybersécurité cyber.gouv.fr",
-    "excerptProof": "« Qu'est-ce que la cybersécurité - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBZT3k1bEFITk1JWlFJOGdEaEtSV3VYZThhNUdOeDB1a2h0ellPZ1ljempybVp1bkRIZjhrVldRUTF5am5IQTNFNDZELUFyeWNLbTJKcnlkak91SEY2ZU9CYXJ6TkV1YTQ?oc=5",
-      "publishedAt": "2026-12-20T02:50:23.000Z",
+      "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
       "isPaywalled": false,
       "tier": 3
     },
@@ -6644,62 +6818,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379422-14",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-15",
-    "detectedAt": "2026-12-15T08:00:00.000Z",
-    "title": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr",
-    "summary": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques cyber.gouv.fr",
-    "excerptProof": "« France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSUNiNGZuUG92QWdWUHRJaWJmN29RbjhCZ2JtcGVIcGNBMDFDX1R2dG52Mm5VVWFyVHZ4M1IxdWVGSElONHdGdkE3VWdJNW5BX29vNERYX3hKaHNfSlJTR1pTcXVfbW5pR3N1clYyYUZMWUt5RmwtUjdIeEFoNl8yalRVdFE?oc=5",
-      "publishedAt": "2026-12-15T08:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798496929083-9",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-15",
@@ -7525,7 +7643,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379421-9",
+    "id": "INC-RSS-1798623604693-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -7581,7 +7699,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379421-7",
+    "id": "INC-RSS-1798623604693-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
@@ -7637,7 +7755,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798620379421-8",
+    "id": "INC-RSS-1798623604693-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
