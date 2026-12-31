@@ -1,62 +1,5 @@
 [
   {
-    "id": "INC-RSS-1798738545844-3",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "press",
-    "date": "2026-12-31",
-    "detectedAt": "2026-12-31T17:00:00.000Z",
-    "title": "Rhône. Ninkasi sort sa première bière sans alcool : « On veut concurrencer les industriels »",
-    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
-    "excerptProof": "« Rhône. Ninkasi sort sa première bière sans alcool : « On veut concurrencer les industriels » »",
-    "targetCompany": "Fait OSINT (Le Progrès) — entité à confirmer",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "Entité à identifier manuellement",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Veille OSINT à qualifier",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": true,
-      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Compromission chaîne logistique",
-    "severity": "vigilance",
-    "sensitivityScore": 72,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Fait concernant une filière stratégique / sous-traitance"
-    ],
-    "normalizedConcepts": [
-      "supply_chain",
-      "strategic_industry"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "À RECOUPER",
-    "primarySource": {
-      "mediaName": "Le Progrès",
-      "url": "https://www.leprogres.fr/economie/2026/12/31/ninkasi-sort-sa-premiere-biere-sans-alcool-du-0-0-pour-concurrencer-les-industriels",
-      "publishedAt": "2026-12-31T17:00:00.000Z",
-      "isPaywalled": true,
-      "tier": 1
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798735238975-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -515,7 +458,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798738546379-6",
+    "id": "INC-RSS-1798741940219-3",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -572,7 +515,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798738545844-1",
+    "id": "INC-RSS-1798741939476-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -978,6 +921,63 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798741939477-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T12:26:12.000Z",
+    "title": "Parcoursup visé par une nouvelle cyberattaque : des données administratives dérobées, le site indisponible - Corse Matin",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Parcoursup visé par une nouvelle cyberattaque : des données administratives dérobées, le site indisponible - Corse Matin »",
+    "targetCompany": "Fait OSINT (Corse-Matin) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Corse-Matin",
+      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOMVctQ3h5b050ZWNzVlZrdnh3R2Zfekt6S1pOTWRfN2RCTmRKbWhBcWpLclFLNHdzQzhFU09FajZvRlJJYlVwLVFDS2lpWE5EdEYxMzF4MXQzMmg0Wmx6Ujk1Q3lCaExHSmJiY0MxZmpQY2Y1bk13NTZPbm1BeU5YT1FnOXkzZTRhOUhQY245N0ktRXB0YlFlTE9lcmFyS3ZRM3JTVGFNLTZyX2hZQTdCWnQ2RDZubGpMSS1pcGF0dnNBbmItcEl6SEozQnpsUnFLMWw1VFNkbzZjc0hJNVRvZHlUVG9FUGRJdTdaR25wbmhUazA?oc=5",
+      "publishedAt": "2026-12-31T12:26:12.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798720708120-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -1260,63 +1260,6 @@
       "url": "https://www.ici.fr/nouvelle-aquitaine/pyrenees-atlantiques-64/pau/la-police-des-pyrenees-atlantiques-lance-un-avis-de-recherche-a-pau-6718673?at_medium=lien_RSS&at_locale=56",
       "publishedAt": "2026-12-31T11:05:57.000Z",
       "isPaywalled": false,
-      "tier": 1
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798738545844-2",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "press",
-    "date": "2026-12-31",
-    "detectedAt": "2026-12-31T11:00:00.000Z",
-    "title": "Rétrospective. Vies sauvées, destins ensoleillés : ces 9 belles histoires qui ont marqué l’année",
-    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
-    "excerptProof": "« Rétrospective. Vies sauvées, destins ensoleillés : ces 9 belles histoires qui ont marqué l’année »",
-    "targetCompany": "Fait OSINT (Le Progrès) — entité à confirmer",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "Entité à identifier manuellement",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Veille OSINT à qualifier",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": true,
-      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Survol drone / Intrusion site",
-    "severity": "vigilance",
-    "sensitivityScore": 72,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Signalement survol / intrusion physique (source média)"
-    ],
-    "normalizedConcepts": [
-      "uav_drone",
-      "physical_intrusion"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "À RECOUPER",
-    "primarySource": {
-      "mediaName": "Le Progrès",
-      "url": "https://www.leprogres.fr/insolite/2026/12/31/vies-sauvees-destins-ensoleilles-ces-9-belles-histoires-qui-ont-marque-l-annee",
-      "publishedAt": "2026-12-31T11:00:00.000Z",
-      "isPaywalled": true,
       "tier": 1
     },
     "secondaryMedia": []
@@ -7935,7 +7878,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798738546380-9",
+    "id": "INC-RSS-1798741940221-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -8554,7 +8497,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798738546380-12",
+    "id": "INC-RSS-1798741940221-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -8666,7 +8609,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798738546380-10",
+    "id": "INC-RSS-1798741940221-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -8834,7 +8777,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798738546380-13",
+    "id": "INC-RSS-1798741940221-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -8890,7 +8833,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798738546380-15",
+    "id": "INC-RSS-1798741940221-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-20",
@@ -10491,7 +10434,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798738546380-14",
+    "id": "INC-RSS-1798741940221-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -11262,18 +11205,19 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798495163187-7",
+    "id": "INC-RSS-1798741940221-14",
     "dataOrigin": "VERIFIED_OSINT",
-    "date": "2026-12-02",
-    "detectedAt": "2026-12-02T00:00:00.000Z",
-    "title": "Multiples vulnérabilités dans Mitel MiCollab et MiVoice Business Solution Virtual Instance (02 décembre 2026)",
-    "summary": "**[Mise à jour du 21 décembre 2026]** Le 17 décembre 2026, Mitel a mis à jour son bulletin de sécurité MISA-2026-0015 dans lequel il mentionne les versions de correctif à appliquer aux logiciels vulnérables ainsi que les identifiants et le descriptif des vulnérabilités corrigées. L'éditeur...",
-    "excerptProof": "« Multiples vulnérabilités dans Mitel MiCollab et MiVoice Business Solution Virtual Instance (02 décembre 2026) »",
-    "targetCompany": "Bulletin officiel CERT-FR / ANSSI (Alertes & Avis officiels)",
+    "sourceCategory": "official",
+    "date": "2026-12-06",
+    "detectedAt": "2026-12-06T10:19:40.000Z",
+    "title": "Passe Ton Hack d’Abord - cyber.gouv.fr",
+    "summary": "Passe Ton Hack d’Abord cyber.gouv.fr",
+    "excerptProof": "« Passe Ton Hack d’Abord - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
     "sirene": {
       "siret": "Non qualifié — vérification Sirene requise",
       "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL CERT-FR / ANSSI (ALERTES & AVIS OFFICIELS)",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
       "nafCode": "Non qualifié",
       "nafLabel": "Secteur à confirmer via Sirene/INSEE",
       "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
@@ -11308,9 +11252,65 @@
     "suspectedOrigin": "Indéterminé",
     "reliability": "CONFIRMÉ / OFFICIEL",
     "primarySource": {
-      "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
-      "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE82bVVtU2l3emtwNVQ3VVRCZXhGYTJUUnZGQ3E5YkdTYVdPb0luZzFleXBUSjN5bUk3U0p3c005cW5FT2NNdWltTlJuSWFsUTN0MEsxd1JlRDZyUk4zY2J5Nl9SdzBtQ3NfeE5lOXU5MA?oc=5",
+      "publishedAt": "2026-12-06T10:19:40.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798741940221-15",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-04",
+    "detectedAt": "2026-12-04T08:00:00.000Z",
+    "title": "Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie - cyber.gouv.fr",
+    "summary": "Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie cyber.gouv.fr",
+    "excerptProof": "« Avis de l'ANSSI sur les avancées permises par l'IA et leur impact sur la cryptographie - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdGZWMURFclB5akZSSGtSTG9VSFdNZGpCOXZMeGJZUXM2Q1A5MXBITV9CTjVjcnZLYjFuMUM2U2xIbHozblEzV1AtNnNHcVhkT2M2Sm04WEZmVXhPanFwQjByTGpWUmIxaE1CcThhNjlTVFplUF9Cc2dtQmFUOW5xOTQ5emFQLTdoMTZ2OXpFUVNGQVVJNDBhVUtVUEh5NmpZdUVvcW0zcUVWTHl4RmRqYkE1UEs?oc=5",
+      "publishedAt": "2026-12-04T08:00:00.000Z",
       "isPaywalled": false,
       "tier": 3
     },
