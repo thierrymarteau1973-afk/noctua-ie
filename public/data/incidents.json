@@ -1,5 +1,290 @@
 [
   {
+    "id": "INC-RSS-1798735238975-8",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T16:37:19.000Z",
+    "title": "Cyberattaque contre l'Assemblée : \"Aucune information sensible de député dérobée\", assurent les services du Parlement",
+    "summary": "Les services du Parlement assurent ce jeudi qu'\"aucune information sensible de député n'a été dérobée\" suite à la cyberattaque contre le site de l'Assemblée. Cette attaque a été revendiquée par le cybercriminel \"OxRuby\" qui se dit également à l'origine de trois autres piratages ces derniers jours.",
+    "excerptProof": "« Cyberattaque contre l'Assemblée : \"Aucune information sensible de député dérobée\", assurent les services du Parlement »",
+    "targetCompany": "Fait OSINT (ICI (France Bleu — Réseau local)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "ICI (France Bleu — Réseau local)",
+      "url": "https://www.ici.fr/infos/faits-divers-justice/cyberattaque-contre-l-assemblee-aucune-information-sensible-de-depute-derobee-assurent-les-services-du-parlement-7607944?at_medium=lien_RSS&at_locale=56",
+      "publishedAt": "2026-12-31T16:37:19.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798735238975-9",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T15:56:06.000Z",
+    "title": "Un caméraman d’Al-Jazeera tué par un drone au Soudan, en pleine escalade guerrière avec l’Ethiopie",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Un caméraman d’Al-Jazeera tué par un drone au Soudan, en pleine escalade guerrière avec l’Ethiopie »",
+    "targetCompany": "Fait OSINT (Libération) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement survol / intrusion physique (source média)"
+    ],
+    "normalizedConcepts": [
+      "uav_drone",
+      "physical_intrusion"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Libération",
+      "url": "https://www.liberation.fr/international/afrique/un-cameraman-dal-jazeera-tue-par-un-drone-au-soudan-en-pleine-escalade-guerriere-avec-lethiopie-20261231_C5JYQJM2CBCSFPMOABBEXQN2KA/",
+      "publishedAt": "2026-12-31T15:56:06.000Z",
+      "isPaywalled": true,
+      "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798735238974-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T15:54:15.000Z",
+    "title": "Nouvelle cyberattaque contre l'ANTS : cartes d'identité, passeports, permis de conduire… France Titres suspend tous ses services après un vol de données",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Nouvelle cyberattaque contre l'ANTS : cartes d'identité, passeports, permis de conduire… France Titres suspend tous ses services après un vol de données »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/31/nouvelle-cyberattaque-contre-lants-cartes-didentite-passeports-permis-de-conduire-france-titres-suspend-tous-ses-services-apres-un-vol-de-donnees-13726585.php",
+      "publishedAt": "2026-12-31T15:54:15.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798735238974-6",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T15:41:55.000Z",
+    "title": "Cartes d'identité, passeports et permis de conduire : une nouvelle cyberattaque frappe un site officiel, France Titres suspendu après un vol de données",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Cartes d'identité, passeports et permis de conduire : une nouvelle cyberattaque frappe un site officiel, France Titres suspendu après un vol de données »",
+    "targetCompany": "Fait OSINT (L'Indépendant) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "L'Indépendant",
+      "url": "https://www.lindependant.fr/2026/12/31/cartes-didentite-passeports-et-permis-de-conduire-une-nouvelle-cyberattaque-frappe-un-site-officiel-france-titres-suspendu-apres-un-vol-de-donnees-13726572.php",
+      "publishedAt": "2026-12-31T15:41:55.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798735238974-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T15:40:33.000Z",
+    "title": "Cyberattaque : le site qui gère les papiers d'identité et les permis de conduire suspendu temporairement, quelles données ont été volées ?",
+    "summary": "Le site France Titres (ANTS), gérant cartes d'identité, passeports et permis de conduire, a été suspendu temporairement ce jeudi 31 décembre après un vol de données, selon le ministère de l'Intérieur. Un pirate...",
+    "excerptProof": "« Cyberattaque : le site qui gère les papiers d'identité et les permis de conduire suspendu temporairement, quelles données ont été volées ? »",
+    "targetCompany": "Fait OSINT (La Dépêche du Midi) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Dépêche du Midi",
+      "url": "https://www.ladepeche.fr/2026/12/31/cyberattaque-le-site-qui-gere-les-papiers-didentite-et-les-permis-de-conduire-suspendu-temporairement-quelles-donnees-ont-ete-volees-13726557.php",
+      "publishedAt": "2026-12-31T15:40:33.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798731499674-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -116,7 +401,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798731500480-7",
+    "id": "INC-RSS-1798735240102-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -173,7 +458,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798731499673-1",
+    "id": "INC-RSS-1798735238974-3",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -351,7 +636,7 @@
     ]
   },
   {
-    "id": "INC-RSS-1798731499673-2",
+    "id": "INC-RSS-1798735238974-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -866,7 +1151,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798731499674-5",
+    "id": "INC-RSS-1798735238975-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -1151,7 +1436,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798731499674-3",
+    "id": "INC-RSS-1798735238974-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -7593,7 +7878,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798731500480-10",
+    "id": "INC-RSS-1798735240102-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -8156,62 +8441,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798731500480-13",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-21",
-    "detectedAt": "2026-12-21T23:15:20.000Z",
-    "title": "Menace associée aux environnements agentiques offensifs1 et recommandations - cyber.gouv.fr",
-    "summary": "Menace associée aux environnements agentiques offensifs1 et recommandations cyber.gouv.fr",
-    "excerptProof": "« Menace associée aux environnements agentiques offensifs1 et recommandations - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBucHhSbUtzX3pkaERPVl9oZ3J0c2JuSVdCeXJxdF9PMjZvTlhuY3JWUG12TV9EQVp4WEZhQmdCVjJlczVsTm9PeU90Z0NuOXZlcmZTU2pXZ3pUcTc5ZUFXamd5NGJqY1NUWEE?oc=5",
-      "publishedAt": "2026-12-21T23:15:20.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798502400703-15",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-21",
@@ -8268,7 +8497,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798731500480-12",
+    "id": "INC-RSS-1798735240102-15",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -8432,62 +8661,6 @@
       "publishedAt": "2026-12-21T10:20:02.000Z",
       "isPaywalled": false,
       "tier": 4
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798731500480-14",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-21",
-    "detectedAt": "2026-12-21T06:07:30.000Z",
-    "title": "Blog - cyber.gouv.fr",
-    "summary": "Blog cyber.gouv.fr",
-    "excerptProof": "« Blog - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5iNEVBYkN0c29jc09IZEEzbTBaYW9jQVNlb3lmWGtOc1VwOGFLM3hoemhwZHpvQnJHa2c2TFRQa0pkUDVBTS1hc3lsbGNsR05aYWdzQXhUZS1wTm9WbWN5MV91YXFKOXl3cWpTY0hiQlI?oc=5",
-      "publishedAt": "2026-12-21T06:07:30.000Z",
-      "isPaywalled": false,
-      "tier": 3
     },
     "secondaryMedia": []
   },
@@ -10037,62 +10210,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798731500480-15",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-15",
-    "detectedAt": "2026-12-15T08:00:00.000Z",
-    "title": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr",
-    "summary": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques cyber.gouv.fr",
-    "excerptProof": "« France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSUNiNGZuUG92QWdWUHRJaWJmN29RbjhCZ2JtcGVIcGNBMDFDX1R2dG52Mm5VVWFyVHZ4M1IxdWVGSElONHdGdkE3VWdJNW5BX29vNERYX3hKaHNfSlJTR1pTcXVfbW5pR3N1clYyYUZMWUt5RmwtUjdIeEFoNl8yalRVdFE?oc=5",
-      "publishedAt": "2026-12-15T08:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798496929083-9",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-15",
@@ -10918,7 +11035,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798731500480-9",
+    "id": "INC-RSS-1798735240102-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -10974,7 +11091,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798731500480-8",
+    "id": "INC-RSS-1798735240102-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
@@ -11030,7 +11147,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798731500480-11",
+    "id": "INC-RSS-1798735240102-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-02-17",
