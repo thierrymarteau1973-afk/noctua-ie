@@ -1,5 +1,354 @@
 [
   {
+    "id": "INC-RSS-1798728175501-10",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T14:23:17.000Z",
+    "title": "Cybercriminalité : le site d’information de Parcoursup ciblé par un vol de données",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Cybercriminalité : le site d’information de Parcoursup ciblé par un vol de données »",
+    "targetCompany": "Fait OSINT (La Croix (Économie)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Paris (75) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Paris",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 48.8589,
+      "lng": 2.347,
+      "departmentCode": "75",
+      "departmentName": "Paris (75 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Croix (Économie)",
+      "url": "https://www.la-croix.com/societe/cybercriminalite-le-site-d-information-de-parcoursup-cible-par-un-vol-de-donnees-20261231",
+      "publishedAt": "2026-12-31T14:23:17.000Z",
+      "isPaywalled": true,
+      "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798728174541-4",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T14:14:10.000Z",
+    "title": "Parcoursup visé par un vol de données : les identifiants d’une soixantaine d’administrateurs et contributeurs exposés",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Parcoursup visé par un vol de données : les identifiants d’une soixantaine d’administrateurs et contributeurs exposés »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/31/parcoursup-vise-par-un-vol-de-donnees-les-identifiants-dune-soixantaine-dadministrateurs-et-contributeurs-exposes-13726374.php",
+      "publishedAt": "2026-12-31T14:14:10.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798728174540-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T14:11:05.000Z",
+    "title": "L’un des plus anciens salons de tatouage, Valère Tattoo, est en liquidation judiciaire à Angoulême - Charente Libre",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« L’un des plus anciens salons de tatouage, Valère Tattoo, est en liquidation judiciaire à Angoulême - Charente Libre »",
+    "targetCompany": "Fait OSINT (Charente Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Prise de contrôle / Ingérence capitalistique",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement vulnérabilité financière / capitalistique"
+    ],
+    "normalizedConcepts": [
+      "economic_vulnerability",
+      "hostile_takeover"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Charente Libre",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNdzRaeU1CVVMzY25SSFlfVXMtVklTeXpXTDM0MnNaOE5rMmxoclJ1LVRvWm0tUDlFdnBRMlpWeVZhNlVMNDdVbS1ieWtuYWZFcUN5dEVMRU4zVkhBdkVNVFV6RnhUZEFfeUtCVW1tUGFwNHF3V1hWZzdJdUttRGJLWWZoRnBqR09QTXM1TUpHNE9CRTFMNTQwdXItVFBKbTNDdmNPcFpJMWxaYXA4c3d3d01YelNIQVhVamUwa0dBUGh4ejlEbzVHWGxsT2tCZGJDTlBScGtSY1loNndxT3FCa2tMaUdwTTRmRFBr?oc=5",
+      "publishedAt": "2026-12-31T14:11:05.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798728174541-8",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T14:09:00.000Z",
+    "title": "Internet. Cyberattaque contre Parcoursup : les données personnelles des candidats épargnées",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Internet. Cyberattaque contre Parcoursup : les données personnelles des candidats épargnées »",
+    "targetCompany": "Fait OSINT (L'Est Républicain) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "L'Est Républicain",
+      "url": "https://www.estrepublicain.fr/science-et-technologie/2026/12/31/cyberattaque-contre-parcoursup-les-donnees-personnelles-des-candidats-epargnees",
+      "publishedAt": "2026-12-31T14:09:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "Le Républicain Lorrain",
+      "Vosges Matin",
+      "Le Progrès",
+      "Le Dauphiné Libéré",
+      "Le Bien Public",
+      "Le Journal de Saône-et-Loire"
+    ]
+  },
+  {
+    "id": "INC-RSS-1798728174541-5",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T13:50:00.000Z",
+    "title": "Une jeune sétoise agressée chez elle par trois inconnus : ils enfoncent sa porte, son ex était visé",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Une jeune sétoise agressée chez elle par trois inconnus : ils enfoncent sa porte, son ex était visé »",
+    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement OSINT à qualifier (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "osint_signal"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Midi Libre",
+      "url": "https://www.midilibre.fr/2026/12/31/une-jeune-setoise-agressee-chez-elle-par-trois-inconnus-ils-enfoncent-sa-porte-son-ex-etait-vise-13725420.php",
+      "publishedAt": "2026-12-31T13:50:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798728174541-7",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T13:34:00.000Z",
+    "title": "Une cyberattaque de Parcoursup revendiquée par le pirate de l’Assemblée nationale, son site d’information indisponible",
+    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
+    "excerptProof": "« Une cyberattaque de Parcoursup revendiquée par le pirate de l’Assemblée nationale, son site d’information indisponible »",
+    "targetCompany": "Fait OSINT (Le Télégramme) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Le Télégramme",
+      "url": "https://www.letelegramme.fr/education/parcoursup/une-cyberattaque-de-parcoursup-revendiquee-par-le-pirate-de-lassemblee-nationale-le-site-internet-partiellement-indisponible-7187657.php",
+      "publishedAt": "2026-12-31T13:34:00.000Z",
+      "isPaywalled": true,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798725189776-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -57,15 +406,15 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798725189776-2",
+    "id": "INC-RSS-1798728174540-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
-    "detectedAt": "2026-12-31T12:56:31.000Z",
-    "title": "Parcoursup visé par un vol de données : les identifiants d’une soixantaine d’administrateurs et contributeurs exposés",
+    "detectedAt": "2026-12-31T12:59:00.000Z",
+    "title": "Une nouvelle suspension par “prévention” de cyberattaque : le site impots.gouv indisponible jusqu’au 4 janvier - Le Populaire du Centre",
     "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
-    "excerptProof": "« Parcoursup visé par un vol de données : les identifiants d’une soixantaine d’administrateurs et contributeurs exposés »",
-    "targetCompany": "Fait OSINT (Midi Libre) — entité à confirmer",
+    "excerptProof": "« Une nouvelle suspension par “prévention” de cyberattaque : le site impots.gouv indisponible jusqu’au 4 janvier - Le Populaire du Centre »",
+    "targetCompany": "Fait OSINT (Le Populaire du Centre) — entité à confirmer",
     "sirene": {
       "siret": "Non qualifié — vérification Sirene requise",
       "siren": "Non qualifié",
@@ -105,9 +454,9 @@
     "suspectedOrigin": "Indéterminé",
     "reliability": "À RECOUPER",
     "primarySource": {
-      "mediaName": "Midi Libre",
-      "url": "https://www.midilibre.fr/2026/12/31/parcoursup-vise-par-un-vol-de-donnees-les-identifiants-dune-soixantaine-dadministrateurs-et-contributeurs-exposes-13726374.php",
-      "publishedAt": "2026-12-31T12:56:31.000Z",
+      "mediaName": "Le Populaire du Centre",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNa0hyWElORkdLUGc4eFpkUnYtMlZmb3A4RzU5ekFPSmZLSGhCc2RMVmJMQ2dEY1ZfcGtCNnRZNFhkWjc3SVdXNy0wZ2RsSnhlajFxekdEMkE4cDEzUjJJYUdvZExvMW83dXlUT2M5bHN3ZkE3YXlyY3hFbk5kdG9vcVQ3ODRHdE5XZWg4Yy1HUUp6Z1hXNkVTZnZyTTJtV3R6VkhWODBPZ2haN005dkJ3SXdTVndoM1o4cm5NLTNPTDRxSDNfb3oydERiMjFIVUUyZHphV1FuZHRYRnpKLU1xM1NvWllWZ2YyVmR6NXJpeW81YXhzZUQyY2QwOA?oc=5",
+      "publishedAt": "2026-12-31T12:59:00.000Z",
       "isPaywalled": true,
       "tier": 1
     },
@@ -401,7 +750,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798725189776-5",
+    "id": "INC-RSS-1798728174541-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -686,7 +1035,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798725189776-3",
+    "id": "INC-RSS-1798728174541-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -1558,6 +1907,63 @@
     "secondaryMedia": [
       "La Croix (Économie)"
     ]
+  },
+  {
+    "id": "INC-RSS-1798728174540-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T05:54:02.000Z",
+    "title": "VIDEO. Un missile américain a-t-il frappé un OVNI au-dessus de la mer Rouge ? La vidéo stupéfiante d'une sphère métallique qui poursuit sa route sans dévier",
+    "summary": "SÉRIE (3/7). Le 30 octobre 2024, un drone Reaper de l'US Air Force a filmé un objet volant non identifié au-dessus de la mer Rouge, près du Yémen. Malgré un tir de missile Hellfire II, l'engin n'a pas été détruit,...",
+    "excerptProof": "« VIDEO. Un missile américain a-t-il frappé un OVNI au-dessus de la mer Rouge ? La vidéo stupéfiante d'une sphère métallique qui poursuit sa route sans dévier »",
+    "targetCompany": "Fait OSINT (La Dépêche du Midi) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Survol drone / Intrusion site",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement survol / intrusion physique (source média)"
+    ],
+    "normalizedConcepts": [
+      "uav_drone",
+      "physical_intrusion"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Dépêche du Midi",
+      "url": "https://www.ladepeche.fr/2026/12/31/video-un-missile-americain-a-t-il-frappe-un-ovni-au-dessus-de-la-mer-rouge-la-video-stupefiante-dune-sphere-metallique-qui-poursuit-sa-route-sans-13706277.php",
+      "publishedAt": "2026-12-31T05:54:02.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
   },
   {
     "id": "INC-RSS-1798666142372-2",
@@ -7071,7 +7477,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798725190230-9",
+    "id": "INC-RSS-1798728175502-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -7634,62 +8040,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798725190230-12",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-21",
-    "detectedAt": "2026-12-21T23:15:20.000Z",
-    "title": "Menace associée aux environnements agentiques offensifs1 et recommandations - cyber.gouv.fr",
-    "summary": "Menace associée aux environnements agentiques offensifs1 et recommandations cyber.gouv.fr",
-    "excerptProof": "« Menace associée aux environnements agentiques offensifs1 et recommandations - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBucHhSbUtzX3pkaERPVl9oZ3J0c2JuSVdCeXJxdF9PMjZvTlhuY3JWUG12TV9EQVp4WEZhQmdCVjJlczVsTm9PeU90Z0NuOXZlcmZTU2pXZ3pUcTc5ZUFXamd5NGJqY1NUWEE?oc=5",
-      "publishedAt": "2026-12-21T23:15:20.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798502400703-15",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-21",
@@ -7746,7 +8096,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798725190230-11",
+    "id": "INC-RSS-1798728175502-15",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -7910,118 +8260,6 @@
       "publishedAt": "2026-12-21T10:20:02.000Z",
       "isPaywalled": false,
       "tier": 4
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798725190230-13",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-21",
-    "detectedAt": "2026-12-21T06:07:30.000Z",
-    "title": "Blog - cyber.gouv.fr",
-    "summary": "Blog cyber.gouv.fr",
-    "excerptProof": "« Blog - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5iNEVBYkN0c29jc09IZEEzbTBaYW9jQVNlb3lmWGtOc1VwOGFLM3hoemhwZHpvQnJHa2c2TFRQa0pkUDVBTS1hc3lsbGNsR05aYWdzQXhUZS1wTm9WbWN5MV91YXFKOXl3cWpTY0hiQlI?oc=5",
-      "publishedAt": "2026-12-21T06:07:30.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798725190230-15",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-20",
-    "detectedAt": "2026-12-20T02:50:23.000Z",
-    "title": "Qu'est-ce que la cybersécurité - cyber.gouv.fr",
-    "summary": "Qu'est-ce que la cybersécurité cyber.gouv.fr",
-    "excerptProof": "« Qu'est-ce que la cybersécurité - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBZT3k1bEFITk1JWlFJOGdEaEtSV3VYZThhNUdOeDB1a2h0ellPZ1ljempybVp1bkRIZjhrVldRUTF5am5IQTNFNDZELUFyeWNLbTJKcnlkak91SEY2ZU9CYXJ6TkV1YTQ?oc=5",
-      "publishedAt": "2026-12-20T02:50:23.000Z",
-      "isPaywalled": false,
-      "tier": 3
     },
     "secondaryMedia": []
   },
@@ -9571,62 +9809,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798725190230-14",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-15",
-    "detectedAt": "2026-12-15T08:00:00.000Z",
-    "title": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr",
-    "summary": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques cyber.gouv.fr",
-    "excerptProof": "« France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSUNiNGZuUG92QWdWUHRJaWJmN29RbjhCZ2JtcGVIcGNBMDFDX1R2dG52Mm5VVWFyVHZ4M1IxdWVGSElONHdGdkE3VWdJNW5BX29vNERYX3hKaHNfSlJTR1pTcXVfbW5pR3N1clYyYUZMWUt5RmwtUjdIeEFoNl8yalRVdFE?oc=5",
-      "publishedAt": "2026-12-15T08:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798496929083-9",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-15",
@@ -10452,7 +10634,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798725190230-8",
+    "id": "INC-RSS-1798728175502-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -10508,7 +10690,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798725190230-7",
+    "id": "INC-RSS-1798728175502-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
@@ -10564,7 +10746,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798725190230-10",
+    "id": "INC-RSS-1798728175502-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-02-17",
