@@ -1,5 +1,121 @@
 [
   {
+    "id": "INC-RSS-1798699680598-2",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T06:29:50.000Z",
+    "title": "Cyberattaques : quelques \"gestes barrières\" pour réduire les risques d'intrusion",
+    "summary": "L'année 2026 a été ternie par une succession de cyberattaques, de la commission de la carte d'identité des journalistes professionnels au site de l'Assemblée nationale, en passant par la Direction des finances publiques. Voici quelques bonnes pratiques pour limiter la casse.",
+    "excerptProof": "« Cyberattaques : quelques \"gestes barrières\" pour réduire les risques d'intrusion »",
+    "targetCompany": "Fait OSINT (France 24) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "France 24",
+      "url": "https://www.france24.com/fr/%C3%A9co-tech/20261231-cyberattaques-quelques-gestes-barri%C3%A8res-r%C3%A9duire-risques-intrusion",
+      "publishedAt": "2026-12-31T06:29:50.000Z",
+      "isPaywalled": false,
+      "tier": 2
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798699680598-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2026-12-31",
+    "detectedAt": "2026-12-31T06:04:00.000Z",
+    "title": "Le service de paiement en ligne des amendes Antai a rouvert après une cyberattaque",
+    "summary": "Le service de télépaiement des amendes Antai, qui a été suspendu plusieurs jours après une suspicion de cyberattaque, a rouvert dans la nuit de mardi...",
+    "excerptProof": "« Le service de paiement en ligne des amendes Antai a rouvert après une cyberattaque »",
+    "targetCompany": "Fait OSINT (Imaz Press Réunion) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Cyberattaque / intrusion SI (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "data_breach"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "Imaz Press Réunion",
+      "url": "https://imazpress.com/photo-du-jour/paiement-en-ligne-des-amendes",
+      "publishedAt": "2026-12-31T06:04:00.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": [
+      "La Croix (Économie)"
+    ]
+  },
+  {
     "id": "INC-RSS-1798666142372-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -5511,7 +5627,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-4",
+    "id": "INC-RSS-1798699680598-6",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -6074,7 +6190,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-7",
+    "id": "INC-RSS-1798699680598-9",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -6180,6 +6296,62 @@
       "mediaName": "Zataz",
       "url": "https://www.zataz.com/alphatango/",
       "publishedAt": "2026-12-21T23:11:33.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798699680598-8",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-21",
+    "detectedAt": "2026-12-21T16:51:08.000Z",
+    "title": "Objet : Menace associée aux environnements agentiques offensifs et recommandations - cyber.gouv.fr",
+    "summary": "Objet : Menace associée aux environnements agentiques offensifs et recommandations cyber.gouv.fr",
+    "excerptProof": "« Objet : Menace associée aux environnements agentiques offensifs et recommandations - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE93UGRnZURmZnZUVml1Vk1jRnRJRTVwZFFSSEpvaFBfVzlsak9ZWEZFRHdtUmk4MWMzVndPVlJKWkVOWHRUdlp1d293WWVrU2pFa0E0NlVjZDhMdmhwUWk0cA?oc=5",
+      "publishedAt": "2026-12-21T16:51:08.000Z",
       "isPaywalled": false,
       "tier": 3
     },
@@ -6298,63 +6470,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-6",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-21",
-    "detectedAt": "2026-12-21T08:00:00.000Z",
-    "title": "Objet : Menace associée aux environnements agentiques offensifs et recommandations - cyber.gouv.fr",
-    "summary": "Objet : Menace associée aux environnements agentiques offensifs et recommandations cyber.gouv.fr",
-    "excerptProof": "« Objet : Menace associée aux environnements agentiques offensifs et recommandations - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE93UGRnZURmZnZUVml1Vk1jRnRJRTVwZFFSSEpvaFBfVzlsak9ZWEZFRHdtUmk4MWMzVndPVlJKWkVOWHRUdlp1d293WWVrU2pFa0E0NlVjZDhMdmhwUWk0cA?oc=5",
-      "publishedAt": "2026-12-21T08:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798695949925-8",
+    "id": "INC-RSS-1798699680598-10",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -6410,7 +6526,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-10",
+    "id": "INC-RSS-1798699680598-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-20",
@@ -8011,7 +8127,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-9",
+    "id": "INC-RSS-1798699680598-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-15",
@@ -8672,7 +8788,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-13",
+    "id": "INC-RSS-1798699680598-15",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-09",
@@ -8838,7 +8954,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-11",
+    "id": "INC-RSS-1798699680598-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-06",
@@ -8894,7 +9010,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-12",
+    "id": "INC-RSS-1798699680598-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-04",
@@ -9060,7 +9176,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-3",
+    "id": "INC-RSS-1798699680598-5",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-11-19",
@@ -9116,63 +9232,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-14",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-10-14",
-    "detectedAt": "2026-10-14T11:00:49.000Z",
-    "title": "Ciblage et compromission d’entités françaises au moyen du mode opératoire d’attaque Turla - cyber.gouv.fr",
-    "summary": "Ciblage et compromission d’entités françaises au moyen du mode opératoire d’attaque Turla cyber.gouv.fr",
-    "excerptProof": "« Ciblage et compromission d’entités françaises au moyen du mode opératoire d’attaque Turla - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBWT2wwR1NiTFoxeklyM1g1dmNsaG5xUmxYa3BHUHowRUxwRjZ1NWNtOFFxb3c4X3NZdjJkZms5WVJPWHRacFlJaUd0Qm1GQU5PejlOOXloSVBlSXJyLVFIQw?oc=5",
-      "publishedAt": "2026-10-14T11:00:49.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798695949924-1",
+    "id": "INC-RSS-1798699680598-3",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
@@ -9228,7 +9288,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-2",
+    "id": "INC-RSS-1798699680598-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-12-11",
@@ -9284,63 +9344,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798695949925-15",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2025-08-27",
-    "detectedAt": "2025-08-27T07:00:00.000Z",
-    "title": "A qui s'adresse le diagnostic cyber ? - cyber.gouv.fr",
-    "summary": "A qui s'adresse le diagnostic cyber ? cyber.gouv.fr",
-    "excerptProof": "« A qui s'adresse le diagnostic cyber ? - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOM2E0V2ZxRkh4TFpqYTdPOHdzRXI5OXhxWk1VWHptSTRnN2g1bF9pM3JXTXZ3Ry01ZzFob3JkalJkbU8zeHdNUmR5aGJqZzg0SUN2MG80dDZ3dDJPWlRYU0lHWFVBbnhEWVRIdWs5STF5UVR2N3VfT0tRTW92SkFIRHJEY1BCZVFZYUlENDRGR0prN1E?oc=5",
-      "publishedAt": "2025-08-27T07:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798695949925-5",
+    "id": "INC-RSS-1798699680598-7",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2025-02-17",
