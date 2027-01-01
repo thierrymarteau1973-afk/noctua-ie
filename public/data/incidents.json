@@ -8961,6 +8961,62 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798837515414-14",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-25",
+    "detectedAt": "2026-12-25T04:11:37.000Z",
+    "title": "Objet : [Màj] Multiples vulnérabilités dans les produits Papercut - cyber.gouv.fr",
+    "summary": "Objet : [Màj] Multiples vulnérabilités dans les produits Papercut cyber.gouv.fr",
+    "excerptProof": "« Objet : [Màj] Multiples vulnérabilités dans les produits Papercut - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ec0k2QW0wQm94emIxX2plVUNIRFExUHNiZEFRSzh6UW5CdW5kZTVTYWpwQ1pzcFRPTzV3WHphVUhpTFZFM0xzSUxmMl9HYU1GYmZMVXU0bkd1NWtNU0FkdC1LZnlrc0JCVFE?oc=5",
+      "publishedAt": "2026-12-25T04:11:37.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798177626489-2",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-24",
@@ -9688,6 +9744,62 @@
       "publishedAt": "2026-12-21T10:20:02.000Z",
       "isPaywalled": false,
       "tier": 4
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798837515414-15",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-21",
+    "detectedAt": "2026-12-21T08:00:00.000Z",
+    "title": "Menace associée aux environnements agentiques offensifs1 et recommandations - cyber.gouv.fr",
+    "summary": "Menace associée aux environnements agentiques offensifs1 et recommandations cyber.gouv.fr",
+    "excerptProof": "« Menace associée aux environnements agentiques offensifs1 et recommandations - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4xN1NmUkNOM2xRalF1REtjcTF2Z096bjNZci04MVBEbjZUQTFBRFlabjZ4VU9pd2ZkdVJJZjN0MmhWNnZCcnZDYzVGUXg3a3FyWEdHUFJGNFhZQkhYNzNXc2l4Z0gxOVR3VGFtaXMwMA?oc=5",
+      "publishedAt": "2026-12-21T08:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
     },
     "secondaryMedia": []
   },
@@ -11231,117 +11343,6 @@
       "mediaName": "CISA Alerts (Vulnérabilités KEV)",
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-18",
       "publishedAt": "2026-12-15T12:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798496929083-9",
-    "dataOrigin": "VERIFIED_OSINT",
-    "date": "2026-12-15",
-    "detectedAt": "2026-12-15T00:00:00.000Z",
-    "title": "Vulnérabilité dans GitLab (15 décembre 2026)",
-    "summary": "Une vulnérabilité a été découverte dans GitLab. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.",
-    "excerptProof": "« Vulnérabilité dans GitLab (15 décembre 2026) »",
-    "targetCompany": "Bulletin officiel CERT-FR / ANSSI (Alertes & Avis officiels)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL CERT-FR / ANSSI (ALERTES & AVIS OFFICIELS)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1738/",
-      "publishedAt": "2026-12-15T00:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798835241201-11",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-14",
-    "detectedAt": "2026-12-14T00:00:00.000Z",
-    "title": "Bulletin d'actualité CERTFR-2026-ACT-052 (14 décembre 2026)",
-    "summary": "Ce bulletin d'actualité du CERT-FR revient sur les vulnérabilités significatives de la semaine passée pour souligner leurs criticités. Il ne remplace pas l'analyse de l'ensemble des avis et alertes publiés par le CERT-FR dans le cadre d'une analyse de risques pour prioriser l'application des...",
-    "excerptProof": "« Bulletin d'actualité CERTFR-2026-ACT-052 (14 décembre 2026) »",
-    "targetCompany": "Bulletin officiel CERT-FR / ANSSI (Alertes & Avis officiels)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL CERT-FR / ANSSI (ALERTES & AVIS OFFICIELS)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
-      "url": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-052/",
-      "publishedAt": "2026-12-14T00:00:00.000Z",
       "isPaywalled": false,
       "tier": 3
     },
