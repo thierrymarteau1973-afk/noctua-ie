@@ -1,6 +1,63 @@
 [
   {
-    "id": "INC-RSS-1798775117178-2",
+    "id": "INC-RSS-1798778905330-3",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2027-01-01",
+    "detectedAt": "2027-01-01T04:00:03.000Z",
+    "title": "Climat : chez Airbus, la remise en cause de la croissance du trafic aérien reste un sujet sensible",
+    "summary": "Salariés convoqués après un débat sur le climat, inquiétudes dans une école d'ingénieurs, ONG écartée d'une table ronde… À Toulouse, la cellule investigation de Radio France a enquêté sur les tensions que suscite la question de la croissance du trafic aérien.",
+    "excerptProof": "« Climat : chez Airbus, la remise en cause de la croissance du trafic aérien reste un sujet sensible »",
+    "targetCompany": "Fait OSINT (ICI (France Bleu — Réseau local)) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Toulouse (31) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Toulouse",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 43.6007,
+      "lng": 1.4328,
+      "departmentCode": "31",
+      "departmentName": "Toulouse (31 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Compromission chaîne logistique",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Fait concernant une filière stratégique / sous-traitance"
+    ],
+    "normalizedConcepts": [
+      "supply_chain",
+      "strategic_industry"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "ICI (France Bleu — Réseau local)",
+      "url": "https://www.ici.fr/occitanie/haute-garonne-31/toulouse/pression-sur-les-salaries-ong-ecartee-la-remise-en-cause-de-la-croissance-du-trafic-sujet-tabou-chez-airbus-3591210?at_medium=lien_RSS&at_locale=56",
+      "publishedAt": "2027-01-01T04:00:03.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798778904465-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -629,7 +686,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798775117895-3",
+    "id": "INC-RSS-1798778905492-4",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -1379,7 +1436,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798775117178-1",
+    "id": "INC-RSS-1798778904465-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
     "date": "2026-12-31",
@@ -8106,7 +8163,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798775117895-10",
+    "id": "INC-RSS-1798778905492-11",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-25",
@@ -8725,7 +8782,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798775117895-11",
+    "id": "INC-RSS-1798778905492-13",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -8837,7 +8894,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798775117895-12",
+    "id": "INC-RSS-1798778905492-14",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -9005,7 +9062,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798775117895-13",
+    "id": "INC-RSS-1798778905492-15",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -9055,62 +9112,6 @@
       "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5iNEVBYkN0c29jc09IZEEzbTBaYW9jQVNlb3lmWGtOc1VwOGFLM3hoemhwZHpvQnJHa2c2TFRQa0pkUDVBTS1hc3lsbGNsR05aYWdzQXhUZS1wTm9WbWN5MV91YXFKOXl3cWpTY0hiQlI?oc=5",
       "publishedAt": "2026-12-21T06:07:30.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798775117895-15",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-20",
-    "detectedAt": "2026-12-20T02:50:23.000Z",
-    "title": "Qu'est-ce que la cybersécurité - cyber.gouv.fr",
-    "summary": "Qu'est-ce que la cybersécurité cyber.gouv.fr",
-    "excerptProof": "« Qu'est-ce que la cybersécurité - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBZT3k1bEFITk1JWlFJOGdEaEtSV3VYZThhNUdOeDB1a2h0ellPZ1ljempybVp1bkRIZjhrVldRUTF5am5IQTNFNDZELUFyeWNLbTJKcnlkak91SEY2ZU9CYXJ6TkV1YTQ?oc=5",
-      "publishedAt": "2026-12-20T02:50:23.000Z",
       "isPaywalled": false,
       "tier": 3
     },
@@ -10662,62 +10663,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798775117895-14",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-15",
-    "detectedAt": "2026-12-15T08:00:00.000Z",
-    "title": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr",
-    "summary": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques cyber.gouv.fr",
-    "excerptProof": "« France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSUNiNGZuUG92QWdWUHRJaWJmN29RbjhCZ2JtcGVIcGNBMDFDX1R2dG52Mm5VVWFyVHZ4M1IxdWVGSElONHdGdkE3VWdJNW5BX29vNERYX3hKaHNfSlJTR1pTcXVfbW5pR3N1clYyYUZMWUt5RmwtUjdIeEFoNl8yalRVdFE?oc=5",
-      "publishedAt": "2026-12-15T08:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798496929083-9",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-15",
@@ -11317,6 +11262,62 @@
       "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
       "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1735/",
       "publishedAt": "2026-12-11T00:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798778905492-7",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-09",
+    "detectedAt": "2026-12-09T00:00:00.000Z",
+    "title": "Multiples vulnérabilités dans les produits Ivanti (09 décembre 2026)",
+    "summary": "De multiples vulnérabilités ont été découvertes dans les produits Ivanti. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une atteinte à la confidentialité des données et une injection SQL (SQLi).",
+    "excerptProof": "« Multiples vulnérabilités dans les produits Ivanti (09 décembre 2026) »",
+    "targetCompany": "Bulletin officiel CERT-FR / ANSSI (Alertes & Avis officiels)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL CERT-FR / ANSSI (ALERTES & AVIS OFFICIELS)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1704/",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
       "isPaywalled": false,
       "tier": 3
     },
