@@ -1,5 +1,62 @@
 [
   {
+    "id": "INC-RSS-1798819875780-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2027-01-01",
+    "detectedAt": "2027-01-01T15:40:16.000Z",
+    "title": "Nouvel an : incendie dans une école en Alsace, CRS blessé à Nice… Quelques débordements pendant la nuit de la Saint-Sylvestre",
+    "summary": "Plusieurs incidents ont marqué la nuit du Nouvel an. Un incendie s’est notamment déclaré après l’intrusion de plusieurs personnes dans une école près de Mulhouse, tandis qu’à Nice, un CRS a été blessé.",
+    "excerptProof": "« Nouvel an : incendie dans une école en Alsace, CRS blessé à Nice… Quelques débordements pendant la nuit de la Saint-Sylvestre »",
+    "targetCompany": "Fait OSINT (Ouest-France) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Nice (06) — localisation auto geo.api.gouv.fr à confirmer",
+      "commune": "Nice",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 43.7032,
+      "lng": 7.2528,
+      "departmentCode": "06",
+      "departmentName": "Nice (06 — auto à confirmer)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Signalement OSINT à qualifier (source média)"
+    ],
+    "normalizedConcepts": [
+      "cyberattack",
+      "osint_signal"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "Ouest-France",
+      "url": "https://www.ouest-france.fr/societe/faits-divers/nouvel-an-incendie-dans-une-ecole-en-alsace-crs-blesse-a-nice-quelques-debordements-pendant-la-nuit-de-la-saint-sylvestre-2fab7aea-05ee-11f2-8d15-f9bf5d599aa3?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+      "publishedAt": "2027-01-01T15:40:16.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798804862136-2",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -7328,62 +7385,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798816311149-13",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-29",
-    "detectedAt": "2026-12-29T08:00:00.000Z",
-    "title": "Objet : [Màj] Multiples vulnérabilités dans les produits Papercut - cyber.gouv.fr",
-    "summary": "Objet : [Màj] Multiples vulnérabilités dans les produits Papercut cyber.gouv.fr",
-    "excerptProof": "« Objet : [Màj] Multiples vulnérabilités dans les produits Papercut - cyber.gouv.fr »",
-    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ec0k2QW0wQm94emIxX2plVUNIRFExUHNiZEFRSzh6UW5CdW5kZTVTYWpwQ1pzcFRPTzV3WHphVUhpTFZFM0xzSUxmMl9HYU1GYmZMVXU0bkd1NWtNU0FkdC1LZnlrc0JCVFE?oc=5",
-      "publishedAt": "2026-12-29T08:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798531287911-2",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-29",
@@ -8675,6 +8676,62 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798819875781-10",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-25",
+    "detectedAt": "2026-12-25T04:11:37.000Z",
+    "title": "Objet : [Màj] Multiples vulnérabilités dans les produits Papercut - cyber.gouv.fr",
+    "summary": "Objet : [Màj] Multiples vulnérabilités dans les produits Papercut cyber.gouv.fr",
+    "excerptProof": "« Objet : [Màj] Multiples vulnérabilités dans les produits Papercut - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ec0k2QW0wQm94emIxX2plVUNIRFExUHNiZEFRSzh6UW5CdW5kZTVTYWpwQ1pzcFRPTzV3WHphVUhpTFZFM0xzSUxmMl9HYU1GYmZMVXU0bkd1NWtNU0FkdC1LZnlrc0JCVFE?oc=5",
+      "publishedAt": "2026-12-25T04:11:37.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798177626489-2",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-24",
@@ -9294,7 +9351,7 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798816311149-15",
+    "id": "INC-RSS-1798819875781-12",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "official",
     "date": "2026-12-21",
@@ -9458,6 +9515,118 @@
       "publishedAt": "2026-12-21T10:20:02.000Z",
       "isPaywalled": false,
       "tier": 4
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798819875781-13",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-21",
+    "detectedAt": "2026-12-21T06:07:30.000Z",
+    "title": "Blog - cyber.gouv.fr",
+    "summary": "Blog cyber.gouv.fr",
+    "excerptProof": "« Blog - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5iNEVBYkN0c29jc09IZEEzbTBaYW9jQVNlb3lmWGtOc1VwOGFLM3hoemhwZHpvQnJHa2c2TFRQa0pkUDVBTS1hc3lsbGNsR05aYWdzQXhUZS1wTm9WbWN5MV91YXFKOXl3cWpTY0hiQlI?oc=5",
+      "publishedAt": "2026-12-21T06:07:30.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798819875781-15",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-20",
+    "detectedAt": "2026-12-20T02:50:23.000Z",
+    "title": "Qu'est-ce que la cybersécurité - cyber.gouv.fr",
+    "summary": "Qu'est-ce que la cybersécurité cyber.gouv.fr",
+    "excerptProof": "« Qu'est-ce que la cybersécurité - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBZT3k1bEFITk1JWlFJOGdEaEtSV3VYZThhNUdOeDB1a2h0ellPZ1ljempybVp1bkRIZjhrVldRUTF5am5IQTNFNDZELUFyeWNLbTJKcnlkak91SEY2ZU9CYXJ6TkV1YTQ?oc=5",
+      "publishedAt": "2026-12-20T02:50:23.000Z",
+      "isPaywalled": false,
+      "tier": 3
     },
     "secondaryMedia": []
   },
@@ -11007,6 +11176,62 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798819875781-14",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-15",
+    "detectedAt": "2026-12-15T08:00:00.000Z",
+    "title": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr",
+    "summary": "France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques cyber.gouv.fr",
+    "excerptProof": "« France 2030 : ouverture de l’appel à projets sur les technologies cyber critiques - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSUNiNGZuUG92QWdWUHRJaWJmN29RbjhCZ2JtcGVIcGNBMDFDX1R2dG52Mm5VVWFyVHZ4M1IxdWVGSElONHdGdkE3VWdJNW5BX29vNERYX3hKaHNfSlJTR1pTcXVfbW5pR3N1clYyYUZMWUt5RmwtUjdIeEFoNl8yalRVdFE?oc=5",
+      "publishedAt": "2026-12-15T08:00:00.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798496929083-9",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-15",
@@ -11111,229 +11336,6 @@
       "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
       "url": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-052/",
       "publishedAt": "2026-12-14T00:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798496929083-8",
-    "dataOrigin": "VERIFIED_OSINT",
-    "date": "2026-12-14",
-    "detectedAt": "2026-12-14T00:00:00.000Z",
-    "title": "Multiples vulnérabilités dans Xen (14 décembre 2026)",
-    "summary": "De multiples vulnérabilités ont été découvertes dans Xen. Elles permettent à un attaquant de provoquer un déni de service à distance.",
-    "excerptProof": "« Multiples vulnérabilités dans Xen (14 décembre 2026) »",
-    "targetCompany": "Bulletin officiel CERT-FR / ANSSI (Alertes & Avis officiels)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL CERT-FR / ANSSI (ALERTES & AVIS OFFICIELS)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1737/",
-      "publishedAt": "2026-12-14T00:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798816311148-6",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-11",
-    "detectedAt": "2026-12-11T00:00:00.000Z",
-    "title": "Multiples vulnérabilités dans le noyau Linux d'Ubuntu (11 décembre 2026)",
-    "summary": "De multiples vulnérabilités ont été découvertes dans le noyau Linux d'Ubuntu. Elles permettent à un attaquant de provoquer une exécution de code arbitraire, un déni de service et un problème de sécurité non spécifié par l'éditeur.",
-    "excerptProof": "« Multiples vulnérabilités dans le noyau Linux d'Ubuntu (11 décembre 2026) »",
-    "targetCompany": "Bulletin officiel CERT-FR / ANSSI (Alertes & Avis officiels)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL CERT-FR / ANSSI (ALERTES & AVIS OFFICIELS)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1733/",
-      "publishedAt": "2026-12-11T00:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798816311148-7",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-11",
-    "detectedAt": "2026-12-11T00:00:00.000Z",
-    "title": "Multiples vulnérabilités dans les produits Microsoft (11 décembre 2026)",
-    "summary": "De multiples vulnérabilités ont été découvertes dans les produits Microsoft. Elles permettent à un attaquant de provoquer une élévation de privilèges, un contournement de la politique de sécurité et un problème de sécurité non spécifié par l'éditeur.",
-    "excerptProof": "« Multiples vulnérabilités dans les produits Microsoft (11 décembre 2026) »",
-    "targetCompany": "Bulletin officiel CERT-FR / ANSSI (Alertes & Avis officiels)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL CERT-FR / ANSSI (ALERTES & AVIS OFFICIELS)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1732/",
-      "publishedAt": "2026-12-11T00:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798816311148-8",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-11",
-    "detectedAt": "2026-12-11T00:00:00.000Z",
-    "title": "Multiples vulnérabilités dans les produits IBM (11 décembre 2026)",
-    "summary": "De multiples vulnérabilités ont été découvertes dans les produits IBM. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à distance.",
-    "excerptProof": "« Multiples vulnérabilités dans les produits IBM (11 décembre 2026) »",
-    "targetCompany": "Bulletin officiel CERT-FR / ANSSI (Alertes & Avis officiels)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL CERT-FR / ANSSI (ALERTES & AVIS OFFICIELS)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1736/",
-      "publishedAt": "2026-12-11T00:00:00.000Z",
       "isPaywalled": false,
       "tier": 3
     },
