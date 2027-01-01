@@ -741,63 +741,6 @@
     "secondaryMedia": []
   },
   {
-    "id": "INC-RSS-1798828335609-1",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "press",
-    "date": "2026-12-31",
-    "detectedAt": "2026-12-31T18:04:46.000Z",
-    "title": "La police lance un avis de disparition inquiétante après la fugue d’une jeune fille de 16 ans à Pau",
-    "summary": "Contenu soumis à abonnement : seul le titre public est repris sans aucune extrapolation (Garde-fou B).",
-    "excerptProof": "« La police lance un avis de disparition inquiétante après la fugue d’une jeune fille de 16 ans à Pau »",
-    "targetCompany": "Fait OSINT (La République des Pyrénées) — entité à confirmer",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "Entité à identifier manuellement",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Veille OSINT à qualifier",
-      "adressePostale": "Pau (64) — localisation auto geo.api.gouv.fr à confirmer",
-      "commune": "Pau",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": true,
-      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
-    },
-    "location": {
-      "lat": 43.3219,
-      "lng": -0.3435,
-      "departmentCode": "64",
-      "departmentName": "Pau (64 — auto à confirmer)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "vigilance",
-    "sensitivityScore": 72,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Cyberattaque / intrusion SI (source média)"
-    ],
-    "normalizedConcepts": [
-      "cyberattack",
-      "data_breach"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "À RECOUPER",
-    "primarySource": {
-      "mediaName": "La République des Pyrénées",
-      "url": "https://www.larepubliquedespyrenees.fr/societe/appel-a-temoins/la-police-lance-un-avis-de-disparition-inquietante-apres-la-fugue-d-une-jeune-fille-de-16-ans-a-pau-32074094.php",
-      "publishedAt": "2026-12-31T18:04:46.000Z",
-      "isPaywalled": true,
-      "tier": 1
-    },
-    "secondaryMedia": []
-  },
-  {
     "id": "INC-RSS-1798735238975-8",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -8961,6 +8904,62 @@
     "secondaryMedia": []
   },
   {
+    "id": "INC-RSS-1798832141278-14",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-25",
+    "detectedAt": "2026-12-25T04:11:37.000Z",
+    "title": "Objet : [Màj] Multiples vulnérabilités dans les produits Papercut - cyber.gouv.fr",
+    "summary": "Objet : [Màj] Multiples vulnérabilités dans les produits Papercut cyber.gouv.fr",
+    "excerptProof": "« Objet : [Màj] Multiples vulnérabilités dans les produits Papercut - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ec0k2QW0wQm94emIxX2plVUNIRFExUHNiZEFRSzh6UW5CdW5kZTVTYWpwQ1pzcFRPTzV3WHphVUhpTFZFM0xzSUxmMl9HYU1GYmZMVXU0bkd1NWtNU0FkdC1LZnlrc0JCVFE?oc=5",
+      "publishedAt": "2026-12-25T04:11:37.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798177626489-2",
     "dataOrigin": "VERIFIED_OSINT",
     "date": "2026-12-24",
@@ -9574,6 +9573,62 @@
       "mediaName": "Zataz",
       "url": "https://www.zataz.com/alphatango/",
       "publishedAt": "2026-12-21T23:11:33.000Z",
+      "isPaywalled": false,
+      "tier": 3
+    },
+    "secondaryMedia": []
+  },
+  {
+    "id": "INC-RSS-1798832141278-15",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "official",
+    "date": "2026-12-21",
+    "detectedAt": "2026-12-21T16:51:08.000Z",
+    "title": "Objet : Menace associée aux environnements agentiques offensifs et recommandations - cyber.gouv.fr",
+    "summary": "Objet : Menace associée aux environnements agentiques offensifs et recommandations cyber.gouv.fr",
+    "excerptProof": "« Objet : Menace associée aux environnements agentiques offensifs et recommandations - cyber.gouv.fr »",
+    "targetCompany": "Bulletin officiel ANSSI — Publications & Guides (cyber.gouv.fr)",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "BULLETIN OFFICIEL ANSSI — PUBLICATIONS & GUIDES (CYBER.GOUV.FR)",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": false
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Rançongiciel / Cyberattaque",
+    "severity": "critique",
+    "sensitivityScore": 85,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
+    ],
+    "normalizedConcepts": [
+      "vulnerability_exploit",
+      "official_advisory"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "CONFIRMÉ / OFFICIEL",
+    "primarySource": {
+      "mediaName": "ANSSI — Publications & Guides (cyber.gouv.fr)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE93UGRnZURmZnZUVml1Vk1jRnRJRTVwZFFSSEpvaFBfVzlsak9ZWEZFRHdtUmk4MWMzVndPVlJKWkVOWHRUdlp1d293WWVrU2pFa0E0NlVjZDhMdmhwUWk0cA?oc=5",
+      "publishedAt": "2026-12-21T16:51:08.000Z",
       "isPaywalled": false,
       "tier": 3
     },
@@ -11286,62 +11341,6 @@
       "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
       "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1738/",
       "publishedAt": "2026-12-15T00:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798828337515-13",
-    "dataOrigin": "VERIFIED_OSINT",
-    "sourceCategory": "official",
-    "date": "2026-12-14",
-    "detectedAt": "2026-12-14T00:00:00.000Z",
-    "title": "Bulletin d'actualité CERTFR-2026-ACT-052 (14 décembre 2026)",
-    "summary": "Ce bulletin d'actualité du CERT-FR revient sur les vulnérabilités significatives de la semaine passée pour souligner leurs criticités. Il ne remplace pas l'analyse de l'ensemble des avis et alertes publiés par le CERT-FR dans le cadre d'une analyse de risques pour prioriser l'application des...",
-    "excerptProof": "« Bulletin d'actualité CERTFR-2026-ACT-052 (14 décembre 2026) »",
-    "targetCompany": "Bulletin officiel CERT-FR / ANSSI (Alertes & Avis officiels)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL CERT-FR / ANSSI (ALERTES & AVIS OFFICIELS)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "CERT-FR / ANSSI (Alertes & Avis officiels)",
-      "url": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-052/",
-      "publishedAt": "2026-12-14T00:00:00.000Z",
       "isPaywalled": false,
       "tier": 3
     },
