@@ -1,5 +1,62 @@
 [
   {
+    "id": "INC-RSS-1798903696242-1",
+    "dataOrigin": "VERIFIED_OSINT",
+    "sourceCategory": "press",
+    "date": "2027-01-02",
+    "detectedAt": "2027-01-02T15:17:08.000Z",
+    "title": "\"On est sous le choc\" : un ancien pilote d'Airbus et maire ariégeois élu six fois perd la vie dans un violent accident avec un camion dans une zone commerciale de Foix",
+    "summary": "Serge Maury, président de l'aéroclub de Pamiers Les Pujols et ancien maire de Brassac, est décédé dans un accident de la route à Foix, à l'entrée de la zone commerciale de Peysales. Le choc entre un camion et sa...",
+    "excerptProof": "« \"On est sous le choc\" : un ancien pilote d'Airbus et maire ariégeois élu six fois perd la vie dans un violent accident avec un camion dans une zone commerciale de Foix »",
+    "targetCompany": "Fait OSINT (La Dépêche du Midi) — entité à confirmer",
+    "sirene": {
+      "siret": "Non qualifié — vérification Sirene requise",
+      "siren": "Non qualifié",
+      "denomination": "Entité à identifier manuellement",
+      "nafCode": "Non qualifié",
+      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
+      "filiereStrategique": "Veille OSINT à qualifier",
+      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
+      "commune": "Non précisée",
+      "codePostal": "",
+      "contactPublic": "Non communiqué en source ouverte",
+      "homonymyWarning": true,
+      "homonymyNote": "Fiche collectée automatiquement depuis un flux RSS : confirmer la personne morale et le SIRET avant toute diffusion."
+    },
+    "location": {
+      "lat": 46.6,
+      "lng": 2.35,
+      "departmentCode": "75",
+      "departmentName": "France (à localiser)",
+      "regionCode": "IDF",
+      "regionName": "France",
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    "threatType": "Compromission chaîne logistique",
+    "severity": "vigilance",
+    "sensitivityScore": 72,
+    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
+    "modusOperandi": [
+      "Fait concernant une filière stratégique / sous-traitance"
+    ],
+    "normalizedConcepts": [
+      "supply_chain",
+      "strategic_industry"
+    ],
+    "suspectedActor": "Non attribué (source ouverte à recouper)",
+    "suspectedOrigin": "Indéterminé",
+    "reliability": "À RECOUPER",
+    "primarySource": {
+      "mediaName": "La Dépêche du Midi",
+      "url": "https://www.ladepeche.fr/2027/01/02/on-est-sous-le-choc-un-ancien-pilote-dairbus-et-maire-ariegeois-perd-la-vie-dans-un-violent-accident-avec-un-camion-dans-une-zone-commerciale-de-foix-13728681.php",
+      "publishedAt": "2027-01-02T15:17:08.000Z",
+      "isPaywalled": false,
+      "tier": 1
+    },
+    "secondaryMedia": []
+  },
+  {
     "id": "INC-RSS-1798899930746-1",
     "dataOrigin": "VERIFIED_OSINT",
     "sourceCategory": "press",
@@ -11292,61 +11349,6 @@
     "primarySource": {
       "mediaName": "CISA Alerts (Vulnérabilités KEV)",
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "isPaywalled": false,
-      "tier": 3
-    },
-    "secondaryMedia": []
-  },
-  {
-    "id": "INC-RSS-1798502400702-9",
-    "dataOrigin": "VERIFIED_OSINT",
-    "date": "2026-12-15",
-    "detectedAt": "2026-12-15T12:00:00.000Z",
-    "title": "Advance Care IP Nurse Call System",
-    "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated remote attacker to modify the device settings. The following versions of Advance Care IP Nurse Call System are affected: IP Nurse Call System (web management interface) vers:all/* (CVE-2026-146700) CVSS Vendor Equipment v3 5.",
-    "excerptProof": "« Advance Care IP Nurse Call System »",
-    "targetCompany": "Bulletin officiel CISA Alerts (Vulnérabilités KEV)",
-    "sirene": {
-      "siret": "Non qualifié — vérification Sirene requise",
-      "siren": "Non qualifié",
-      "denomination": "BULLETIN OFFICIEL CISA ALERTS (VULNÉRABILITÉS KEV)",
-      "nafCode": "Non qualifié",
-      "nafLabel": "Secteur à confirmer via Sirene/INSEE",
-      "filiereStrategique": "Cybersécurité & Bulletins officiels (CERT-FR / CISA / ENISA)",
-      "adressePostale": "Non communiquée dans le flux RSS — à vérifier via source primaire",
-      "commune": "Non précisée",
-      "codePostal": "",
-      "contactPublic": "Non communiqué en source ouverte",
-      "homonymyWarning": false
-    },
-    "location": {
-      "lat": 46.6,
-      "lng": 2.35,
-      "departmentCode": "75",
-      "departmentName": "France (à localiser)",
-      "regionCode": "IDF",
-      "regionName": "France",
-      "countryCode": "FR",
-      "countryName": "France"
-    },
-    "threatType": "Rançongiciel / Cyberattaque",
-    "severity": "critique",
-    "sensitivityScore": 85,
-    "sensitivityJustification": "Alerte factuelle collectée automatiquement (filtrage strict mot entier).",
-    "modusOperandi": [
-      "Bulletin officiel cyber (CERT-FR / CISA / ENISA)"
-    ],
-    "normalizedConcepts": [
-      "vulnerability_exploit",
-      "official_advisory"
-    ],
-    "suspectedActor": "Non attribué (source ouverte à recouper)",
-    "suspectedOrigin": "Indéterminé",
-    "reliability": "CONFIRMÉ / OFFICIEL",
-    "primarySource": {
-      "mediaName": "CISA Alerts (Vulnérabilités KEV)",
-      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01",
       "publishedAt": "2026-12-15T12:00:00.000Z",
       "isPaywalled": false,
       "tier": 3
